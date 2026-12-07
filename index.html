@@ -132,78 +132,72 @@
                 <h1 class="text-2xl sm:text-3xl font-black text-white">
                     منصة <span class="text-emerald-400">مباركي</span> <span class="text-amber-400">التفاعلية</span> للرياضيات
                 </h1>
-                <p class="text-xs text-slate-400">الدخول محمي ومقيد برموز سرية معتمدة من إدارة المنصة</p>
+                <p class="text-xs text-slate-400">اختر طريقة الدخول المناسبة لك</p>
             </div>
 
-            <!-- 1. دخول معلم المادة (إجباري بالرمز) -->
-            <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3">
-                <label class="block text-xs font-black text-amber-300">👨‍🏫 دخول معلم المادة (إجباري برمز الدخول السري):</label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <select id="gateRegisteredTeachersSelect" class="bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
-                        <option value="">-- اختر اسمك من القائمة --</option>
-                    </select>
-                    <input type="password" id="gateTeacherPinInput" onkeydown="if(event.key==='Enter') loginFromGateAsTeacher()" placeholder="أدخل رمز الدخول الإجباري..." class="bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
-                </div>
-                <button onclick="loginFromGateAsTeacher()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">
-                    ✅ تسجيل الدخول كمعلم مادة
-                </button>
+            <div class="grid grid-cols-3 gap-2">
+                <button id="gate-tab-staff" onclick="gateSwitchTab('staff')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">👨‍🏫 المعلمون والإدارة</button>
+                <button id="gate-tab-student" onclick="gateSwitchTab('student')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">🎓 الطالب</button>
+                <button id="gate-tab-timss" onclick="gateSwitchTab('timss')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">🌐 TIMSS</button>
             </div>
 
-            <!-- 2. دخول المشرف العام أو صاحب المنصة -->
-            <div class="bg-[#0b1120] border border-sky-900/60 rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <label class="text-xs font-black text-sky-400">👑 دخول الإدارة (المشرف العام / صاحب المنصة):</label>
-                    <select id="gateAdminRoleSelect" class="bg-[#1e293b] border border-slate-700 text-sky-300 font-bold text-[11px] rounded-lg px-2.5 py-1 outline-none">
-                        <option value="supervisor">المشرف العام (أ. راشد المحروقي)</option>
-                        <option value="owner">صاحب المنصة (أ. صبري مباركي)</option>
-                    </select>
+            <!-- تبويب المعلمين والإدارة -->
+            <div id="gate-pane-staff" class="space-y-3">
+                <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <label class="block text-xs font-black text-amber-300">🔑 دخول المعلمين والإدارة بمعرّف الدخول والرمز السري:</label>
+                    <input type="text" id="gateStaffIdInput" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter') document.getElementById('gateStaffPinInput').focus()" placeholder="معرّف الدخول (٦ أرقام)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <input type="password" id="gateStaffPinInput" autocomplete="off" onkeydown="if(event.key==='Enter') gateStaffLogin()" placeholder="الرمز السري" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <button id="gateStaffLoginBtn" onclick="gateStaffLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">✅ تسجيل الدخول</button>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">يمنحك صاحب المنصة معرّف الدخول والرمز السري، ويمكنك تغيير رمزك بعد الدخول من زر «حسابي».</p>
                 </div>
-                <div class="flex gap-2">
-                    <input type="password" id="gateSupervisorPinInput" onkeydown="if(event.key==='Enter') loginFromGateAsSupervisor()" placeholder="أدخل الرمز السري للإدارة..." class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-4 py-2.5 outline-none focus:border-sky-400">
-                    <button onclick="loginFromGateAsSupervisor()" class="bg-sky-500 hover:bg-sky-600 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs shadow-lg transition">
-                        🔓 دخول
-                    </button>
+                <div class="text-center">
+                    <button onclick="toggleInviteBox()" class="text-[11px] text-emerald-400 hover:text-emerald-300 underline ml-3">معلم جديد؟ لدي رمز دعوة</button>
+                    <button onclick="toggleOwnerSetup()" class="text-[11px] text-slate-500 hover:text-slate-300 underline">أول تشغيل؟ إعداد حساب صاحب المنصة</button>
+                </div>
+                <div id="gate-invite" class="hidden bg-[#0b1120] border border-emerald-900/60 rounded-2xl p-4 space-y-2.5">
+                    <div class="text-xs font-black text-emerald-300">🧑‍🏫 إنشاء حساب معلم جديد (برمز دعوة من صاحب المنصة)</div>
+                    <input type="text" id="inviteCodeInput" autocomplete="off" placeholder="رمز الدعوة (٨ خانات)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-3 py-2 outline-none">
+                    <input type="text" id="inviteNameInput" autocomplete="off" placeholder="اسمك الثلاثي كما يظهر في المنصة" class="w-full bg-[#1e293b] border border-slate-700 text-white text-xs rounded-xl px-3 py-2 outline-none">
+                    <input type="password" id="invitePinInput" autocomplete="new-password" placeholder="اختر رمزك السري (٦ خانات فأكثر)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3 py-2 outline-none">
+                    <button id="gateInviteBtn" onclick="gateInviteRegister()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl text-xs">✅ إنشاء حسابي</button>
+                    <div id="inviteResult" class="hidden"></div>
+                </div>
+                <div id="gate-owner-setup" class="hidden bg-[#0b1120] border border-sky-900/60 rounded-2xl p-4 space-y-2.5">
+                    <label class="block text-xs font-black text-sky-400">👑 إعداد حساب صاحب المنصة (مرة واحدة فقط):</label>
+                    <input type="password" id="setupCodeInput" autocomplete="off" placeholder="رمز الإعداد الأولي المسجّل في قاعدة البيانات" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3 py-2.5 outline-none">
+                    <input type="text" id="setupNameInput" autocomplete="off" placeholder="اسمك كما يظهر في المنصة" class="w-full bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3 py-2.5 outline-none">
+                    <input type="password" id="setupPinInput" autocomplete="off" placeholder="رمزك السري الجديد (٦ خانات فأكثر)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3 py-2.5 outline-none">
+                    <button id="gateOwnerSetupBtn" onclick="gateOwnerSetup()" class="w-full bg-sky-500 hover:bg-sky-600 text-slate-950 font-black py-2.5 rounded-xl text-xs shadow transition">إنشاء حساب صاحب المنصة</button>
+                    <div id="setupResult" class="hidden"></div>
                 </div>
             </div>
 
-            <!-- 3. دخول الطالب إلى الامتحان التجريبي (40 درجة) -->
-            <div class="bg-[#0b1120] border border-amber-500/50 rounded-2xl p-4 space-y-3">
-                <label class="block text-xs font-black text-amber-400">🎓 دخول الطالب (الامتحان التجريبي النهائي من ٤٠ درجة):</label>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <select id="gateStudentClassSelect" onchange="populateGateStudentNames()" class="bg-[#1e293b] border border-slate-700 text-amber-300 font-bold text-xs rounded-xl px-3 py-2.5 outline-none">
-                        <option value="">-- اختر صفك --</option>
-                    </select>
-                    <select id="gateStudentNameSelect" class="bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3 py-2.5 outline-none">
-                        <option value="">-- اختر اسمك --</option>
-                    </select>
-                    <select id="gateMockModelSelect" class="bg-[#1e293b] border border-emerald-500/50 text-emerald-300 font-black text-xs rounded-xl px-3 py-2.5 outline-none">
-                        <option value="1">نموذج امتحان (١)</option>
-                    </select>
+            <!-- تبويب الطالب -->
+            <div id="gate-pane-student" class="hidden space-y-3">
+                <div class="bg-[#0b1120] border border-amber-500/50 rounded-2xl p-4 space-y-3">
+                    <label class="block text-xs font-black text-amber-400">🎓 دخول الطالب إلى الامتحان برمز يعطيه لك معلمك:</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="gateExamCodeInput" maxlength="6" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') gateStudentLookup()" placeholder="رمز الامتحان" class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400 uppercase">
+                        <button id="gateStudentLookupBtn" onclick="gateStudentLookup()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs shadow transition">متابعة</button>
+                    </div>
+                    <div id="gateStudentStep2" class="hidden space-y-2.5">
+                        <div class="text-xs text-slate-300">الصف / الشعبة: <strong id="gateStudentClassLabel" class="text-amber-300"></strong></div>
+                        <select id="gateStudentNameSelect" class="w-full bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3 py-2.5 outline-none">
+                            <option value="">-- اختر اسمك --</option>
+                        </select>
+                        <button id="gateStudentStartBtn" onclick="gateStudentStart()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition">📝 بدء الامتحان</button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">أدخل الرمز أولًا، ثم تظهر لك أسماء شعبتك فقط.</p>
                 </div>
-                <button onclick="loginFromGateAsStudent()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition">
-                    📝 بدء الامتحان التجريبي (٤٠ درجة)
-                </button>
             </div>
 
-            <!-- 4. دخول جلسة TIMSS (اختبار دولي رسمي) -->
-            <div class="bg-violet-950/30 border border-violet-500/60 rounded-2xl p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <label class="text-xs font-black text-violet-300">🌐 دخول جلسة TIMSS (اختبار دولي رسمي):</label>
-                    <span class="bg-violet-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">مؤمّن بقفل</span>
+            <!-- تبويب TIMSS -->
+            <div id="gate-pane-timss" class="hidden space-y-3">
+                <div class="bg-violet-950/30 border border-violet-500/60 rounded-2xl p-5 space-y-3 text-center">
+                    <div class="text-base font-black text-violet-300">🌐 منصة TIMSS للتدريب</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">منصة مستقلة بنظام دخول خاص بها، وتُفتح في نافذة جديدة.</p>
+                    <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                    <input type="text" id="gateTimssCodeInput" maxlength="6" placeholder="رمز الجلسة (6 خانات)" class="bg-[#1e1b4b] border border-violet-500/50 text-white font-mono text-center tracking-widest text-xs rounded-xl px-3 py-2.5 outline-none">
-                    <select id="gateTimssClassSelect" onchange="populateTimssStudentNames()" class="bg-[#1e1b4b] border border-violet-500/50 text-violet-200 font-bold text-xs rounded-xl px-3 py-2.5 outline-none">
-                        <option value="">-- اختر صفك --</option>
-                    </select>
-                    <select id="gateTimssStudentSelect" class="bg-[#1e1b4b] border border-violet-500/50 text-white font-bold text-xs rounded-xl px-3 py-2.5 outline-none">
-                        <option value="">-- اختر اسمك --</option>
-                    </select>
-                </div>
-                <button onclick="loginFromGateAsTimssStudent()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition">
-                    🚀 دخول اختبار TIMSS
-                </button>
-                <p class="text-[10px] text-violet-300/80 text-center">يُقفل اسم الطالب تلقائياً بمجرد الدخول، ولا يُعاد فتحه إلا بقرار من معلم المادة.</p>
             </div>
         </div>
     </div>
@@ -279,6 +273,10 @@
                     <svg class="w-4 h-4 text-teal-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
                     <span>النتائج والتقارير</span>
                 </button>
+                <button onclick="switchMainTab('members')" id="nav-btn-members" class="main-nav-btn hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#151e32] hover:bg-[#1e293b] text-amber-300 border border-amber-500/50">
+                    <span>👥</span>
+                    <span>إدارة الأعضاء</span>
+                </button>
             </div>
 
             <!-- شريط الصلاحيات وقوالب الأنشطة القابلة للتعديل -->
@@ -310,86 +308,59 @@
         </div>
     </header>
 
-    <!-- نافذة دخول المعلمين الحصري وصلاحيات المشرف العام -->
+    <!-- نافذة حسابي: بيانات الحساب وتغيير الرمز السري وتسجيل الخروج -->
     <div id="supervisor-auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="bg-[#111827] border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h3 class="text-lg font-black text-amber-400 flex items-center gap-2">
-                    <span>🔐</span> بوابة تسجيل الدخول والخروج للمعلمين والمشرف العام
-                </h3>
+                <h3 class="text-lg font-black text-amber-400 flex items-center gap-2"><span>🔐</span> حسابي</h3>
                 <button onclick="closeTeacherRoleModal()" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
             </div>
 
-            <div id="active-session-logout-banner" class="hidden flex items-center justify-between gap-3 bg-rose-950/40 border border-rose-500/40 rounded-xl p-3">
-                <div class="text-xs">
-                    <span class="text-slate-300 block">الحساب المسجل حالياً:</span>
-                    <strong id="modal-logged-in-name" class="text-amber-300 font-black"></strong>
-                </div>
-                <button onclick="logoutCurrentTeacher()" class="bg-rose-600 hover:bg-rose-700 text-white font-black px-4 py-2 rounded-xl text-xs shadow transition">
-                    🚪 تسجيل الخروج وإغلاق الفصول
-                </button>
+            <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 text-xs space-y-1">
+                <div><span class="text-slate-400">الاسم:</span> <strong id="acct-name" class="text-amber-300"></strong></div>
+                <div><span class="text-slate-400">الدور:</span> <strong id="acct-role" class="text-emerald-300"></strong></div>
+                <div><span class="text-slate-400">معرّف الدخول:</span> <strong id="acct-id" class="font-mono text-sky-300"></strong></div>
             </div>
-            
-            <div class="space-y-4">
-                <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-3">
-                    <label class="block text-xs font-bold text-amber-300">دخول معلم المادة (للوصول الحصري لفصوله فقط واعتماد توقيعه):</label>
-                    <div class="space-y-2">
-                        <select id="registeredTeachersSelect" onchange="onSelectRegisteredTeacher()" class="w-full bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
-                            <option value="">-- اختر اسمك من قائمة المعلمين المسجلين --</option>
-                        </select>
-                        <div class="flex gap-2">
-                            <input type="text" id="activeTeacherNameInput" placeholder="أو اكتب اسمك الثلاثي هنا للتسجيل..." class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
-                            <input type="password" id="teacherPrivatePinInput" placeholder="رمز المعلم (اختياري)" class="w-36 bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3 py-2.5 outline-none focus:border-amber-400">
-                        </div>
-                        <button onclick="loginOrRegisterTeacher()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl text-xs shadow transition">
-                            ✅ تسجيل الدخول كمعلم مادة (ربط الفصول والتوقيع الرسمي)
-                        </button>
-                    </div>
-                </div>
 
-                <div class="bg-[#0b1120] border border-sky-900/60 rounded-xl p-4 space-y-3">
-                    <label class="block text-xs font-bold text-sky-400">👑 دخول مشرف المنصة العام (الأستاذ راشد المحروقي - من أي جهاز أو لابتوب):</label>
-                    <div class="flex gap-2">
-                        <input type="password" id="supervisorPinInput" placeholder="أدخل رمز المشرف العام السري..." class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-4 py-2.5 outline-none focus:border-sky-400">
-                        <button onclick="verifySupervisorPin()" class="bg-sky-500 hover:bg-sky-600 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs shadow">🔓 دخول المشرف</button>
-                    </div>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">يمنح المشرف العام صلاحية كاملة للاطلاع على فصول وأعمال ودرجات جميع المعلمين المرفوعة سحابياً من أي جهاز.</p>
+            <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-4 space-y-2.5">
+                <label class="block text-xs font-black text-amber-300">تغيير رمزي السري:</label>
+                <input type="password" id="acctOldPin" autocomplete="off" placeholder="الرمز الحالي" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3 py-2.5 outline-none">
+                <input type="password" id="acctNewPin" autocomplete="off" placeholder="الرمز الجديد (٦ خانات فأكثر)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3 py-2.5 outline-none">
+                <input type="password" id="acctNewPin2" autocomplete="off" placeholder="أعد كتابة الرمز الجديد" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3 py-2.5 outline-none">
+                <button onclick="changeOwnPin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl text-xs shadow transition">💾 حفظ الرمز الجديد</button>
+            </div>
+
+            <div id="acct-admin-tools" class="hidden bg-[#0b1120] border border-sky-700/50 rounded-xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-black text-sky-400">☁️ أدوات الحفظ والنسخ الاحتياطي:</span>
+                    <button onclick="forceManualCloudSync()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">🔄 مزامنة الآن</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="exportSyncBundleFile()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold px-2.5 py-1.5 rounded-xl text-[11px]">📤 تصدير حزمة</button>
+                    <label class="cursor-pointer bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 font-bold px-2.5 py-1.5 rounded-xl text-[11px]">
+                        📥 استيراد حزمة
+                        <input type="file" accept=".json" onchange="importSyncBundleFile(this)" class="hidden">
+                    </label>
                 </div>
             </div>
 
-            <div id="unlocked-supervisor-panel" class="hidden space-y-3 border-t border-slate-800 pt-3">
-                <div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-emerald-300 text-xs font-bold text-center">
-                    👑 وضع المشرف العام مفعّل (الأستاذ راشد المحروقي) - كافة فصول المعلمين متاحة للمتابعة
-                </div>
+            <button onclick="logoutCurrentUser()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-black py-2.5 rounded-xl text-xs shadow transition">🚪 تسجيل الخروج</button>
+        </div>
+    </div>
 
-                <div class="bg-[#0b1120] border border-sky-700/50 rounded-xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-black text-sky-400">☁️ ربط قاعدة البيانات السحابية لملف (index.html) عبر الأجهزة:</span>
-                        <button onclick="forceManualCloudSync()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">🔄 مزامنة الآن</button>
-                    </div>
-                    <textarea id="externalFirebaseConfigInput" rows="2" placeholder='الصق إعدادات مشروعك السحابي هنا بصيغة JSON مثل: {"apiKey":"...","authDomain":"...","projectId":"..."}' class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-[11px] rounded-xl p-2 outline-none focus:border-sky-400"></textarea>
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <button onclick="saveExternalCloudConfig()" class="bg-sky-500 hover:bg-sky-600 text-slate-950 font-black px-3.5 py-1.5 rounded-xl text-xs">💾 تفعيل الربط السحابي المشترك</button>
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="exportSyncBundleFile()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold px-2.5 py-1.5 rounded-xl text-[11px]">📤 تصدير حزمة مزامنة</button>
-                            <label class="cursor-pointer bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 font-bold px-2.5 py-1.5 rounded-xl text-[11px]">
-                                📥 استيراد حزمة
-                                <input type="file" accept=".json" onchange="importSyncBundleFile(this)" class="hidden">
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="space-y-2">
-                    <label class="block text-xs font-bold text-slate-300">تحديث رمز المشرف العام السري:</label>
-                    <div class="flex gap-2">
-                        <input type="password" id="newSupervisorPinInput" placeholder="أدخل الرمز السري الجديد..." class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-mono text-xs rounded-xl px-3 py-2 outline-none">
-                        <button onclick="updateSupervisorPin()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs">تحديث</button>
-                    </div>
-                </div>
+    <!-- نافذة سؤال/تأكيد عامة -->
+    <div id="mbk-ask-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-[#111827] border border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-3 shadow-2xl">
+            <h3 id="mbk-ask-title" class="text-base font-black text-amber-400"></h3>
+            <p id="mbk-ask-text" class="text-xs text-slate-300 leading-relaxed"></p>
+            <input id="mbk-ask-input" type="text" autocomplete="off" class="hidden w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-3 py-2.5 outline-none">
+            <div class="flex gap-2">
+                <button id="mbk-ask-ok" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl text-xs">موافق</button>
+                <button id="mbk-ask-cancel" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-black py-2.5 rounded-xl text-xs">إلغاء</button>
             </div>
         </div>
     </div>
+
 
     <!-- ===================================================================== -->
     <!-- المحتوى الرئيسي للتبويبات (مخفي حتى تسجيل الدخول)                     -->
@@ -757,7 +728,7 @@
                             <h3 class="text-sm font-black text-amber-300">➕ إضافة صف / شعبة جديدة</h3>
                             <input type="text" id="newClassNameInput" placeholder="اسم الصف (مثال: السادس 4)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3.5 py-2.5 outline-none">
                             <input type="text" id="newClassTeacherInput" placeholder="اسم معلم الصف الثلاثي" class="w-full bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3.5 py-2.5 outline-none">
-                            <input type="password" id="newClassTeacherPinInput" placeholder="رمز المعلم (اختياري)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-xs rounded-xl px-3.5 py-2.5 outline-none">
+                            <input type="password" id="newClassTeacherPinInput" placeholder="رمز المعلم (اختياري)" class="hidden w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-xs rounded-xl px-3.5 py-2.5 outline-none">
                             <button onclick="addNewClass()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl text-xs shadow">✅ إضافة الفصل وربطه بالمعلم</button>
                         </div>
 
@@ -925,6 +896,17 @@
                     </div>
                 </div>
 
+                                <div id="mockexam-code-panel" class="bg-[#0b1120] border border-emerald-500/40 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-sm font-black text-emerald-300">🔑 رموز دخول الطلاب للامتحان</div>
+                        <button onclick="generateExamCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 rounded-xl text-xs shadow transition">➕ توليد رمز للشعبة والنموذج المحدَّدين أدناه</button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">يكتب الطالب الرمز فتظهر له أسماء شعبته فقط ثم يبدأ الامتحان. وإذا أضفتَ طلابًا أو عدّلتَ النموذج فاضغط «تحديث» ليصل التغيير إلى الرمز.</p>
+                    <div id="exam-codes-list" class="space-y-2"></div>
+                </div>
+
+
+
                 <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                     <div class="md:col-span-3">
                         <label class="block text-xs font-bold text-slate-400 mb-1">الصف / الشعبة:</label>
@@ -973,6 +955,52 @@
                 </div>
             </div>
         </div>
+        <!-- تبويب إدارة الأعضاء (لصاحب المنصة فقط) -->
+        <div id="view-members" class="main-view hidden space-y-6">
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+                <h2 class="text-lg font-black text-amber-300 flex items-center gap-2"><span>👥</span> إدارة الأعضاء ومنح الرموز السرية</h2>
+                <p class="text-xs text-slate-400 leading-relaxed">أضف معلمًا أو مشرفًا واكتب له رمزه السري. يستطيع العضو تغيير رمزه بنفسه من «حسابي»، ولا يظهر لك رمزه بعد حفظه. واكتب اسم العضو مطابقًا لاسم معلم الصف في «إدارة الشعب».</p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+                    <input type="text" id="memberNameInput" autocomplete="off" placeholder="اسم العضو" class="bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <select id="memberRoleSelect" class="bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3.5 py-2.5 outline-none">
+                        <option value="teacher">معلم</option>
+                        <option value="supervisor">مشرف عام</option>
+                    </select>
+                    <input type="text" id="memberPinInput" autocomplete="off" placeholder="الرمز السري (٦ خانات فأكثر)" class="bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-xs rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <button id="memberAddBtn" onclick="addMember()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 rounded-xl text-xs shadow transition">➕ إضافة العضو</button>
+                </div>
+                <div id="memberCreatedCard" class="hidden"></div>
+            </div>
+
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-black text-emerald-300">✉️ دعوات المعلمين الجدد (رمز مستقل لكل معلم، يُستعمل مرة واحدة)</h3>
+                    <button onclick="createInvite()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3.5 py-2 rounded-xl text-xs">➕ إنشاء دعوة معلم</button>
+                </div>
+                <p class="text-[11px] text-slate-400">يُنشئ المعلم حسابه بنفسه ويختار رمزه، ثم يظهر هنا بحالة «بانتظار الموافقة» لتفعّله أنت.</p>
+                <div id="invite-created-card" class="hidden"></div>
+                <div id="invites-list" class="space-y-1.5"></div>
+            </div>
+
+            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl">
+                <div class="overflow-x-auto bg-[#0b1120] border border-slate-800 rounded-2xl">
+                    <table class="w-full text-right text-xs">
+                        <thead class="bg-[#151e32] text-slate-300">
+                            <tr>
+                                <th class="px-3 py-2.5 font-black">الاسم</th>
+                                <th class="px-3 py-2.5 font-black">الدور</th>
+                                <th class="px-3 py-2.5 font-black">معرّف الدخول</th>
+                                <th class="px-3 py-2.5 font-black">الحالة</th>
+                                <th class="px-3 py-2.5 font-black">آخر تغيير للرمز</th>
+                                <th class="px-3 py-2.5 font-black">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-tbody" class="divide-y divide-slate-800/80"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
     </main>
 
     <!-- ===================================================================== -->
@@ -1056,72 +1084,98 @@
        <!-- ===================================================================== -->
     <!-- البرمجيات ومنطق المنصة + الحفظ السحابي الآلي (Firebase Firestore)    -->
     <!-- ===================================================================== -->
+    <script>window.cloudReady = new Promise(function (res) { window.__cloudReadyResolve = res; });</script>
     <script type="module">
-        const base = "https://www.gstatic." + "com/firebasejs/11.6.1/";
-        const { initializeApp } = await import(base + "firebase-app.js");
-        const { getAuth, signInAnonymously } = await import(base + "firebase-auth.js");
-        const { getFirestore, doc, getDoc, setDoc, onSnapshot } = await import(base + "firebase-firestore.js");
+        // طبقة الاتصال بـ Firebase فقط: التهيئة + أدوات Firestore. كل منطق المنصة في السكربت التالي.
+        const resolveReady = (v) => { try { window.__cloudReadyResolve && window.__cloudReadyResolve(v); } catch (e) {} };
+        const setBadge = (t) => { const b = document.getElementById('cloud-sync-badge'); if (b) b.textContent = t; };
+        let M = null;
+        try {
+            const base = "https://www.gstatic." + "com/firebasejs/11.6.1/";
+            const [appM, authM, fsM] = await Promise.all([
+                import(base + "firebase-app.js"),
+                import(base + "firebase-auth.js"),
+                import(base + "firebase-firestore.js")
+            ]);
+            M = { appM, authM, fsM };
+        } catch (e) {
+            console.error('Firebase load error:', e);
+            setBadge('❌ تعذر تحميل خدمة الحفظ السحابي');
+            resolveReady(false);
+        }
 
+        if (M) {
+            const { initializeApp } = M.appM;
+            const { getAuth, signInAnonymously } = M.authM;
+            const { getFirestore, doc, collection, getDoc, getDocs, setDoc, deleteDoc, onSnapshot, runTransaction, query, where, limit } = M.fsM;
 
-        window.cloudSyncBridge = {
-            enabled: false,
-            saveAllState: async function() {}
-        };
+            let started = false;
+            let stateUnsub = null, subsUnsub = null;
+            let staffSyncOn = false, isReceivingRemote = false;
+            let sharedDocRef = null;
 
-        window.initCloudSync = async function() {
-            const badge = document.getElementById('cloud-sync-badge');
-            try {
-                // ===== ألصق هنا إعدادات مشروع Firebase الجديد (المنصة الأم) — لا تستعمل إعدادات TIMSS =====
-                const firebaseConfig = {
-                    apiKey: "AIzaSyD3yqspK48B0-0812uK2lcEJ5LGBSJLOt4",
-                    authDomain: "mbarki-math.firebaseapp.com",
-                    projectId: "mbarki-math",
-                    storageBucket: "mbarki-math.firebasestorage.app",
-                    messagingSenderId: "184971741175",
-                    appId: "1:184971741175:web:a84a8138d06771619290f2"
-                };
-                // ===== نهاية موضع الإعدادات =====
+            window.cloudSyncBridge = { enabled: false, saveAllState: async function() {} };
 
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                const db = getFirestore(app);
+            window.initCloudSync = async function() {
+                if (started) return window.cloudReady;
+                started = true;
+                try {
+                    // ===== إعدادات مشروع Firebase الخاص بالمنصة الأم (mbarki-math) — لا تستعمل إعدادات TIMSS =====
+                    const firebaseConfig = {
+                        apiKey: "AIzaSyD3yqspK48B0-0812uK2lcEJ5LGBSJLOt4",
+                        authDomain: "mbarki-math.firebaseapp.com",
+                        projectId: "mbarki-math",
+                        storageBucket: "mbarki-math.firebasestorage.app",
+                        messagingSenderId: "184971741175",
+                        appId: "1:184971741175:web:a84a8138d06771619290f2"
+                    };
+                    // ===== نهاية موضع الإعدادات =====
 
-                await signInAnonymously(auth);
-                const sharedDocRef = doc(db, 'mubarki_platform', 'adam_school_json_v1');
+                    const app = initializeApp(firebaseConfig);
+                    const auth = getAuth(app);
+                    const db = getFirestore(app);
+                    await signInAnonymously(auth);
+                    sharedDocRef = doc(db, 'mubarki_platform', 'adam_school_json_v1');
+                    window.fbx = { db, doc, collection, getDoc, getDocs, setDoc, deleteDoc, onSnapshot, runTransaction, query, where, limit };
+                    setBadge('☁️ متصل بالخدمة (سجّل دخولك للمزامنة)');
+                    resolveReady(true);
+                } catch (e) {
+                    console.error('Cloud init error:', e);
+                    setBadge('❌ فشل التهيئة: ' + (e.code || e.message));
+                    resolveReady(false);
+                }
+                return window.cloudReady;
+            };
 
-                let isReceivingRemote = false;
-
+            // مزامنة بيانات المنصة: لا تبدأ إلا بعد دخول معلم/مشرف/صاحب المنصة
+            window.startStaffCloudSync = function() {
+                if (staffSyncOn || !window.fbx) return;
+                staffSyncOn = true;
                 window.cloudSyncBridge.enabled = true;
                 window.cloudSyncBridge.saveAllState = async function(payload) {
-                    if (isReceivingRemote) return;
-                    if (badge) badge.textContent = '⏳ جاري الحفظ في السحابة...';
+                    if (!staffSyncOn || isReceivingRemote) return;
+                    setBadge('⏳ جاري الحفظ في السحابة...');
                     try {
-                        const serializedState = JSON.stringify(payload);
-                        await setDoc(sharedDocRef, {
-                            stateJson: serializedState,
-                            updatedAt: new Date().toISOString()
-                        });
-                        if (badge) badge.textContent = '☁️ محفوظ ومزامن لحظياً ✓';
+                        await setDoc(sharedDocRef, { stateJson: JSON.stringify(payload), updatedAt: new Date().toISOString() });
+                        setBadge('☁️ محفوظ ومزامن لحظياً ✓');
                     } catch (e) {
                         console.error('Cloud save error:', e);
-                        if (badge) badge.textContent = '❌ خطأ في الحفظ: ' + (e.code || e.message);
+                        setBadge('❌ خطأ في الحفظ: ' + (e.code || e.message));
                     }
                 };
 
-                onSnapshot(sharedDocRef, (snap) => {
+                stateUnsub = onSnapshot(sharedDocRef, (snap) => {
                     if (snap.exists() && snap.data().stateJson && typeof window.applyCloudSnapshot === 'function') {
                         try {
                             isReceivingRemote = true;
-                            const parsedData = JSON.parse(snap.data().stateJson);
-                            window.applyCloudSnapshot(parsedData);
-                            
+                            window.applyCloudSnapshot(JSON.parse(snap.data().stateJson));
                             if (typeof syncAllClassDropdowns === 'function') syncAllClassDropdowns();
                             if (typeof renderReportsTable === 'function') renderReportsTable();
                             if (typeof renderManualPlansTable === 'function') renderManualPlansTable();
                             if (typeof renderClassesManager === 'function') renderClassesManager();
-                            
                             setTimeout(() => { isReceivingRemote = false; }, 300);
-                            if (badge) badge.textContent = '☁️ متصل ومحفوظ سحابياً ✓';
+                            setBadge('☁️ متصل ومحفوظ سحابياً ✓');
+                            if (window.__lastSubDocs && typeof window.mergeExamSubmissions === 'function') window.mergeExamSubmissions(window.__lastSubDocs, true);
                         } catch (parseErr) {
                             console.error('Parse error:', parseErr);
                             isReceivingRemote = false;
@@ -1131,47 +1185,31 @@
                     }
                 }, (err) => {
                     console.error('Snapshot listener error:', err);
-                    if (badge) badge.textContent = '❌ تعذر الاتصال: ' + (err.code || err.message);
+                    setBadge('❌ تعذر الاتصال: ' + (err.code || err.message));
                 });
 
-                if (badge) badge.textContent = '☁️ متصل ومحفوظ سحابياً ✓';                // جسر الأمان السري المرتبط بمسار users_security و timss_sessions
-                window.securityBridge = {
-                    verifyUserLogin: async function(docId, enteredCode) {
-                        const userRef = doc(db, 'artifacts', 'mbk-math-platform-oman', 'users_security', docId);
-                        const snap = await getDoc(userRef);
-                        if (!snap.exists()) return { ok: false, reason: 'not_found' };
-                        const data = snap.data();
-                        if (data.status === 'suspended') return { ok: false, reason: 'suspended' };
-                        if (data.status === 'banned') return { ok: false, reason: 'banned' };
-                        if (String(data.code).trim() !== String(enteredCode).trim()) return { ok: false, reason: 'wrong_code' };
-                        return { ok: true, user: data };
-                    },
-                    manageUserSecurity: async function(ownerSecretKey, targetDocId, payload) {
-                        const targetRef = doc(db, 'artifacts', 'mbk-math-platform-oman', 'users_security', targetDocId);
-                        await setDoc(targetRef, {
-                            ...payload,
-                            ownerAuthKey: ownerSecretKey,
-                            updatedAt: new Date().toISOString()
-                        }, { merge: true });
-                    },
-                    getTimssSession: async function(sessionCode) {
-                        const sRef = doc(db, 'artifacts', 'mbk-math-platform-oman', 'timss_sessions', sessionCode);
-                        const snap = await getDoc(sRef);
-                        return snap.exists() ? snap.data() : null;
-                    },
-                    saveTimssSession: async function(sessionCode, data) {
-                        const sRef = doc(db, 'artifacts', 'mbk-math-platform-oman', 'timss_sessions', sessionCode);
-                        await setDoc(sRef, data, { merge: true });
-                    }
-                };
+                // نتائج الامتحانات التي يرسلها الطلاب برموز الاختبار
+                subsUnsub = onSnapshot(collection(window.fbx.db, 'mbk_exam_submissions'), (qs) => {
+                    const docs = [];
+                    qs.forEach(d => docs.push(d.data()));
+                    window.__lastSubDocs = docs;
+                    if (typeof window.mergeExamSubmissions === 'function') window.mergeExamSubmissions(docs, false);
+                }, (err) => console.error('Submissions listener error:', err));
+            };
 
-            } catch (e) {
-                console.error('Cloud init error:', e);
-                if (badge) badge.textContent = '❌ فشل التهيئة: ' + (e.code || e.message);
-            }
-        };
+            window.stopStaffCloudSync = function() {
+                staffSyncOn = false;
+                window.cloudSyncBridge.enabled = false;
+                window.cloudSyncBridge.saveAllState = async function() {};
+                try { if (stateUnsub) stateUnsub(); } catch (e) {}
+                try { if (subsUnsub) subsUnsub(); } catch (e) {}
+                stateUnsub = null; subsUnsub = null;
+            };
+
             window.initCloudSync();
+        }
     </script>
+
 
 
     <script>
@@ -1191,17 +1229,9 @@
         const SUPERVISOR_NAME = "الأستاذ راشد المحروقي";
 
         // ثوابت وقوائم افتراضية للصف السادس (الفصل الدراسي الأول - مدرسة أدم للبنين)
-        const DEFAULT_CLASSES = {
-            "السادس 1": ["أحمد بن سالم العامري", "سالم بن راشد المحروقي", "عبدالله بن حمد البوسعيدي", "يوسف بن سعيد العبري", "محمد بن علي الهنائي", "عمر بن خالد السالمي"],
-            "السادس 2": ["سيف بن ناصر الرواحي", "ماجد بن خليفة الكندي", "بدر بن محمود التوبي", "طارق بن حسن السيابي", "مروان بن سليمان النبهاني", "فيصل بن أحمد اليعقوبي"],
-            "السادس 3": ["هيثم بن سالم المحروقي", "أصيل بن راشد البوسعيدي", "عزام بن حمد العامري", "نواف بن سعيد الهنائي", "تميم بن خالد الرواحي", "مهند بن علي الكندي"]
-        };
+        const DEFAULT_CLASSES = {};
 
-        const DEFAULT_CLASS_OWNERS = {
-            "السادس 1": SUPERVISOR_NAME,
-            "السادس 2": SUPERVISOR_NAME,
-            "السادس 3": SUPERVISOR_NAME
-        };
+        const DEFAULT_CLASS_OWNERS = {};
 
         // دروس الفصل الدراسي الأول المحددة بدقة (من ١-١ إلى ١٦-١)
         const SEM1_LESSONS = [
@@ -1238,11 +1268,11 @@
         let gradesData = {};
         let appSettings = {
             semester: "الفصل الدراسي الأول",
-            supervisorPin: "1985",
             currentRole: null, // 'supervisor' | 'teacher' | 'student' | null
             currentUserName: "",
             currentStudentClass: "",
-            currentStudentName: ""
+            currentStudentName: "",
+            currentMemberId: ""
         };
         let savedTemplates = [];
         let savedMockExamModels = [];
@@ -1297,6 +1327,7 @@
         }
 
         function syncAllToCloud() {
+            if (window.__studentMode) return;
             try {
                 localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(classesData));
                 localStorage.setItem(STORAGE_KEYS.CLASS_OWNERS, JSON.stringify(classOwnersData));
@@ -1440,67 +1471,9 @@
         // =====================================================================
         // نظام الدخول والخروج وحماية الجلسات (معلم / مشرف عام / طالب)
         // =====================================================================
-        function populateGateClassAndTeacherLists() {
-            const classNames = Object.keys(classesData);
-            const gateClassSel = document.getElementById("gateStudentClassSelect");
-            if (gateClassSel) {
-                const prev = gateClassSel.value;
-                gateClassSel.innerHTML = `<option value="">-- اختر صفك / شعبتك --</option>` +
-                    classNames.map(cn => `<option value="${cn}">${cn}</option>`).join("");
-                if (prev && classesData[prev]) gateClassSel.value = prev;
-            }
-            populateGateStudentNames();
-const gateTimssClassSel = document.getElementById("gateTimssClassSelect");
-if (gateTimssClassSel) {
-    gateTimssClassSel.innerHTML = `<option value="">-- اختر صفك --</option>` + classNames.map(cn => `<option value="${cn}">${cn}</option>`).join("");
-}
-
-            const teachers = Array.from(new Set([
-                SUPERVISOR_NAME,
-                ...Object.values(classOwnersData).filter(Boolean)
-            ]));
-            const gateTeacherSel = document.getElementById("gateRegisteredTeachersSelect");
-            const modalTeacherSel = document.getElementById("registeredTeachersSelect");
-            const opts = `<option value="">-- اختر اسمك من قائمة المعلمين المسجلين --</option>` +
-                teachers.map(t => `<option value="${t}">${t}</option>`).join("");
-            if (gateTeacherSel) gateTeacherSel.innerHTML = opts;
-            if (modalTeacherSel) modalTeacherSel.innerHTML = opts;
-
-            populateGateMockModelsSelect();
-        }
-
-        function populateGateMockModelsSelect() {
-            const gateModelSel = document.getElementById("gateMockModelSelect");
-            if (!gateModelSel) return;
-            const prev = gateModelSel.value || String(activeMockExamModelNumber || 1);
-            const models = (Array.isArray(savedMockExamModels) && savedMockExamModels.length > 0)
-                ? savedMockExamModels
-                : [{ modelNumber: 1 }];
-            gateModelSel.innerHTML = models.map(m =>
-                `<option value="${m.modelNumber}" ${String(m.modelNumber) === prev ? "selected" : ""}>نموذج امتحان تجريبي رقم (${toArabicDigits(m.modelNumber)})</option>`
-            ).join("");
-        }
-
-        function populateGateStudentNames() {
-            const cls = document.getElementById("gateStudentClassSelect")?.value || "";
-            const nameSel = document.getElementById("gateStudentNameSelect");
-            if (!nameSel) return;
-            const list = classesData[cls] || [];
-            nameSel.innerHTML = `<option value="">-- اختر اسمك من القائمة --</option>` +
-                list.map(st => `<option value="${st}">${st}</option>`).join("");
-        }
-
-        function onGateSelectTeacher() {
-            const sel = document.getElementById("gateRegisteredTeachersSelect");
-            const inp = document.getElementById("gateTeacherNameInput");
-            if (sel && inp && sel.value) inp.value = sel.value;
-        }
-
-        function onSelectRegisteredTeacher() {
-            const sel = document.getElementById("registeredTeachersSelect");
-            const inp = document.getElementById("activeTeacherNameInput");
-            if (sel && inp && sel.value) inp.value = sel.value;
-        }
+        function populateGateClassAndTeacherLists() {}
+        function populateGateMockModelsSelect() {}
+        function populateGateStudentNames() {}
 
         function unlockPlatformUI() {
             const gate = document.getElementById("mandatory-login-gate");
@@ -1525,6 +1498,7 @@ if (gateTimssClassSel) {
                 if (teacherDisp) teacherDisp.textContent = `${appSettings.currentStudentName} (${appSettings.currentStudentClass})`;
                 if (modeLabel) modeLabel.textContent = "دخول المعلمين / المشرف العام";
                 if (mockCtrl) mockCtrl.classList.add("hidden");
+                document.getElementById("mockexam-code-panel")?.classList.add("hidden");
 
                 // إخفاء تبويبات المعلم والمشرف للطالب وحصره في الامتحان التجريبي
                 document.querySelectorAll(".main-nav-btn").forEach(btn => {
@@ -1547,20 +1521,25 @@ if (gateTimssClassSel) {
                 }
             } else {
                 document.querySelectorAll(".main-nav-btn").forEach(btn => btn.classList.remove("hidden"));
+                if (appSettings.currentRole !== "owner") document.getElementById("nav-btn-members")?.classList.add("hidden");
                 const btnTeacherMode = document.getElementById("btn-teacher-mode");
                 if (btnTeacherMode) btnTeacherMode.classList.remove("hidden");
                 if (mockCtrl) mockCtrl.classList.remove("hidden");
+                document.getElementById("mockexam-code-panel")?.classList.remove("hidden");
+                if (appSettings.currentRole === "owner") setTimeout(() => { try { startMembersListener(); } catch (e) {} }, 0);
 
                 if (rolePrefix) {
-                    rolePrefix.textContent = appSettings.currentRole === "supervisor" ? "👑 المشرف العام:" : "🟢 المعلم الحالي:";
+                    rolePrefix.textContent = appSettings.currentRole === "owner" ? "👑 صاحب المنصة:" : (appSettings.currentRole === "supervisor" ? "👑 المشرف العام:" : "🟢 المعلم الحالي:");
                 }
                 if (teacherDisp) {
                     teacherDisp.textContent = appSettings.currentUserName || SUPERVISOR_NAME;
                 }
                 if (modeLabel) {
-                    modeLabel.textContent = appSettings.currentRole === "supervisor"
-                        ? "وضع المشرف العام (الأستاذ راشد المحروقي)"
-                        : `المعلم: ${appSettings.currentUserName}`;
+                    modeLabel.textContent = appSettings.currentRole === "owner"
+                        ? "حسابي — صاحب المنصة"
+                        : (appSettings.currentRole === "supervisor"
+                            ? `حسابي — المشرف العام`
+                            : `حسابي — المعلم: ${appSettings.currentUserName}`);
                 }
 
                 const newClsTeacherInp = document.getElementById("newClassTeacherInput");
@@ -1599,7 +1578,7 @@ if (gateTimssClassSel) {
         }
 
         function isItemOwnedByCurrentTeacher(itemTeacherName, itemClassName) {
-            if (appSettings.currentRole === "supervisor") return true;
+            if (appSettings.currentRole === "supervisor" || appSettings.currentRole === "owner") return true;
             if (appSettings.currentRole !== "teacher" || !appSettings.currentUserName) return false;
             const currentT = appSettings.currentUserName.trim();
             const ownedClasses = getVisibleClassesForCurrentUser();
@@ -2115,7 +2094,7 @@ if (gateTimssClassSel) {
                 .toLowerCase();
         }
 
-        function submitAndLockMockExam() {
+        async function submitAndLockMockExam() {
             const cls = document.getElementById("mockExamClassSelect")?.value || "";
             const stu = document.getElementById("mockExamStudentSelect")?.value || "";
             if (!cls || !stu) {
@@ -2151,7 +2130,7 @@ if (gateTimssClassSel) {
 
             const teacherName = classOwnersData[cls] || SUPERVISOR_NAME;
             const record = {
-                id: `MOCK_${Date.now()}`,
+                id: `MOCK_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
                 refId: `MBK-${Math.floor(100000 + Math.random() * 900000)}`,
                 type: "mockexam",
                 modelNumber: activeMockExamModelNumber,
@@ -2165,6 +2144,22 @@ if (gateTimssClassSel) {
                 details
             };
 
+            if (window.__studentMode) {
+                const sbtn = document.getElementById("btn-submit-mockexam");
+                if (sbtn) sbtn.disabled = true;
+                const res = await window.examBridge.submit(record);
+                if (sbtn) sbtn.disabled = false;
+                if (res.exists) {
+                    resultsData = [res.record];
+                    checkStudentMockExamLockStatus();
+                    showToast("لقد تم اعتماد هذا النموذج مسبقاً ولا يمكن تغييره", "warning");
+                    return;
+                }
+                if (!res.ok) {
+                    showToast("❌ تعذر إرسال إجاباتك، تحقق من الإنترنت وأعد الضغط على الاعتماد", "error");
+                    return;
+                }
+            }
             resultsData.unshift(record);
             latestSavedAttempt = record;
             syncAllToCloud();
@@ -2281,7 +2276,7 @@ if (gateTimssClassSel) {
         }
 
         function clearAllSavedResults() {
-            if (appSettings.currentRole === "supervisor") {
+            if (appSettings.currentRole === "supervisor" || appSettings.currentRole === "owner") {
                 resultsData = [];
             } else {
                 resultsData = resultsData.filter(r => !isItemOwnedByCurrentTeacher(r.teacherName, r.className));
@@ -2461,10 +2456,15 @@ if (gateTimssClassSel) {
                 renderTemplateEditorList();
                 renderSavedTemplatesCards();
             }
+            if (tabName === "members") {
+                try { startMembersListener(); refreshInvites(); } catch (e) {}
+                renderMembersTable();
+            }
             if (tabName === "mockexam") {
                 renderSavedMockModelsDropdown();
                 populateMockExamStudents();
                 checkStudentMockExamLockStatus();
+                if (appSettings.currentRole && appSettings.currentRole !== "student") refreshExamCodes();
             }
         }
 
@@ -3306,9 +3306,11 @@ if (gateTimssClassSel) {
             const sel = document.getElementById("mockExamStudentSelect");
             if (!sel) return;
             const prev = sel.value;
-            const list = classesData[cls] || [];
+            const list = appSettings.currentRole === "student"
+                ? (appSettings.currentStudentName ? [appSettings.currentStudentName] : [])
+                : (classesData[cls] || []);
             sel.innerHTML = list.length > 0
-                ? list.map(s => `<option value="${s}">${s}</option>`).join("")
+                ? list.map(s => `<option value="${mbkEsc(s)}">${mbkEsc(s)}</option>`).join("")
                 : `<option value="">-- لا يوجد طلاب --</option>`;
             if (prev && list.includes(prev)) {
                 sel.value = prev;
@@ -3625,305 +3627,771 @@ if (gateTimssClassSel) {
             showToast("تم حفظ القالب وإضافته للقائمة", "success");
         }
 
+        // =====================================================================
+        // الإصدار الثاني: بوابة موحدة + أعضاء بمعرّف ورمز مشفّر + دخول الطالب برمز الامتحان
+        // =====================================================================
+        const TIMSS_URL = "https://sabrimbarki-maker.github.io/timss-mbk/";
+        const MBK_PEPPER = "MBK_MATH_ADAM_SHIELD_2026_#K7!";
+        const SESSION_KEY = "mbk_session_v2";
+        const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        const ROLE_LABELS = { owner: "صاحب المنصة", supervisor: "المشرف العام", teacher: "معلم" };
+        const STATUS_LABELS = { active: "🟢 نشط", pending: "🟠 بانتظار الموافقة", suspended: "🟡 موقوف مؤقتًا", banned: "🔴 محظور" };
+
+        function mbkEsc(s) {
+            return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+        function mbkNormDigits(s) {
+            return String(s == null ? "" : s)
+                .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+                .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0));
+        }
+        function mbkNormPin(s) { return mbkNormDigits(s).trim(); }
+        async function mbkHash(id, pin) {
+            const payload = `${MBK_PEPPER}:${String(id).trim()}:${mbkNormPin(pin)}`;
+            if (!(window.crypto && window.crypto.subtle)) throw new Error("no-crypto");
+            const d = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
+            return Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+        function mbkRandId() {
+            const a = new Uint32Array(1);
+            window.crypto.getRandomValues(a);
+            return String(100000 + (a[0] % 900000));
+        }
+        function mbkRandCode() {
+            const a = new Uint32Array(6);
+            window.crypto.getRandomValues(a);
+            return Array.from(a).map(n => CODE_ALPHABET[n % CODE_ALPHABET.length]).join("");
+        }
+
+        // تحديد محاولات الدخول الخاطئة: ٥ محاولات خلال دقيقة تقفل الدخول دقيقة
+        function mbkReadFails(kind) {
+            const now = Date.now();
+            try { return JSON.parse(localStorage.getItem("mbk_fail_" + kind) || "[]").filter(t => now - t < 60000); } catch (e) { return []; }
+        }
+        function mbkNoteFail(kind) {
+            const a = mbkReadFails(kind); a.push(Date.now());
+            try { localStorage.setItem("mbk_fail_" + kind, JSON.stringify(a)); } catch (e) {}
+        }
+        function mbkLockLeft(kind) {
+            const a = mbkReadFails(kind);
+            return a.length >= 5 ? Math.max(1, Math.ceil((60000 - (Date.now() - a[0])) / 1000)) : 0;
+        }
+        function mbkClearFail(kind) { try { localStorage.removeItem("mbk_fail_" + kind); } catch (e) {} }
+
+        async function mbkWaitCloud(ms = 15000) {
+            if (!window.cloudReady) return false;
+            const timeout = new Promise(r => setTimeout(() => r(false), ms));
+            const ok = await Promise.race([window.cloudReady, timeout]);
+            return !!(ok && window.fbx);
+        }
+        async function mbkGetMember(id) {
+            const s = await window.fbx.getDoc(window.fbx.doc(window.fbx.db, "mbk_members", id));
+            return s.exists() ? s.data() : null;
+        }
+        function mbkCopy(text) {
+            try { navigator.clipboard.writeText(String(text)); showToast("تم النسخ", "success"); }
+            catch (e) { showToast("تعذر النسخ تلقائيًا، انسخ يدويًا", "warning"); }
+        }
+
+        // نافذة سؤال/تأكيد عامة
+        function mbkAsk(opts) {
+            return new Promise(resolve => {
+                const modal = document.getElementById("mbk-ask-modal");
+                const input = document.getElementById("mbk-ask-input");
+                const ok = document.getElementById("mbk-ask-ok");
+                const cancel = document.getElementById("mbk-ask-cancel");
+                document.getElementById("mbk-ask-title").textContent = opts.title || "";
+                document.getElementById("mbk-ask-text").textContent = opts.text || "";
+                input.classList.toggle("hidden", !opts.input);
+                input.value = "";
+                input.placeholder = opts.placeholder || "";
+                ok.textContent = opts.okText || "موافق";
+                modal.classList.remove("hidden");
+                if (opts.input) setTimeout(() => input.focus(), 30);
+                const done = (v) => {
+                    modal.classList.add("hidden");
+                    ok.onclick = null; cancel.onclick = null; input.onkeydown = null;
+                    resolve(v);
+                };
+                ok.onclick = () => done(opts.input ? input.value : true);
+                cancel.onclick = () => done(null);
+                input.onkeydown = (e) => { if (e.key === "Enter") done(input.value); };
+            });
+        }
+
+        // ---------------------------------------------------------------
+        // تبويبات البوابة
+        // ---------------------------------------------------------------
+        function gateSwitchTab(name) {
+            ["staff", "student", "timss"].forEach(t => {
+                document.getElementById("gate-pane-" + t)?.classList.toggle("hidden", t !== name);
+                const b = document.getElementById("gate-tab-" + t);
+                if (!b) return;
+                const on = t === name;
+                b.classList.toggle("bg-emerald-600", on);
+                b.classList.toggle("text-white", on);
+                b.classList.toggle("border-emerald-400/50", on);
+                b.classList.toggle("bg-[#0b1120]", !on);
+                b.classList.toggle("text-slate-300", !on);
+                b.classList.toggle("border-slate-700", !on);
+            });
+        }
+        function openTimssPlatform() { window.open(TIMSS_URL, "_blank", "noopener"); }
+        function toggleOwnerSetup() { document.getElementById("gate-owner-setup")?.classList.toggle("hidden"); }
+
+        // ---------------------------------------------------------------
+        // دخول المعلمين والإدارة
+        // ---------------------------------------------------------------
+        function completeStaffLogin(id, member, hash, silent) {
+            appSettings.currentRole = member.role;
+            appSettings.currentUserName = member.name;
+            appSettings.currentMemberId = id;
+            appSettings.currentStudentClass = "";
+            appSettings.currentStudentName = "";
+            try { localStorage.setItem(SESSION_KEY, JSON.stringify({ id, proof: hash })); } catch (e) {}
+            if (typeof window.startStaffCloudSync === "function") window.startStaffCloudSync();
+            unlockPlatformUI();
+            if (!silent) showToast(`مرحباً بك ${member.name}`, "success");
+        }
+
+        async function gateStaffLogin() {
+            const id = mbkNormDigits(document.getElementById("gateStaffIdInput")?.value || "").trim();
+            const pin = mbkNormPin(document.getElementById("gateStaffPinInput")?.value || "");
+            if (!/^\d{6}$/.test(id) || !pin) {
+                showToast("⚠️ أدخل معرّف الدخول (٦ أرقام) والرمز السري", "warning");
+                return;
+            }
+            const left = mbkLockLeft("staff");
+            if (left > 0) { showToast(`⛔ محاولات كثيرة، انتظر ${left} ثانية`, "error"); return; }
+            const btn = document.getElementById("gateStaffLoginBtn");
+            if (btn) btn.disabled = true;
+            try {
+                if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة، تحقق من الإنترنت وأعد المحاولة", "error"); return; }
+                const m = await mbkGetMember(id);
+                const hash = await mbkHash(id, pin);
+                if (!m || m.pinHash !== hash) {
+                    mbkNoteFail("staff");
+                    showToast("❌ معرّف الدخول أو الرمز غير صحيح", "error");
+                    return;
+                }
+                if (m.status === "suspended") { showToast("⛔ حسابك موقوف مؤقتاً، راجع صاحب المنصة", "error"); return; }
+                if (m.status === "pending") { showToast("🟠 حسابك بانتظار موافقة صاحب المنصة", "warning"); return; }
+                if (m.status !== "active") { showToast("🚫 هذا الحساب غير مفعّل", "error"); return; }
+                mbkClearFail("staff");
+                completeStaffLogin(id, m, hash, false);
+            } catch (e) {
+                showToast("❌ تعذر التحقق: " + (e.code || e.message), "error");
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function tryResumeStaffSession() {
+            let s = null;
+            try { s = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch (e) {}
+            if (!s || !s.id || !s.proof) return false;
+            if (!(await mbkWaitCloud())) return false;
+            try {
+                const m = await mbkGetMember(s.id);
+                if (!m || m.status !== "active" || m.pinHash !== s.proof) {
+                    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+                    return false;
+                }
+                completeStaffLogin(s.id, m, s.proof, true);
+                return true;
+            } catch (e) { return false; }
+        }
+
+        function mbkNameKey(name) {
+    return String(name || "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, " ").trim().toLowerCase();
+}
+async function mbkNameDocId(name) {
+    const d = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("name:" + mbkNameKey(name)));
+    return Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+}
+
+async function mbkCreateMember({ name, role, pin, createdBy, status, inviteCode }) {
+    const now = Date.now();
+    const fx = window.fbx;
+    const nameRef = fx.doc(fx.db, "mbk_names", await mbkNameDocId(name));
+    for (let i = 0; i < 25; i++) {
+        const id = mbkRandId();
+        const hash = await mbkHash(id, pin);
+        const ref = fx.doc(fx.db, "mbk_members", id);
+        const invRef = inviteCode ? fx.doc(fx.db, "mbk_invites", inviteCode) : null;
+        try {
+            await fx.runTransaction(fx.db, async (tx) => {
+                let inv = null;
+                if (invRef) {
+                    const is = await tx.get(invRef);
+                    inv = is.exists() ? is.data() : null;
+                    if (!inv || inv.status !== "open" || (inv.expiresAt || 0) < now) throw new Error("invite-invalid");
+                }
+                const ns = await tx.get(nameRef);
+                if (ns.exists()) throw new Error("name-exists");
+                const s = await tx.get(ref);
+                if (s.exists()) throw new Error("exists");
+                tx.set(nameRef, { id, createdAt: now });
+                tx.set(ref, { name, role, status: status || "active", pinHash: hash, pinChangedAt: now, createdAt: now, createdBy: createdBy || "", updatedAt: now });
+                if (invRef) tx.set(invRef, { ...inv, status: "used", usedBy: id, usedAt: now });
+            });
+            return id;
+        } catch (e) {
+            if (e && e.message !== "exists") throw e;
+        }
+    }
+    throw new Error("id-generation-failed");
+}
+
+// ---------------------------------------------------------------
+// دعوات المعلمين الجدد
+// ---------------------------------------------------------------
+function toggleInviteBox() { document.getElementById("gate-invite")?.classList.toggle("hidden"); }
+
+async function gateInviteRegister() {
+    const code = String(document.getElementById("inviteCodeInput")?.value || "").trim().toUpperCase();
+    const name = String(document.getElementById("inviteNameInput")?.value || "").replace(/\s+/g, " ").trim();
+    const pin = mbkNormPin(document.getElementById("invitePinInput")?.value || "");
+    if (!/^[A-Z2-9]{8}$/.test(code)) { showToast("⚠️ اكتب رمز الدعوة (٨ خانات)", "warning"); return; }
+    if (name.length < 3) { showToast("⚠️ اكتب اسمك الثلاثي", "warning"); return; }
+    if (pin.length < 6) { showToast("⚠️ الرمز السري يجب ألا يقل عن ٦ خانات", "warning"); return; }
+    const left = mbkLockLeft("invite");
+    if (left > 0) { showToast(`⛔ محاولات كثيرة، انتظر ${left} ثانية`, "error"); return; }
+    const btn = document.getElementById("gateInviteBtn");
+    if (btn) btn.disabled = true;
+    try {
+        if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+        const id = await mbkCreateMember({ name, role: "teacher", pin, createdBy: "invite:" + code, status: "pending", inviteCode: code });
+        mbkClearFail("invite");
+        const box = document.getElementById("inviteResult");
+        if (box) {
+            box.classList.remove("hidden");
+            box.innerHTML = `<div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-3 space-y-1.5 text-center">
+                <div class="text-xs text-emerald-300 font-black">✅ تم إنشاء حسابك</div>
+                <div class="text-xs text-slate-300">معرّف دخولك (احفظه، لن يظهر مرة أخرى): <strong class="font-mono text-lg text-amber-300 tracking-widest">${mbkEsc(id)}</strong></div>
+                <div class="text-[11px] text-slate-400">حسابك الآن بانتظار موافقة صاحب المنصة، وبعدها تدخل بالمعرّف والرمز الذي اخترته.</div>
+                <button onclick="mbkCopy('${mbkEsc(id)}')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">📋 نسخ المعرّف</button></div>`;
+        }
+        document.getElementById("invitePinInput").value = "";
+    } catch (e) {
+        if (e.message === "name-exists") showToast("⚠️ هذا الاسم مسجّل مسبقًا، لا يمكن تكراره", "error");
+        else if (e.message === "invite-invalid") { mbkNoteFail("invite"); showToast("❌ رمز الدعوة غير صحيح أو منتهٍ أو مستعمل", "error"); }
+        else showToast("❌ تعذر الإنشاء: " + (e.code || e.message), "error");
+    } finally {
+        if (btn) btn.disabled = false;
+    }
+}
+
+async function createInvite() {
+    if (appSettings.currentRole !== "owner") return;
+    try {
+        if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+        const fx = window.fbx;
+        const now = Date.now();
+        for (let i = 0; i < 25; i++) {
+            const a = new Uint32Array(8); window.crypto.getRandomValues(a);
+            const code = Array.from(a).map(n => CODE_ALPHABET[n % CODE_ALPHABET.length]).join("");
+            const ref = fx.doc(fx.db, "mbk_invites", code);
+            try {
+                await fx.runTransaction(fx.db, async (tx) => {
+                    const s = await tx.get(ref);
+                    if (s.exists()) throw new Error("exists");
+                    tx.set(ref, { code, status: "open", createdAt: now, expiresAt: now + 48 * 3600 * 1000, createdBy: appSettings.currentMemberId || "" });
+                });
+                const card = document.getElementById("invite-created-card");
+                if (card) {
+                    card.classList.remove("hidden");
+                    card.innerHTML = `<div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-3 text-xs space-y-1">
+                        <div class="font-black text-emerald-300">✅ دعوة جديدة (صالحة ٤٨ ساعة، لمعلم واحد فقط):</div>
+                        <div><strong class="font-mono text-xl text-amber-300 tracking-widest">${mbkEsc(code)}</strong> <button onclick="mbkCopy('${mbkEsc(code)}')" class="text-slate-300 hover:text-white">📋</button></div></div>`;
+                }
+                await refreshInvites();
+                return;
+            } catch (e) { if (e && e.message !== "exists") throw e; }
+        }
+    } catch (e) { showToast("❌ تعذر إنشاء الدعوة: " + (e.code || e.message), "error"); }
+}
+
+async function refreshInvites() {
+    const box = document.getElementById("invites-list");
+    if (!box || appSettings.currentRole !== "owner") return;
+    try {
+        if (!(await mbkWaitCloud())) return;
+        const snap = await window.fbx.getDocs(window.fbx.collection(window.fbx.db, "mbk_invites"));
+        const rows = [];
+        snap.forEach(d => rows.push(d.data()));
+        rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        const now = Date.now();
+        box.innerHTML = rows.length === 0 ? `<div class="text-[11px] text-slate-500">لا توجد دعوات</div>` : rows.slice(0, 15).map(r => {
+            const st = r.status === "used" ? "✔ مستعملة" : r.status === "revoked" ? "🚫 ملغاة" : ((r.expiresAt || 0) < now ? "⌛ منتهية" : "🟢 مفتوحة");
+            const open = r.status === "open" && (r.expiresAt || 0) >= now;
+            return `<div class="flex items-center justify-between gap-2 bg-[#0b1120] border border-slate-800 rounded-xl px-3 py-1.5 text-xs">
+                <span class="font-mono tracking-widest text-amber-300">${mbkEsc(r.code)}</span><span class="text-slate-400">${st}</span>
+                ${open ? `<button onclick="revokeInvite('${mbkEsc(r.code)}')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-2 py-1 rounded-lg text-[11px]">إلغاء</button>` : "<span></span>"}</div>`;
+        }).join("");
+    } catch (e) { box.innerHTML = `<div class="text-[11px] text-rose-400">تعذر تحميل الدعوات</div>`; }
+}
+
+async function revokeInvite(code) {
+    try {
+        await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_invites", code), { status: "revoked" }, { merge: true });
+        await refreshInvites();
+    } catch (e) { showToast("❌ تعذر الإلغاء", "error"); }
+}
+
+// إعداد حساب صاحب المنصة لأول مرة، بالرمز المسجّل يدويًا في users_security/owner_master
+        async function gateOwnerSetup() {
+            const code = (document.getElementById("setupCodeInput")?.value || "").trim();
+            const name = (document.getElementById("setupNameInput")?.value || "").trim();
+            const pin = mbkNormPin(document.getElementById("setupPinInput")?.value || "");
+            if (!code || !name) { showToast("⚠️ اكتب رمز الإعداد واسمك", "warning"); return; }
+            if (pin.length < 6) { showToast("⚠️ الرمز السري يجب ألا يقل عن ٦ خانات", "warning"); return; }
+            const left = mbkLockLeft("setup");
+            if (left > 0) { showToast(`⛔ محاولات كثيرة، انتظر ${left} ثانية`, "error"); return; }
+            const btn = document.getElementById("gateOwnerSetupBtn");
+            if (btn) btn.disabled = true;
+            try {
+                if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+                const fx = window.fbx;
+                const qs = await fx.getDocs(fx.query(fx.collection(fx.db, "mbk_members"), fx.where("role", "==", "owner"), fx.limit(1)));
+                if (!qs.empty) { showToast("ℹ️ تم إعداد حساب صاحب المنصة مسبقاً، سجّل الدخول بمعرّفك", "info"); return; }
+                const legacyRef = fx.doc(fx.db, "artifacts", "mbk-math-platform-oman", "users_security", "owner_master");
+                const lg = await fx.getDoc(legacyRef);
+                const ld = lg.exists() ? lg.data() : null;
+                if (!ld || String(ld.code || "").trim() !== code || (ld.status && ld.status !== "active")) {
+                    mbkNoteFail("setup");
+                    showToast("❌ رمز الإعداد غير صحيح", "error");
+                    return;
+                }
+                mbkClearFail("setup");
+                const id = await mbkCreateMember({ name, role: "owner", pin, createdBy: "setup" });
+                await fx.setDoc(legacyRef, { status: "migrated", code: "", migratedAt: Date.now() }, { merge: true });
+                const box = document.getElementById("setupResult");
+                if (box) {
+                    box.classList.remove("hidden");
+                    box.innerHTML = `<div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-3 space-y-2 text-center">
+                        <div class="text-xs text-emerald-300 font-black">✅ تم إنشاء حساب صاحب المنصة</div>
+                        <div class="text-xs text-slate-300">معرّف دخولك (احفظه): <strong class="font-mono text-lg text-amber-300 tracking-widest">${mbkEsc(id)}</strong></div>
+                        <div class="flex gap-2 justify-center">
+                            <button onclick="mbkCopy('${mbkEsc(id)}')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-[11px]">📋 نسخ المعرّف</button>
+                            <button onclick="document.getElementById('gateStaffIdInput').value='${mbkEsc(id)}'; document.getElementById('gate-owner-setup').classList.add('hidden'); document.getElementById('gateStaffPinInput').focus();" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3 py-1.5 rounded-lg text-[11px]">متابعة إلى الدخول</button>
+                        </div></div>`;
+                }
+            } catch (e) {
+                showToast("❌ تعذر الإعداد: " + (e.code || e.message), "error");
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        // ---------------------------------------------------------------
+        // حسابي: تغيير الرمز + الخروج
+        // ---------------------------------------------------------------
         function openTeacherRoleModal() {
-            const modal = document.getElementById("supervisor-auth-modal");
-            const banner = document.getElementById("active-session-logout-banner");
-            const loggedName = document.getElementById("modal-logged-in-name");
-            const supPanel = document.getElementById("unlocked-supervisor-panel");
-
-            if (modal) modal.classList.remove("hidden");
-            if (appSettings.currentRole && appSettings.currentRole !== "student") {
-                banner?.classList.remove("hidden");
-                if (loggedName) loggedName.textContent = appSettings.currentUserName || SUPERVISOR_NAME;
-            } else {
-                banner?.classList.add("hidden");
-            }
-            if (appSettings.currentRole === "supervisor") {
-                supPanel?.classList.remove("hidden");
-            } else {
-                supPanel?.classList.add("hidden");
-            }
+            if (!appSettings.currentRole || appSettings.currentRole === "student") return;
+            document.getElementById("acct-name").textContent = appSettings.currentUserName || "";
+            document.getElementById("acct-role").textContent = ROLE_LABELS[appSettings.currentRole] || appSettings.currentRole;
+            document.getElementById("acct-id").textContent = appSettings.currentMemberId || "";
+            ["acctOldPin", "acctNewPin", "acctNewPin2"].forEach(i => { const el = document.getElementById(i); if (el) el.value = ""; });
+            const adm = appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor";
+            document.getElementById("acct-admin-tools")?.classList.toggle("hidden", !adm);
+            document.getElementById("supervisor-auth-modal")?.classList.remove("hidden");
         }
+        function closeTeacherRoleModal() { document.getElementById("supervisor-auth-modal")?.classList.add("hidden"); }
 
-        function closeTeacherRoleModal() {
-            document.getElementById("supervisor-auth-modal")?.classList.add("hidden");
-        }
-
-        function loginOrRegisterTeacher() {
-            const name = document.getElementById("activeTeacherNameInput")?.value.trim() || "";
-            const pin = document.getElementById("teacherPrivatePinInput")?.value.trim() || "";
-            if (!name) {
-                showToast("يرجى اختيار أو كتابة اسم المعلم", "warning");
-                return;
+        async function changeOwnPin() {
+            const id = appSettings.currentMemberId;
+            const oldPin = mbkNormPin(document.getElementById("acctOldPin")?.value || "");
+            const p1 = mbkNormPin(document.getElementById("acctNewPin")?.value || "");
+            const p2 = mbkNormPin(document.getElementById("acctNewPin2")?.value || "");
+            if (!id || !oldPin || !p1) { showToast("⚠️ أكمل الحقول", "warning"); return; }
+            if (p1.length < 6) { showToast("⚠️ الرمز الجديد يجب ألا يقل عن ٦ خانات", "warning"); return; }
+            if (p1 !== p2) { showToast("⚠️ تأكيد الرمز غير مطابق", "warning"); return; }
+            const left = mbkLockLeft("pinchange");
+            if (left > 0) { showToast(`⛔ محاولات كثيرة، انتظر ${left} ثانية`, "error"); return; }
+            try {
+                if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+                const m = await mbkGetMember(id);
+                if (!m || m.pinHash !== await mbkHash(id, oldPin)) {
+                    mbkNoteFail("pinchange");
+                    showToast("❌ الرمز الحالي غير صحيح", "error");
+                    return;
+                }
+                mbkClearFail("pinchange");
+                const newHash = await mbkHash(id, p1);
+                const now = Date.now();
+                await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_members", id), { pinHash: newHash, pinChangedAt: now, updatedAt: now }, { merge: true });
+                try { localStorage.setItem(SESSION_KEY, JSON.stringify({ id, proof: newHash })); } catch (e) {}
+                ["acctOldPin", "acctNewPin", "acctNewPin2"].forEach(i => { const el = document.getElementById(i); if (el) el.value = ""; });
+                showToast("✅ تم تغيير رمزك السري", "success");
+            } catch (e) {
+                showToast("❌ تعذر التغيير: " + (e.code || e.message), "error");
             }
-            if (teacherPinsData[name] && pin !== teacherPinsData[name]) {
-                showToast("رمز المعلم غير صحيح", "error");
-                return;
-            }
-            if (pin) teacherPinsData[name] = pin;
-
-            appSettings.currentRole = "teacher";
-            appSettings.currentUserName = name;
-            appSettings.currentStudentClass = "";
-            appSettings.currentStudentName = "";
-            syncAllToCloud();
-            closeTeacherRoleModal();
-            unlockPlatformUI();
-            showToast(`مرحباً بك أستاذ ${name}`, "success");
-        }
-
-        function verifySupervisorPin() {
-            const entered = document.getElementById("supervisorPinInput")?.value.trim() || "";
-            if (entered !== String(appSettings.supervisorPin || "1985")) {
-                showToast("رمز المشرف العام غير صحيح", "error");
-                return;
-            }
-            appSettings.currentRole = "supervisor";
-            appSettings.currentUserName = SUPERVISOR_NAME;
-            appSettings.currentStudentClass = "";
-            appSettings.currentStudentName = "";
-            syncAllToCloud();
-            closeTeacherRoleModal();
-            unlockPlatformUI();
-            showToast("تم تفعيل وضع المشرف العام بنجاح", "success");
-        }
-
-        function updateSupervisorPin() {
-            const newPin = document.getElementById("newSupervisorPinInput")?.value.trim() || "";
-            if (!newPin) return;
-            appSettings.supervisorPin = newPin;
-            syncAllToCloud();
-            showToast("تم تحديث رمز المشرف العام", "success");
-        }
-
-        function logoutCurrentTeacher() {
-            logoutCurrentUser();
-            closeTeacherRoleModal();
         }
 
         function logoutCurrentUser() {
+            try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+            try { if (typeof window.stopStaffCloudSync === "function") window.stopStaffCloudSync(); } catch (e) {}
             appSettings.currentRole = null;
             appSettings.currentUserName = "";
             appSettings.currentStudentClass = "";
             appSettings.currentStudentName = "";
-            try {
-                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
-            } catch (e) {}
-            document.getElementById("app-main-header")?.classList.add("hidden");
-            document.getElementById("app-main-content")?.classList.add("hidden");
-            document.getElementById("mandatory-login-gate")?.classList.remove("hidden");
-            populateGateClassAndTeacherLists();
-            showToast("تم تسجيل الخروج بنجاح", "info");
+            appSettings.currentMemberId = "";
+            if (!window.__studentMode) {
+                try { localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings)); } catch (e) {}
+            }
+            location.reload();
         }
 
-              // دالة مساعدة لتحويل اسم المعلم إلى معرّف آمن في Firestore
-        function toSafeUserId(name) {
-            return 'teacher_' + encodeURIComponent(name.trim()).replace(/%/g, '_');
+        // ---------------------------------------------------------------
+        // إدارة الأعضاء (لصاحب المنصة)
+        // ---------------------------------------------------------------
+        let membersCache = {};
+        let membersUnsub = null;
+
+        function startMembersListener() {
+            try { refreshInvites(); } catch (e) {}
+            if (membersUnsub || appSettings.currentRole !== "owner" || !window.fbx) return;
+            membersUnsub = window.fbx.onSnapshot(window.fbx.collection(window.fbx.db, "mbk_members"), (snap) => {
+                const c = {};
+                snap.forEach(d => { c[d.id] = d.data(); });
+                membersCache = c;
+                renderMembersTable();
+            }, (err) => showToast("❌ تعذر تحميل الأعضاء: " + (err.code || err.message), "error"));
         }
 
-        // 1. دخول المعلم الإجباري بالرمز السري من السحابة
-        async function loginFromGateAsTeacher() {
-            const name = document.getElementById("gateRegisteredTeachersSelect")?.value.trim() || "";
-            const pin = document.getElementById("gateTeacherPinInput")?.value.trim() || "";
-            if (!name || !pin) {
-                showToast("⚠️ يرجى اختيار اسمك وإدخال رمز الدخول الإجباري", "warning");
+        function fmtMemberDate(ts) {
+            if (!ts) return "—";
+            try { return new Date(ts).toLocaleString("ar-OM", { dateStyle: "short", timeStyle: "short" }); } catch (e) { return "—"; }
+        }
+
+        function renderMembersTable() {
+            const tbody = document.getElementById("members-tbody");
+            if (!tbody) return;
+            const rows = Object.entries(membersCache).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+            if (rows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-3 py-6 text-center text-slate-500">لا يوجد أعضاء بعد</td></tr>`;
                 return;
             }
-            if (!window.securityBridge) {
-                showToast("⏳ جاري الاتصال بالسحابة الأمنية، حاول بعد ثانيتين...", "info");
-                return;
-            }
-            showToast("🔐 جاري التحقق من الرمز وصلاحية الحساب...", "info");
-            try {
-                const res = await window.securityBridge.verifyUserLogin(toSafeUserId(name), pin);
-                if (!res.ok) {
-                    if (res.reason === 'suspended') showToast("⛔ تم إيقاف حسابك مؤقتاً من قبل صاحب المنصة", "error");
-                    else if (res.reason === 'banned') showToast("🚫 هذا الحساب موقوف بشكل دائم", "error");
-                    else if (res.reason === 'not_found') showToast("❌ حسابك غير مفعل بعد لدى صاحب المنصة", "error");
-                    else showToast("❌ رمز الدخول السري غير صحيح", "error");
-                    return;
-                }
-                appSettings.currentRole = "teacher";
-                appSettings.currentUserName = name;
-                appSettings.currentStudentClass = "";
-                appSettings.currentStudentName = "";
-                unlockPlatformUI();
-                showToast(`✅ مرحباً بك أستاذ ${name}`, "success");
-            } catch (e) {
-                showToast("❌ تعذر التحقق السحابي: " + e.message, "error");
-            }
+            const me = appSettings.currentMemberId;
+            tbody.innerHTML = rows.map(([id, m]) => {
+                const self = id === me;
+                const acts = self ? `<span class="text-slate-500">حسابك</span>` : `
+                    <button onclick="resetMemberPin('${mbkEsc(id)}')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-2 py-1 rounded-lg text-[11px]">🔑 رمز جديد</button>
+                    ${m.status === "active"
+                        ? `<button onclick="setMemberStatus('${mbkEsc(id)}','suspended')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2 py-1 rounded-lg text-[11px]">⏸ إيقاف</button>`
+                        : `<button onclick="setMemberStatus('${mbkEsc(id)}','active')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-1 rounded-lg text-[11px]">▶ تفعيل</button>`}
+                    ${m.status !== "banned" ? `<button onclick="setMemberStatus('${mbkEsc(id)}','banned')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-2 py-1 rounded-lg text-[11px]">🚫 حظر</button>` : ""}`;
+                return `<tr>
+                    <td class="px-3 py-2.5 font-black text-white">${mbkEsc(m.name)}</td>
+                    <td class="px-3 py-2.5 text-amber-300">${mbkEsc(ROLE_LABELS[m.role] || m.role)}</td>
+                    <td class="px-3 py-2.5 font-mono text-sky-300"><span>${mbkEsc(id)}</span> <button onclick="mbkCopy('${mbkEsc(id)}')" class="text-slate-400 hover:text-white">📋</button></td>
+                    <td class="px-3 py-2.5">${mbkEsc(STATUS_LABELS[m.status] || m.status)}</td>
+                    <td class="px-3 py-2.5 text-slate-400">${mbkEsc(fmtMemberDate(m.pinChangedAt))}</td>
+                    <td class="px-3 py-2.5 space-x-1 space-x-reverse">${acts}</td></tr>`;
+            }).join("");
         }
 
-        // 2. دخول المشرف العام أو صاحب المنصة من السحابة
-        async function loginFromGateAsSupervisor() {
-            const roleChoice = document.getElementById("gateAdminRoleSelect")?.value || "supervisor";
-            const entered = document.getElementById("gateSupervisorPinInput")?.value.trim() || "";
-            if (!entered) {
-                showToast("⚠️ يرجى إدخال الرمز السري", "warning");
-                return;
-            }
-            const targetId = roleChoice === "owner" ? "owner_master" : "supervisor_master";
-            showToast("🔐 جاري التحقق السحابي...", "info");
-            try {
-                const res = await window.securityBridge.verifyUserLogin(targetId, entered);
-                if (!res.ok) {
-                    if (res.reason === 'suspended' || res.reason === 'banned') {
-                        showToast("⛔ هذا الحساب موقوف حالياً من قبل صاحب المنصة", "error");
-                    } else {
-                        showToast("❌ الرمز السري غير صحيح", "error");
-                    }
-                    return;
-                }
-                appSettings.currentRole = roleChoice;
-                appSettings.currentUserName = res.user.name;
-                if (roleChoice === "owner") sessionStorage.setItem("mbk_owner_key", entered);
-                unlockPlatformUI();
-                if (roleChoice === "owner") openOwnerSecurityModal();
-                showToast(`👑 مرحباً بك ${res.user.name}`, "success");
-            } catch (e) {
-                showToast("❌ خطأ في الاتصال: " + e.message, "error");
-            }
-        }
+        function normName(s) { return String(s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
 
-        // 3. لوحة تحكم صاحب المنصة السرية (تغيير الأكواد + إيقاف مؤقت أو دائم)
-        function openOwnerSecurityModal() {
+        async function addMember() {
             if (appSettings.currentRole !== "owner") return;
-            let modal = document.getElementById("owner-security-modal");
-            if (!modal) {
-                const teachers = Array.from(new Set([SUPERVISOR_NAME, ...Object.values(classOwnersData).filter(Boolean)]));
-                const opts = teachers.map(t => `<option value="${t === SUPERVISOR_NAME ? 'supervisor_master' : toSafeUserId(t)}" data-name="${t}">${t}</option>`).join("");
-                const html = `
-                <div id="owner-security-modal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 no-print">
-                    <div class="bg-[#111827] border border-amber-500/60 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-                        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                            <h3 class="text-amber-400 font-black text-base">🛡️ لوحة تحكم صاحب المنصة السرية</h3>
-                            <button onclick="document.getElementById('owner-security-modal').classList.add('hidden')" class="text-slate-400 hover:text-white font-bold">✕</button>
-                        </div>
-                        <div class="space-y-3 text-xs">
-                            <label class="block text-slate-300 font-bold">اختر المعلم أو المشرف:</label>
-                            <select id="ownerTargetUserSelect" class="w-full bg-[#1e293b] border border-slate-700 text-white font-bold rounded-xl p-2.5">${opts}</select>
-                            
-                            <label class="block text-slate-300 font-bold">تعيين / تغيير رمز الدخول السري:</label>
-                            <input type="text" id="ownerNewUserCodeInput" placeholder="اكتب الرمز السري الجديد..." class="w-full bg-[#1e293b] border border-slate-700 text-emerald-300 font-mono text-center rounded-xl p-2.5">
-                            
-                            <label class="block text-slate-300 font-bold">حالة الحساب والصلاحية:</label>
-                            <select id="ownerUserStatusSelect" class="w-full bg-[#1e293b] border border-slate-700 text-amber-300 font-bold rounded-xl p-2.5">
-                                <option value="active">🟢 نشط (يُسمح له بالدخول)</option>
-                                <option value="suspended">🟡 إيقاف مؤقت (تعليق الدخول)</option>
-                                <option value="banned">🔴 إيقاف دائم (حظر نهائي)</option>
-                            </select>
-                            
-                            <button onclick="saveOwnerSecurityChanges()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-3 rounded-xl shadow-lg mt-2">
-                                💾 حفظ وتطبيق التغيير فوراً وبسرية
-                            </button>
-                        </div>
-                    </div>
-                </div>`;
-                document.body.insertAdjacentHTML("beforeend", html);
-                modal = document.getElementById("owner-security-modal");
+            const name = (document.getElementById("memberNameInput")?.value || "").replace(/\s+/g, " ").trim();
+            const role = document.getElementById("memberRoleSelect")?.value === "supervisor" ? "supervisor" : "teacher";
+            const pin = mbkNormPin(document.getElementById("memberPinInput")?.value || "");
+            if (!name) { showToast("⚠️ اكتب اسم العضو", "warning"); return; }
+            if (pin.length < 6) { showToast("⚠️ الرمز السري يجب ألا يقل عن ٦ خانات", "warning"); return; }
+            if (Object.values(membersCache).some(m => normName(m.name) === normName(name))) {
+                showToast("⚠️ يوجد عضو بهذا الاسم مسبقاً", "warning");
+                return;
             }
-            modal.classList.remove("hidden");
-        }
-
-        async function saveOwnerSecurityChanges() {
-            const ownerKey = sessionStorage.getItem("mbk_owner_key");
-            if (!ownerKey || appSettings.currentRole !== "owner") return;
-            const sel = document.getElementById("ownerTargetUserSelect");
-            const targetId = sel.value;
-            const targetName = sel.options[sel.selectedIndex].getAttribute("data-name");
-            const newCode = document.getElementById("ownerNewUserCodeInput").value.trim();
-            const status = document.getElementById("ownerUserStatusSelect").value;
-
-            const payload = {
-                name: targetName,
-                role: targetId === "supervisor_master" ? "supervisor" : "teacher",
-                status: status
-            };
-            if (newCode) payload.code = newCode;
-
+            const btn = document.getElementById("memberAddBtn");
+            if (btn) btn.disabled = true;
             try {
-                await window.securityBridge.manageUserSecurity(ownerKey, targetId, payload);
-                showToast(`✅ تم تحديث بيانات وحالة (${targetName}) بنجاح وسرية`, "success");
-                document.getElementById("ownerNewUserCodeInput").value = "";
+                if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+                const id = await mbkCreateMember({ name, role, pin, createdBy: appSettings.currentMemberId });
+                document.getElementById("memberNameInput").value = "";
+                document.getElementById("memberPinInput").value = "";
+                const card = document.getElementById("memberCreatedCard");
+                if (card) {
+                    card.classList.remove("hidden");
+                    card.innerHTML = `<div class="bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-3.5 space-y-1.5 text-xs">
+                        <div class="font-black text-emerald-300">✅ تمت إضافة (${mbkEsc(name)}) — سلّمه هذه البيانات الآن، فالرمز لا يظهر بعد ذلك:</div>
+                        <div>معرّف الدخول: <strong class="font-mono text-base text-amber-300 tracking-widest">${mbkEsc(id)}</strong> <button onclick="mbkCopy('${mbkEsc(id)}')" class="text-slate-300 hover:text-white">📋</button></div>
+                        <div>الرمز السري: <strong class="font-mono text-base text-amber-300">${mbkEsc(pin)}</strong></div></div>`;
+                }
+                showToast("✅ تمت إضافة العضو", "success");
             } catch (e) {
-                showToast("❌ فشل التحديث: تأكد من صحة رمز صاحب المنصة", "error");
+                showToast(e.message === "name-exists" ? "⚠️ يوجد عضو بهذا الاسم مسبقاً" : "❌ تعذرت الإضافة: " + (e.code || e.message), "error");
+            } finally {
+                if (btn) btn.disabled = false;
             }
         }
 
-        // 4. دخول الطالب للامتحان التجريبي (40 درجة)
-        function loginFromGateAsStudent() {
-            const cls = document.getElementById("gateStudentClassSelect")?.value || "";
-            const stu = document.getElementById("gateStudentNameSelect")?.value || "";
-            const modelNum = Number(document.getElementById("gateMockModelSelect")?.value || 1);
-            if (!cls || !stu) {
-                showToast("يرجى اختيار الصف واسم الطالب أولاً", "warning");
-                return;
-            }
-            appSettings.currentRole = "student";
-            appSettings.currentStudentClass = cls;
-            appSettings.currentStudentName = stu;
-            appSettings.currentUserName = stu;
-            activeMockExamModelNumber = modelNum;
-            unlockPlatformUI();
-            loadSavedMockExamModel(modelNum);
-        }
-
-        // 5. دخول الطالب إلى جلسة TIMSS مع قفل الاسم تلقائياً
-        function populateTimssStudentNames() {
-            const cls = document.getElementById("gateTimssClassSelect")?.value || "";
-            const nameSel = document.getElementById("gateTimssStudentSelect");
-            if (!nameSel) return;
-            const list = classesData[cls] || [];
-            nameSel.innerHTML = `<option value="">-- اختر اسمك --</option>` + list.map(st => `<option value="${st}">${st}</option>`).join("");
-        }
-
-        async function loginFromGateAsTimssStudent() {
-            const code = document.getElementById("gateTimssCodeInput")?.value.trim() || "";
-            const cls = document.getElementById("gateTimssClassSelect")?.value || "";
-            const stu = document.getElementById("gateTimssStudentSelect")?.value || "";
-            if (code.length !== 6 || !cls || !stu) {
-                showToast("⚠️ أدخل رمز الجلسة (6 خانات) واختر الصف والاسم", "warning");
-                return;
-            }
-            const session = await window.securityBridge.getTimssSession(code);
-            if (!session || !session.active) {
-                showToast("❌ رمز جلسة TIMSS غير صحيح أو الجلسة مغلقة", "error");
-                return;
-            }
-            const lockedStudents = session.lockedStudents || {};
-            if (lockedStudents[stu] === true) {
-                showToast("🔒 تم قفل اسمك بعد دخولك السابق، اطلب من المعلم إعادة فتحه", "error");
-                return;
-            }
-            lockedStudents[stu] = true;
-            await window.securityBridge.saveTimssSession(code, { lockedStudents });
-
-            appSettings.currentRole = "student";
-            appSettings.currentStudentClass = cls;
-            appSettings.currentStudentName = stu;
-            appSettings.currentUserName = stu;
-            appSettings.timssSessionCode = code;
-            unlockPlatformUI();
-            showToast(`🌐 أهلاً بك في اختبار TIMSS الرسمي يا ${stu}`, "success");
-        }
-
-
-        function saveExternalCloudConfig() {
-            const raw = document.getElementById("externalFirebaseConfigInput")?.value.trim() || "";
-            if (!raw) return;
+        async function resetMemberPin(id) {
+            const m = membersCache[id];
+            if (!m || id === appSettings.currentMemberId) return;
+            const v = await mbkAsk({ title: "تعيين رمز جديد", text: `اكتب الرمز السري الجديد للعضو (${m.name}) — ٦ خانات فأكثر:`, input: true, placeholder: "الرمز الجديد", okText: "حفظ" });
+            if (v == null) return;
+            const pin = mbkNormPin(v);
+            if (pin.length < 6) { showToast("⚠️ الرمز يجب ألا يقل عن ٦ خانات", "warning"); return; }
             try {
-                const parsed = JSON.parse(raw);
-                if (!parsed.projectId) {
-                    showToast("يجب أن يحتوي الإعداد على projectId", "warning");
+                const now = Date.now();
+                await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_members", id), { pinHash: await mbkHash(id, pin), pinChangedAt: now, updatedAt: now }, { merge: true });
+                const card = document.getElementById("memberCreatedCard");
+                if (card) {
+                    card.classList.remove("hidden");
+                    card.innerHTML = `<div class="bg-sky-950/40 border border-sky-500/40 rounded-xl p-3.5 space-y-1.5 text-xs">
+                        <div class="font-black text-sky-300">🔑 تم تعيين رمز جديد للعضو (${mbkEsc(m.name)}) — سلّمه إياه الآن:</div>
+                        <div>معرّف الدخول: <strong class="font-mono text-amber-300">${mbkEsc(id)}</strong> • الرمز: <strong class="font-mono text-amber-300">${mbkEsc(pin)}</strong></div></div>`;
+                }
+                showToast("✅ تم تعيين الرمز الجديد", "success");
+            } catch (e) {
+                showToast("❌ تعذر الحفظ: " + (e.code || e.message), "error");
+            }
+        }
+
+        async function setMemberStatus(id, status) {
+            const m = membersCache[id];
+            if (!m || id === appSettings.currentMemberId) return;
+            if (status !== "active") {
+                const ok = await mbkAsk({ title: status === "banned" ? "حظر العضو" : "إيقاف العضو", text: `تأكيد ${status === "banned" ? "الحظر الدائم" : "الإيقاف المؤقت"} للعضو (${m.name})؟ لن يستطيع الدخول حتى تعيد تفعيله.`, okText: "تأكيد" });
+                if (!ok) return;
+            }
+            try {
+                await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_members", id), { status, updatedAt: Date.now() }, { merge: true });
+                showToast("✅ تم تحديث الحالة", "success");
+            } catch (e) {
+                showToast("❌ تعذر التحديث: " + (e.code || e.message), "error");
+            }
+        }
+
+        // ---------------------------------------------------------------
+        // رموز دخول الطلاب للامتحان (جهة المعلم)
+        // ---------------------------------------------------------------
+        let examCodesCache = {};
+
+        function currentExamModelSnapshot() {
+            const found = (savedMockExamModels || []).find(m => Number(m.modelNumber) === Number(activeMockExamModelNumber));
+            const qs = found && Array.isArray(found.questions) && found.questions.length ? found.questions : currentMockExamQuestions;
+            return {
+                modelNumber: Number(activeMockExamModelNumber) || 1,
+                title: (found && found.title) || `نموذج امتحان تجريبي رقم (${activeMockExamModelNumber})`,
+                questions: JSON.parse(JSON.stringify(qs || []))
+            };
+        }
+
+        async function generateExamCode() {
+            if (!appSettings.currentRole || appSettings.currentRole === "student") return;
+            const cls = document.getElementById("mockExamClassSelect")?.value || "";
+            const students = (classesData[cls] || []).slice();
+            if (!cls || students.length === 0) { showToast("⚠️ اختر شعبة فيها طلاب أولاً", "warning"); return; }
+            try {
+                if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+                const fx = window.fbx;
+                const model = currentExamModelSnapshot();
+                for (let i = 0; i < 25; i++) {
+                    const code = mbkRandCode();
+                    const ref = fx.doc(fx.db, "mbk_exam_codes", code);
+                    try {
+                        await fx.runTransaction(fx.db, async (tx) => {
+                            const s = await tx.get(ref);
+                            if (s.exists()) throw new Error("exists");
+                            tx.set(ref, {
+                                code, className: cls, students, model, active: true,
+                                teacherName: classOwnersData[cls] || appSettings.currentUserName || "",
+                                createdBy: appSettings.currentMemberId || "", createdAt: Date.now(), updatedAt: Date.now()
+                            });
+                        });
+                        showToast(`✅ رمز الامتحان للشعبة (${cls}): ${code}`, "success");
+                        await refreshExamCodes();
+                        return;
+                    } catch (e) { if (e && e.message !== "exists") throw e; }
+                }
+                showToast("❌ تعذر توليد رمز فريد، أعد المحاولة", "error");
+            } catch (e) {
+                showToast("❌ تعذر التوليد: " + (e.code || e.message), "error");
+            }
+        }
+
+        async function refreshExamCodes() {
+            const box = document.getElementById("exam-codes-list");
+            if (!box || !appSettings.currentRole || appSettings.currentRole === "student") return;
+            try {
+                if (!(await mbkWaitCloud())) return;
+                const fx = window.fbx;
+                const all = appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor";
+                const q = all ? fx.collection(fx.db, "mbk_exam_codes")
+                              : fx.query(fx.collection(fx.db, "mbk_exam_codes"), fx.where("createdBy", "==", appSettings.currentMemberId || "none"));
+                const snap = await fx.getDocs(q);
+                const c = {};
+                snap.forEach(d => { c[d.id] = d.data(); });
+                examCodesCache = c;
+                const rows = Object.values(c).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                box.innerHTML = rows.length === 0
+                    ? `<div class="text-[11px] text-slate-500">لا توجد رموز بعد</div>`
+                    : rows.map(r => `<div class="flex flex-wrap items-center justify-between gap-2 bg-[#111827] border border-slate-800 rounded-xl px-3 py-2">
+                        <div class="text-xs"><span class="font-mono text-lg font-black tracking-widest text-amber-300">${mbkEsc(r.code)}</span>
+                            <span class="text-slate-300 mx-2">${mbkEsc(r.className)}</span>
+                            <span class="text-slate-500">نموذج ${mbkEsc(r.model && r.model.modelNumber)} • ${mbkEsc((r.students || []).length)} طالب</span>
+                            <span class="mx-2">${r.active ? "🟢 مفتوح" : "🔴 مغلق"}</span></div>
+                        <div class="flex gap-1.5">
+                            <button onclick="mbkCopy('${mbkEsc(r.code)}')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2 py-1 rounded-lg text-[11px]">📋 نسخ</button>
+                            <button onclick="updateExamCode('${mbkEsc(r.code)}')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-2 py-1 rounded-lg text-[11px]">🔄 تحديث</button>
+                            <button onclick="toggleExamCode('${mbkEsc(r.code)}')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-2 py-1 rounded-lg text-[11px]">${r.active ? "⏸ إغلاق" : "▶ فتح"}</button>
+                        </div></div>`).join("");
+            } catch (e) {
+                box.innerHTML = `<div class="text-[11px] text-rose-400">تعذر تحميل الرموز</div>`;
+            }
+        }
+
+        async function toggleExamCode(code) {
+            const r = examCodesCache[code];
+            if (!r) return;
+            try {
+                await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_exam_codes", code), { active: !r.active, updatedAt: Date.now() }, { merge: true });
+                await refreshExamCodes();
+            } catch (e) { showToast("❌ تعذر التحديث", "error"); }
+        }
+
+        async function updateExamCode(code) {
+            const r = examCodesCache[code];
+            if (!r) return;
+            const students = (classesData[r.className] || []).slice();
+            if (students.length === 0) { showToast("⚠️ لا يوجد طلاب في هذه الشعبة حاليًا", "warning"); return; }
+            try {
+                const model = currentExamModelSnapshot();
+                await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_exam_codes", code), { students, model, updatedAt: Date.now() }, { merge: true });
+                showToast("✅ تم تحديث بيانات الرمز (الطلاب + النموذج الحالي)", "success");
+                await refreshExamCodes();
+            } catch (e) { showToast("❌ تعذر التحديث", "error"); }
+        }
+
+        // دمج نتائج الطلاب الواردة برموز الامتحان في سجل النتائج
+        window.mergeExamSubmissions = function(docs, quiet) {
+            if (!Array.isArray(docs) || !appSettings.currentRole || appSettings.currentRole === "student") return;
+            const visible = new Set(getVisibleClassesForCurrentUser());
+            const wide = appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor";
+            let added = 0;
+            docs.forEach(d => {
+                const rec = d && d.record;
+                if (!rec || !rec.id) return;
+                if (!wide && !visible.has(rec.className)) return;
+                if (resultsData.some(r => r.id === rec.id)) return;
+                if (getStudentMockSubmission(rec.className, rec.studentName, rec.modelNumber)) return;
+                resultsData.unshift(rec);
+                added++;
+            });
+            if (added > 0) {
+                syncAllToCloud();
+                renderReportsTable();
+                checkStudentMockExamLockStatus();
+                if (!quiet) showToast(`📥 وصلت ${toArabicDigits(added)} نتيجة جديدة من الطلاب`, "success");
+            }
+        };
+
+        // ---------------------------------------------------------------
+        // دخول الطالب برمز الامتحان
+        // ---------------------------------------------------------------
+        let pendingExam = null;
+
+        function examSubmissionId(code, name) { return `${code}__${encodeURIComponent(name)}`; }
+
+        async function gateStudentLookup() {
+            const code = String(document.getElementById("gateExamCodeInput")?.value || "").trim().toUpperCase();
+            document.getElementById("gateStudentStep2")?.classList.add("hidden");
+            pendingExam = null;
+            if (!/^[A-Z2-9]{6}$/.test(code)) { showToast("⚠️ اكتب رمز الامتحان (٦ خانات)", "warning"); return; }
+            const left = mbkLockLeft("exam");
+            if (left > 0) { showToast(`⛔ محاولات كثيرة، انتظر ${left} ثانية`, "error"); return; }
+            const btn = document.getElementById("gateStudentLookupBtn");
+            if (btn) btn.disabled = true;
+            try {
+                if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال، تحقق من الإنترنت", "error"); return; }
+                const s = await window.fbx.getDoc(window.fbx.doc(window.fbx.db, "mbk_exam_codes", code));
+                const d = s.exists() ? s.data() : null;
+                if (!d || !d.active || !Array.isArray(d.students) || !d.model) {
+                    mbkNoteFail("exam");
+                    showToast("❌ رمز الامتحان غير صحيح أو مغلق", "error");
                     return;
                 }
-                localStorage.setItem("mbk_custom_firebase_config_v1", JSON.stringify(parsed));
-                if (typeof window.initCloudSync === "function") window.initCloudSync();
-                showToast("تم حفظ إعدادات قاعدة البيانات السحابية", "success");
+                mbkClearFail("exam");
+                pendingExam = { code, data: d };
+                document.getElementById("gateStudentClassLabel").textContent = d.className;
+                const sel = document.getElementById("gateStudentNameSelect");
+                sel.innerHTML = `<option value="">-- اختر اسمك --</option>` + d.students.map(n => `<option value="${mbkEsc(n)}">${mbkEsc(n)}</option>`).join("");
+                document.getElementById("gateStudentStep2")?.classList.remove("hidden");
             } catch (e) {
-                showToast("صيغة JSON غير صالحة", "error");
+                showToast("❌ تعذر التحقق: " + (e.code || e.message), "error");
+            } finally {
+                if (btn) btn.disabled = false;
             }
         }
+
+        async function gateStudentStart() {
+            const name = document.getElementById("gateStudentNameSelect")?.value || "";
+            if (!pendingExam || !name) { showToast("⚠️ اختر اسمك أولاً", "warning"); return; }
+            const { code, data } = pendingExam;
+            const btn = document.getElementById("gateStudentStartBtn");
+            if (btn) btn.disabled = true;
+            try {
+                if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال، تحقق من الإنترنت", "error"); return; }
+                const fx = window.fbx;
+                const subSnap = await fx.getDoc(fx.doc(fx.db, "mbk_exam_submissions", examSubmissionId(code, name)));
+                const existing = subSnap.exists() ? subSnap.data().record : null;
+                enterStudentMode(code, data, name, existing);
+            } catch (e) {
+                showToast("❌ تعذر بدء الامتحان: " + (e.code || e.message), "error");
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        function enterStudentMode(code, data, name, existingRecord) {
+            window.__studentMode = true;
+            try { if (typeof window.stopStaffCloudSync === "function") window.stopStaffCloudSync(); } catch (e) {}
+            const model = JSON.parse(JSON.stringify(data.model));
+            classesData = { [data.className]: data.students.slice() };
+            classOwnersData = { [data.className]: data.teacherName || SUPERVISOR_NAME };
+            teacherPinsData = {};
+            resultsData = existingRecord ? [existingRecord] : [];
+            plansData = []; gradesData = {}; savedTemplates = [];
+            savedMockExamModels = [model];
+            activeMockExamModelNumber = Number(model.modelNumber) || 1;
+            currentMockExamQuestions = JSON.parse(JSON.stringify(model.questions || []));
+            appSettings.currentRole = "student";
+            appSettings.currentStudentClass = data.className;
+            appSettings.currentStudentName = name;
+            appSettings.currentUserName = name;
+            appSettings.examCode = code;
+            unlockPlatformUI();
+            loadSavedMockExamModel(activeMockExamModelNumber);
+        }
+
+        window.examBridge = {
+            submit: async function(record) {
+                try {
+                    if (!(await mbkWaitCloud())) return { ok: false, error: true };
+                    const fx = window.fbx;
+                    const code = appSettings.examCode;
+                    const ref = fx.doc(fx.db, "mbk_exam_submissions", examSubmissionId(code, record.studentName));
+                    let existing = null;
+                    await fx.runTransaction(fx.db, async (tx) => {
+                        const s = await tx.get(ref);
+                        if (s.exists()) { existing = s.data().record; return; }
+                        tx.set(ref, {
+                            code, className: record.className, studentName: record.studentName,
+                            modelNumber: record.modelNumber, teacherName: record.teacherName,
+                            score: record.score, maxScore: record.maxScore, record, ts: Date.now()
+                        });
+                    });
+                    return existing ? { ok: false, exists: true, record: existing } : { ok: true };
+                } catch (e) {
+                    return { ok: false, error: true };
+                }
+            }
+        };
+
 
                function forceManualCloudSync() {
             syncAllToCloud();
@@ -3984,16 +4452,17 @@ if (gateTimssClassSel) {
             renderSavedMockModelsDropdown();
             renderReportsTable();
 
-            if (appSettings.currentRole && (appSettings.currentUserName || appSettings.currentStudentName)) {
-                unlockPlatformUI();
-            } else {
-                document.getElementById("mandatory-login-gate")?.classList.remove("hidden");
-                document.getElementById("app-main-header")?.classList.add("hidden");
-                document.getElementById("app-main-content")?.classList.add("hidden");
-            }
-             if (typeof window.initCloudSync === "function") {
-                window.initCloudSync();
-            }
+            appSettings.currentRole = null;
+            appSettings.currentUserName = "";
+            appSettings.currentStudentClass = "";
+            appSettings.currentStudentName = "";
+            appSettings.currentMemberId = "";
+            document.getElementById("mandatory-login-gate")?.classList.remove("hidden");
+            document.getElementById("app-main-header")?.classList.add("hidden");
+            document.getElementById("app-main-content")?.classList.add("hidden");
+            gateSwitchTab("staff");
+            if (typeof window.initCloudSync === "function") window.initCloudSync();
+            tryResumeStaffSession();
         });
     </script>
 </body>
