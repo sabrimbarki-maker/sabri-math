@@ -1071,14 +1071,16 @@
         window.initCloudSync = async function() {
             const badge = document.getElementById('cloud-sync-badge');
             try {
+                // ===== ألصق هنا إعدادات مشروع Firebase الجديد (المنصة الأم) — لا تستعمل إعدادات TIMSS =====
                 const firebaseConfig = {
-                    apiKey: "AIzaSyACBURPIZNh_5o4wqQsh6R6FQY-DHUBsgM",
-                    authDomain: "mbarki-ddd47." + "firebaseapp.com",
-                    projectId: "mbarki-ddd47",
-                    storageBucket: "mbarki-ddd47." + "firebasestorage.app",
-                    messagingSenderId: "9315140675",
-                    appId: "1:9315140675:web:a9d17b0aebf4e465d6c0f6"
+                    apiKey: "AIzaSyD3yqspK48B0-0812uK2lcEJ5LGBSJLOt4",
+                    authDomain: "mbarki-math.firebaseapp.com",
+                    projectId: "mbarki-math",
+                    storageBucket: "mbarki-math.firebasestorage.app",
+                    messagingSenderId: "184971741175",
+                    appId: "1:184971741175:web:a84a8138d06771619290f2"
                 };
+                // ===== نهاية موضع الإعدادات =====
 
                 const app = initializeApp(firebaseConfig);
                 const auth = getAuth(app);
