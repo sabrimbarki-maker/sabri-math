@@ -216,7 +216,7 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ١٣</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ١٦</small></div>
         </div>
     </div>
 
@@ -434,14 +434,16 @@
         </div>
 
         <div id="view-support" class="main-view hidden space-y-5">
-            <div class="bg-[#111827] border border-amber-500/40 rounded-2xl p-5 shadow-xl space-y-4">
-                <h2 class="text-lg font-black text-amber-300 flex items-center gap-2"><span>🛟</span> حصة دعم — لمدير المنصة فقط</h2>
-                <p class="text-[11px] text-slate-400 leading-relaxed">اختر الامتحان وطلابًا من أي شعبة (فرادى أو شعبة كاملة أو مزيجًا) ثم ولّد رمزًا. نتائج هذه الحصة تظهر هنا فقط، منفصلة عن نتائج الفصول ولا تدخل في الإحصاء.</p>
-                <div id="mbks-form" class="space-y-3"></div>
-            </div>
-            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-2">
-                <div class="text-sm font-black text-sky-300">🔑 رموز حصص الدعم</div>
-                <div id="mbks-codes" class="space-y-2"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                <div class="bg-[#111827] border border-amber-500/40 rounded-2xl p-5 shadow-xl space-y-4">
+                    <h2 class="text-lg font-black text-amber-300 flex items-center gap-2"><span>🛟</span> حصة دعم — لمدير المنصة فقط</h2>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">اختر المحتوى وطلابًا من أي شعبة (فرادى أو شعبة كاملة أو مزيجًا) ثم ولّد رمزًا. نتائج هذه الحصة تظهر هنا فقط، منفصلة عن نتائج الفصول ولا تدخل في الإحصاء.</p>
+                    <div id="mbks-form" class="space-y-4"></div>
+                </div>
+                <div class="bg-[#111827] border border-amber-500/30 rounded-2xl p-5 shadow-xl space-y-3 lg:sticky lg:top-3">
+                    <div class="text-sm font-black text-sky-300">🔑 رموز حصص الدعم</div>
+                    <div id="mbks-codes" class="space-y-3"></div>
+                </div>
             </div>
             <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-2">
                 <div class="text-sm font-black text-emerald-300">📊 نتائج حصص الدعم</div>
@@ -809,6 +811,8 @@
 
         <!-- 7. التبويب السابع: النتائج والتقارير -->
         <div id="view-reports" class="main-view hidden">
+            <div id="mbk-mywork" class="hidden mb-4"></div>
+            <div id="mbk-lvlcard" class="hidden mb-4"></div>
             <div class="bg-[#111827] border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
                     <div>
@@ -1015,7 +1019,7 @@
                             <th class="px-3 py-2.5 font-black">الاسم</th><th class="px-3 py-2.5 font-black">الدور</th><th class="px-3 py-2.5 font-black">الحالة</th>
                             <th class="px-3 py-2.5 font-black">آخر دخول</th><th class="px-3 py-2.5 font-black">مرات الدخول</th>
                             <th class="px-3 py-2.5 font-black">اليوم</th><th class="px-3 py-2.5 font-black">الإجمالي</th>
-                            <th class="px-3 py-2.5 font-black">آخر مهمة</th><th class="px-3 py-2.5 font-black">تفاصيل</th>
+                            <th class="px-3 py-2.5 font-black">آخر مهمة</th><th class="px-3 py-2.5 font-black">الأعمال المنفذة</th><th class="px-3 py-2.5 font-black">تفاصيل</th>
                         </tr></thead>
                         <tbody id="mbk-mon-tbody" class="divide-y divide-slate-800/80"></tbody>
                     </table>
@@ -1068,7 +1072,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ١٣</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ١٦</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -2187,18 +2191,21 @@
             const details = currentMockExamQuestions.map(q => {
                 const qMark = Number(q.mark) > 0 ? Number(q.mark) : 2;
                 const chosen = q._studentChoice || "لم يُجب";
-                const isCorrect = mbkIsCorrect(q, chosen);
-                const mark = isCorrect ? qMark : 0;
+                const g = mbkGrade(q, chosen, qMark);
+                const isCorrect = g.full;
+                const mark = g.mark;
                 earned += mark;
                 return {
                     lesson: q.lesson,
                     question: q.text,
-                    studentAnswer: chosen,
+                    studentAnswer: g.text,
                     correctAnswer: q.correct,
                     isCorrect,
                     mark,
                     maxMark: qMark,
-                    outcomes: Array.isArray(q.outcomes) ? q.outcomes.slice() : []
+                    outcomes: Array.isArray(q.outcomes) ? q.outcomes.slice() : [],
+                    level: q.level || "",
+                    diff: q.diff || ""
                 };
             });
 
@@ -3225,7 +3232,7 @@
                 teacherName: classOwnersData[cls] || appSettings.currentUserName || SUPERVISOR_NAME,
                 score: total,
                 maxScore: 9,
-                sem: mbkSem(),
+                sem: mbkSem(), doneBy: mbkWho(),
                 date: new Date().toLocaleDateString("ar-OM"),
                 details
             };
@@ -3423,7 +3430,7 @@
                 notes,
                 score: mastery.includes("امتياز") ? 9 : mastery.includes("جيد") ? 7 : 4,
                 maxScore: 9,
-                sem: mbkSem(),
+                sem: mbkSem(), doneBy: mbkWho(),
                 date
             };
         }
@@ -4177,7 +4184,7 @@ async function revokeInvite(code) {
         function normName(s) { return String(s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
 
         async function addMember() {
-            if (appSettings.currentRole !== "owner") return;
+            if (appSettings.currentRole !== "owner" && !(appSettings.currentRole === "supervisor" && appSettings.__supAdd)) return;
             const name = (document.getElementById("memberNameInput")?.value || "").replace(/\s+/g, " ").trim();
             const _rv = document.getElementById("memberRoleSelect")?.value; const role = _rv === "supervisor" ? "supervisor" : (_rv === "principal" ? "principal" : "teacher");
             const pin = mbkNormPin(document.getElementById("memberPinInput")?.value || "");
@@ -4203,6 +4210,7 @@ async function revokeInvite(code) {
                         <div>الرمز السري: <strong class="font-mono text-base text-amber-300">${mbkEsc(pin)}</strong></div></div>`;
                 }
                 showToast("✅ تمت إضافة العضو", "success");
+                try { mbkLog("member", "إضافة عضو: " + name + " (" + (ROLE_LABELS[role] || role) + ")"); } catch (e) {}
             } catch (e) {
                 showToast(e.message === "name-exists" ? "⚠️ يوجد عضو بهذا الاسم مسبقاً" : "❌ تعذرت الإضافة: " + (e.code || e.message), "error");
             } finally {
@@ -4228,6 +4236,7 @@ async function revokeInvite(code) {
                         <div>معرّف الدخول: <strong class="font-mono text-amber-300">${mbkEsc(id)}</strong> • الرمز: <strong class="font-mono text-amber-300">${mbkEsc(pin)}</strong></div></div>`;
                 }
                 showToast("✅ تم تعيين الرمز الجديد", "success");
+                try { mbkLog("member", "تعيين رمز جديد للعضو: " + m.name); } catch (e) {}
             } catch (e) {
                 showToast("❌ تعذر الحفظ: " + (e.code || e.message), "error");
             }
@@ -4448,6 +4457,7 @@ async function revokeInvite(code) {
             appSettings.examCode = code;
             appSettings.examLessonId = data.lessonId || "";
             appSettings.examLessonTitle = data.lessonTitle || "";
+            appSettings.examBy = data.createdBy || ""; appSettings.examByName = data.createdByName || data.teacherName || "";
             unlockPlatformUI();
             try { libAdaptStudentView(data); } catch (e) {}
             loadSavedMockExamModel(activeMockExamModelNumber);
@@ -5136,7 +5146,7 @@ function mbkRenderMonitor() {
     const ids = Object.keys(membersCache).sort((a, b) => (membersCache[a].createdAt || 0) - (membersCache[b].createdAt || 0));
     const today = mbkDayKey();
     let online = 0;
-    tb.innerHTML = ids.length === 0 ? '<tr><td colspan="9" class="px-3 py-5 text-center text-slate-500">لا يوجد أعضاء</td></tr>' : ids.map(id => {
+    tb.innerHTML = ids.length === 0 ? '<tr><td colspan="10" class="px-3 py-5 text-center text-slate-500">لا يوجد أعضاء</td></tr>' : ids.map(id => {
         const m = membersCache[id], a = mbkActCache[id] || null, on = mbkIsOnline(a);
         if (on) online++;
         const last = a && a.events && a.events[0] ? a.events[0] : null;
@@ -6057,8 +6067,8 @@ function mbkbBlankQ() { return { qtype: "mcq", lessonId: "", lesson: "", outcome
 function mbkbRenderList() {
     const c = MBKB.cur, box = mbk$("mbkb-qlist"); if (!box || !c) return;
     mbk$("mbkb-total") && (mbk$("mbkb-total").textContent = toArabicDigits(mbkItemTotal(c)));
-    const T = { mcq: "اختيار من متعدد", tf: "صح/خطأ", short: "إجابة قصيرة" };
-    box.innerHTML = c.questions.length === 0 ? '<div class="text-[11px] text-slate-500">لم تُضف أسئلة بعد</div>' : c.questions.map((q, i) => '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#0b1120] border ' + (i === MBKB.qi ? "border-amber-400" : "border-slate-800") + ' rounded-xl px-3 py-2"><div class="text-xs"><b class="text-amber-300">' + toArabicDigits(i + 1) + '</b> <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">' + T[q.qtype] + '</span> <span class="text-sky-300">' + mbkEsc(q.lesson) + '</span> <span class="text-slate-100">' + mbkEsc((q.text || "").slice(0, 60)) + (q.image ? " 🖼" : "") + '</span> <span class="text-emerald-300 font-black">' + toArabicDigits(q.mark) + ' د</span></div><div class="flex gap-1"><button onclick="mbkbEditQ(' + i + ')" class="bg-purple-600 text-white px-2 py-0.5 rounded text-[11px]">✏️</button><button onclick="mbkbMoveQ(' + i + ',-1)" class="bg-slate-700 text-white px-2 py-0.5 rounded text-[11px]">⬆</button><button onclick="mbkbMoveQ(' + i + ',1)" class="bg-slate-700 text-white px-2 py-0.5 rounded text-[11px]">⬇</button><button onclick="mbkbDelQ(' + i + ')" class="bg-rose-700 text-white px-2 py-0.5 rounded text-[11px]">🗑</button></div></div>').join("");
+    const T = MBK_QT;
+    box.innerHTML = c.questions.length === 0 ? '<div class="text-[11px] text-slate-500">لم تُضف أسئلة بعد</div>' : c.questions.map((q, i) => '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#0b1120] border ' + (i === MBKB.qi ? "border-amber-400" : "border-slate-800") + ' rounded-xl px-3 py-2"><div class="text-xs"><b class="text-amber-300">' + toArabicDigits(i + 1) + '</b> <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">' + T[q.qtype] + '</span>' + mbkLvBadge(q) + ' <span class="text-sky-300">' + mbkEsc(q.lesson) + '</span> <span class="text-slate-100">' + mbkEsc((q.text || "").slice(0, 60)) + (q.image ? " 🖼" : "") + '</span> <span class="text-emerald-300 font-black">' + toArabicDigits(q.mark) + ' د</span></div><div class="flex gap-1"><button onclick="mbkbEditQ(' + i + ')" class="bg-purple-600 text-white px-2 py-0.5 rounded text-[11px]">✏️</button><button onclick="mbkbMoveQ(' + i + ',-1)" class="bg-slate-700 text-white px-2 py-0.5 rounded text-[11px]">⬆</button><button onclick="mbkbMoveQ(' + i + ',1)" class="bg-slate-700 text-white px-2 py-0.5 rounded text-[11px]">⬇</button><button onclick="mbkbDelQ(' + i + ')" class="bg-rose-700 text-white px-2 py-0.5 rounded text-[11px]">🗑</button></div></div>').join("");
 }
 function mbkbEditQ(i) { MBKB.qi = i; const q = JSON.parse(JSON.stringify(MBKB.cur.questions[i])); q.acceptedText = (q.accepted || []).join("، "); MBKB.q = q; mbkbRenderList(); mbkbRenderQForm(); mbk$("mbkb-qform")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
 function mbkbMoveQ(i, d) { const a = MBKB.cur.questions, j = i + d; if (j < 0 || j >= a.length) return; const t = a[i]; a[i] = a[j]; a[j] = t; MBKB.qi = -1; mbkbRenderList(); }
@@ -6078,13 +6088,15 @@ function mbkbRenderQForm() {
     let ans = "";
     if (q.qtype === "mcq") ans = '<div class="mbkl-lbl">الاحتمالات الأربعة (حدّد الصحيح)</div>' + q.options.map((o, i) => '<div data-optrow="' + i + '" class="grid grid-cols-12 gap-2 items-start bg-[#0b1120] border border-slate-800 rounded-xl p-2"><label class="col-span-1 flex items-center justify-center pt-2"><input type="radio" name="mbkb-correct" ' + (q.correct === i ? "checked" : "") + ' onchange="MBKB.q.correct=' + i + '"></label><input class="col-span-7 bg-[#1e293b] border border-slate-700 text-white rounded-lg px-2 py-2 text-sm outline-none" placeholder="الاحتمال ' + toArabicDigits(i + 1) + '" value="' + mbkEsc(o.t) + '" oninput="MBKB.q.options[' + i + '].t=this.value"><div class="col-span-4">' + mbkbSlotHtml("o" + i, o.img) + '</div></div>').join("");
     else if (q.qtype === "tf") ans = '<div class="mbkl-lbl">الإجابة الصحيحة</div><div class="flex gap-3 text-sm text-slate-100"><label class="flex items-center gap-1.5"><input type="radio" name="mbkb-tf" ' + (q.correct === 0 ? "checked" : "") + ' onchange="MBKB.q.correct=0"> صح</label><label class="flex items-center gap-1.5"><input type="radio" name="mbkb-tf" ' + (q.correct === 1 ? "checked" : "") + ' onchange="MBKB.q.correct=1"> خطأ</label></div>';
+    else if (MBK_MULTI[q.qtype]) ans = mbkbPartsHtml(q);
     else ans = '<div class="grid grid-cols-1 md:grid-cols-2 gap-2"><div><div class="mbkl-lbl">الإجابة الصحيحة</div><input class="w-full bg-[#1e293b] border border-slate-700 text-white rounded-lg px-2 py-2 text-sm outline-none" value="' + mbkEsc(q.correctText) + '" oninput="MBKB.q.correctText=this.value"></div><div><div class="mbkl-lbl">صيغ أخرى مقبولة (افصل بينها بفاصلة)</div><input class="w-full bg-[#1e293b] border border-slate-700 text-white rounded-lg px-2 py-2 text-sm outline-none" value="' + mbkEsc(q.acceptedText) + '" oninput="MBKB.q.acceptedText=this.value"></div></div>';
     box.innerHTML = '<div class="bg-[#0b1120] border border-amber-500/40 rounded-2xl p-4 space-y-3"><div class="text-sm font-black text-amber-300">' + (MBKB.qi >= 0 ? "✏️ تعديل السؤال " + toArabicDigits(MBKB.qi + 1) : "➕ إضافة سؤال") + '</div>' +
-        '<div class="flex flex-wrap gap-2">' + tc("mcq", "اختيار من متعدد") + tc("tf", "صح / خطأ") + tc("short", "إجابة قصيرة") + '</div>' +
+        '<div class="flex flex-wrap gap-2">' + tc("mcq", "اختيار من متعدد") + tc("tf", "صح / خطأ") + tc("short", "إجابة قصيرة") + tc("blanks", "فراغات متعددة") + tc("tftable", "جدول صح/خطأ") + tc("compare", "مقارنة بالرموز") + tc("match", "مطابقة") + '</div>' +
         '<div><div class="mbkl-lbl">١. الدرس</div><select onchange="mbkbQLesson(this.value)" class="mbkl-sel">' + lessonOpts + '</select></div>' +
         '<div><div class="mbkl-lbl">٢. المخرج التعليمي (واحد أو أكثر)</div><div class="grid grid-cols-1 gap-1 text-xs">' + outs + '</div></div>' +
         '<div><div class="mbkl-lbl">٣. نص السؤال</div><textarea rows="3" oninput="MBKB.q.text=this.value" class="w-full bg-[#1e293b] border border-slate-700 text-white rounded-xl px-3 py-2 text-sm outline-none">' + mbkEsc(q.text) + '</textarea>' + mbkbSlotHtml("q", q.image) + '</div>' +
         '<div>' + ans + '</div>' +
+        mbkbMetaHtml(q) +
         '<div class="flex flex-wrap items-end gap-3"><div><div class="mbkl-lbl">الدرجة</div><input type="number" min="1" max="40" value="' + q.mark + '" oninput="MBKB.q.mark=Number(this.value)||1" class="w-24 bg-[#1e293b] border border-slate-700 text-white rounded-lg px-2 py-2 text-sm outline-none"></div>' +
         '<button onclick="mbkbSaveQ(false)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-4 py-2 rounded-xl text-xs shadow">💾 حفظ السؤال</button><button onclick="mbkbSaveQ(true)" class="bg-sky-600 hover:bg-sky-700 text-white font-black px-4 py-2 rounded-xl text-xs shadow">💾➕ حفظ وسؤال جديد</button><button onclick="mbkbNewQ()" class="bg-slate-700 hover:bg-slate-600 text-white font-black px-4 py-2 rounded-xl text-xs">تفريغ</button></div></div>';
 }
@@ -6190,9 +6202,10 @@ function mbkPaperHtml(title, kindLabel, qs, withKey, sem) {
     const letters = ["أ", "ب", "ج", "د", "هـ", "و"];
     const body = qs.map((q, i) => {
         let a = "";
-        if (q.qtype === "short") a = withKey ? '<div class="ans">✔ الإجابة: <b>' + mbkEsc(q.correct) + '</b>' + ((q.accepted || []).length ? " (أو: " + q.accepted.map(mbkEsc).join("، ") + ")" : "") + '</div>' : '<div class="line">الإجابة: ........................................</div>';
+        if (MBK_MULTI[q.qtype]) a = mbkMultiPaper(q, withKey);
+        else if (q.qtype === "short") a = withKey ? '<div class="ans">✔ الإجابة: <b>' + mbkEsc(q.correct) + '</b>' + ((q.accepted || []).length ? " (أو: " + q.accepted.map(mbkEsc).join("، ") + ")" : "") + '</div>' : '<div class="line">الإجابة: ........................................</div>';
         else a = '<div class="opts">' + (q.options || []).map((o, j) => '<div class="opt' + (withKey && o === q.correct ? " ok" : "") + '"><span class="bx">' + (withKey && o === q.correct ? "✔" : "&nbsp;") + '</span> ' + (q.qtype === "tf" ? "" : letters[j] + ") ") + mbkEsc(o) + (q.optImages && q.optImages[j] ? '<br><img src="' + q.optImages[j] + '">' : "") + '</div>').join("") + '</div>';
-        return '<div class="q"><div class="qh"><b>' + toArabicDigits(i + 1) + '.</b> <span class="ls">' + mbkEsc(q.lesson || "") + '</span><span class="mk">(' + toArabicDigits(q.mark) + ' درجات)</span></div><div class="qt">' + mbkEsc(q.text || "") + '</div>' + (q.image ? '<img class="qi" src="' + q.image + '">' : "") + a + '</div>';
+        return '<div class="q"><div class="qh"><b>' + toArabicDigits(i + 1) + '.</b> <span class="ls">' + mbkEsc(q.lesson || "") + '</span><span class="mk">(' + mbkMarkTxt(q.mark) + ')</span></div><div class="qt">' + mbkPaperText(q) + '</div>' + (q.image ? '<img class="qi" src="' + q.image + '">' : "") + a + '</div>';
     }).join("");
     const css = '@page{size:A4;margin:12mm}body{font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#111;font-size:14px;line-height:1.7}.hd{display:flex;justify-content:space-between;border-bottom:3px solid #064e3b;padding-bottom:6px;margin-bottom:8px;font-size:12px}h1{font-size:19px;text-align:center;margin:6px 0}.info{display:flex;gap:14px;flex-wrap:wrap;border:1px solid #999;border-radius:6px;padding:6px 10px;margin:8px 0 12px;font-size:13px}.q{break-inside:avoid;margin:0 0 12px;padding-bottom:8px;border-bottom:1px dashed #bbb}.qh{font-size:12px;color:#444}.ls{color:#0369a1;margin:0 6px}.mk{float:left;color:#065f46;font-weight:bold}.qt{font-size:17px;font-weight:bold;margin:3px 0}.qi{max-height:170px;display:block;margin:4px 0}.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:4px}.opt{font-size:15px}.opt img{max-height:90px}.bx{display:inline-block;width:16px;height:16px;border:1.5px solid #333;border-radius:50%;text-align:center;line-height:15px;font-size:12px;vertical-align:middle}.ok{background:#d1fae5;font-weight:bold;border-radius:5px}.line{margin-top:6px;color:#555}.ans{margin-top:4px;color:#065f46}.key{color:#b91c1c;font-weight:bold}';
     const head = '<div class="hd"><div>سلطنة عُمان • وزارة التعليم<br>المديرية العامة للتربية والتعليم بمحافظة الداخلية<br><b>مدرسة أدم للبنين (٥ - ١٠)</b></div><div style="text-align:left">الصف السادس<br>مادة الرياضيات<br>' + mbkSemName(Number(sem) || mbkSem()) + '</div></div><h1>' + mbkEsc(kindLabel) + ': ' + mbkEsc(title) + (withKey ? ' <span class="key">— نموذج الإجابة (للمعلم)</span>' : "") + '</h1><div class="info"><span>الاسم: ......................................</span><span>الفصل: ..........</span><span>التاريخ: ..........</span><span>الدرجة: ........ / ' + toArabicDigits(total) + '</span></div>';
@@ -6263,7 +6276,9 @@ function mbkShortIn(qi, v) { const q = currentMockExamQuestions[qi]; if (q) q._s
             const chosenVal = lockedSub ? (lockedSub.details?.[idx]?.studentAnswer || "") : (q._studentChoice || "");
             const type = q.qtype || "mcq";
             let ans = "";
-            if (type === "short") {
+            if (MBK_MULTI[type]) {
+                ans = mbkMultiAns(q, idx, !!lockedSub, chosenVal);
+            } else if (type === "short") {
                 ans = '<input type="text" ' + (lockedSub ? "disabled" : "") + ' value="' + mbkEsc(chosenVal === "لم يُجب" ? "" : chosenVal) + '" oninput="mbkShortIn(' + idx + ',this.value)" placeholder="اكتب إجابتك هنا" class="w-full bg-[#1e293b] border border-slate-600 text-white text-lg sm:text-xl font-extrabold rounded-xl px-4 py-3.5 outline-none focus:border-amber-400">';
             } else {
                 const order = (type === "tf") ? q.options.map((_, i) => i) : mbkShuffleIdx(q.options.length, who + "|" + activeMockExamModelNumber + "|" + idx);
@@ -6273,13 +6288,14 @@ function mbkShortIn(qi, v) { const q = currentMockExamQuestions[qi]; if (q) q._s
                 }).join("") + '</div>';
             }
             return '<div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 font-black text-xs flex items-center justify-center">' + toArabicDigits(idx + 1) + '</span><span class="text-xs font-bold text-sky-400">' + mbkEsc(q.lesson || "") + '</span></div><span class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-black">درجة السؤال: ' + toArabicDigits(qMark) + (qMark === 2 ? " درجتان" : " درجات") + '</span></div>' +
-                '<p class="text-xl sm:text-2xl font-extrabold text-white leading-loose">' + q.text + '</p>' + (q.image ? '<img src="' + q.image + '" class="max-h-64 rounded-xl bg-white mx-auto">' : "") + ans + '</div>';
+                '<p class="text-xl sm:text-2xl font-extrabold text-white leading-loose">' + mbkQTextHtml(q, idx, !!lockedSub) + '</p>' + (q.image ? '<img src="' + q.image + '" class="max-h-64 rounded-xl bg-white mx-auto">' : "") + ans + '</div>';
         }).join("");
     };
 })();
 function mbkRecPost(record) {
     const m = (savedMockExamModels || []).find(x => Number(x.modelNumber) === Number(record.modelNumber));
     record.sem = (m && Number(m.sem)) || (m ? 1 : mbkSem());
+    record.doneBy = mbkWho(); if (appSettings.examCode) record.code = appSettings.examCode;
     if (!m || !m.bankId) return;
     record.bankId = m.bankId; record.bankKind = m.bankKind; record.bankName = m.bankName; record.skill = m.bankSkill || "";
     record.activityTitle = (MBK_KIND_LABEL[m.bankKind] || "") + ": " + m.bankName;
@@ -6423,7 +6439,7 @@ window.mbklCreateSession = async function () {
         }
         if (JSON.stringify(model).length > 900000) { showToast("⚠️ حجم المحتوى كبير (الصور) — قلّل الصور", "error"); return; }
         const code = await mbkMakeCode({ type: "exam", kind: S.kind, sem: model.sem || mbkSem(), mode: S.mode, className: S.cls, students, model, active: S.mode === "free", allowed: null,
-            teacherName: classOwnersData[S.cls] || appSettings.currentUserName || "", createdBy: appSettings.currentMemberId || "", createdAt: Date.now(), updatedAt: Date.now() });
+            teacherName: classOwnersData[S.cls] || appSettings.currentUserName || "", createdBy: appSettings.currentMemberId || "", createdByName: appSettings.currentUserName || "", createdAt: Date.now(), updatedAt: Date.now() });
         if (!code) { showToast("❌ تعذر توليد رمز فريد", "error"); return; }
         MBKL.lastCode = code;
         try { mbkLog("session", "إنشاء جلسة " + (S.mode === "permit" ? "بإذن" : "حرة") + " " + code + " للشعبة " + S.cls); } catch (e) {}
@@ -6583,6 +6599,642 @@ function mbkSemChanged() {
         return r;
     };
 })();
+
+</script>
+<script>
+
+/* ===== v14 — حصة الدعم بنظام «التحدي» ===== */
+var MBKX = { kind: "test", src: "bank", pick: "", sel: {} };
+window.mbkbGoNew = function (kind, backTo) { MBKB.back = true; MBKB.backTo = backTo || "launch"; window.__mbkFromLaunch = false; switchMainTab("bank"); mbkbNew(kind); };
+window.mbkbClose = function () {
+    const c = MBKB.cur, sid = c && c.id, kind = c && c.kind;
+    MBKB.cur = null; MBKB.q = null;
+    mbk$("mbkb-editor")?.classList.add("hidden"); mbk$("mbkb-root")?.classList.remove("hidden");
+    if (MBKB.back) {
+        MBKB.back = false; const to = MBKB.backTo || "launch";
+        if (sid) { if (to === "support") { MBKX.kind = kind; MBKX.src = "bank"; MBKX.pick = "B:" + sid; } else { MBKL.kind = kind; MBKL.src = "bank"; MBKL.pick = "B:" + sid; } }
+        switchMainTab(to); return;
+    }
+    mbkBankRender();
+};
+function mbksSet(k, v) { MBKX[k] = v; if (k === "kind") { MBKX.src = "bank"; MBKX.pick = ""; } if (k === "src") MBKX.pick = ""; mbksForm(); }
+function mbksSelected() { return Array.from(document.querySelectorAll(".mbks-chk")).filter(c => c.checked).map(c => c.value); }
+window.mbksForm = function () {
+    const box = mbk$("mbks-form"); if (!box || appSettings.currentRole !== "owner") return;
+    const keep = mbksSelected(); if (document.querySelector(".mbks-chk")) { MBKX.sel = {}; keep.forEach(v => MBKX.sel[v] = 1); }
+    const open = Array.from(document.querySelectorAll("#mbks-form details")).filter(d => d.open).map(d => d.dataset.cls);
+    const S = MBKX;
+    const chip = (on, fn, t) => '<button onclick="' + fn + '" class="hub-btn px-4 py-2 rounded-xl border text-xs sm:text-sm font-black transition ' + (on ? "active" : "") + '">' + t + '</button>';
+    const sel = (id, fn, opts, val) => '<select id="' + id + '" onchange="' + fn + '" class="mbkl-sel">' + opts.map(o => '<option value="' + mbkEsc(o[0]) + '"' + (o[0] === val ? " selected" : "") + '>' + mbkEsc(o[1]) + '</option>').join("") + '</select>';
+    let n = 1; const L = () => toArabicDigits(n++) + ". ";
+    let h = '<div><div class="mbkl-lbl">' + L() + 'نوع المحتوى</div><div class="flex flex-wrap gap-2">' + [["test", "📝 اختبار"], ["activity", "🎯 نشاط"], ["remedial", "🩹 خطة علاجية"], ["enrich", "🚀 خطة إثرائية"]].map(k => chip(S.kind === k[0], "mbksSet('kind','" + k[0] + "')", k[1])).join("") + '</div></div>';
+    const items = mbkBankList(S.kind);
+    h += '<div><div class="mbkl-lbl">' + L() + 'المحتوى</div><div class="flex flex-wrap items-center gap-2">' + chip(S.src === "bank", "mbksSet('src','bank')", "🏦 من البنك") + (S.kind === "test" ? chip(S.src === "random", "mbksSet('src','random')", "🎲 نموذج عشوائي جديد") + chip(S.src === "old", "mbksSet('src','old')", "🗂 النماذج التجريبية القديمة") : "") +
+        '<button onclick="mbkbGoNew(\'' + S.kind + '\',\'support\')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-black px-4 py-2 rounded-xl text-xs">➕ إنشاء ' + MBK_KIND_LABEL[S.kind] + ' جديد</button></div>';
+    if (S.src === "bank") {
+        if (items.length) { const opts = items.map(it => ["B:" + it.id, it.name + " (" + toArabicDigits((it.questions || []).length) + " سؤال) — " + mbkSemName(mbkItemSem(it))]); if (!opts.some(o => o[0] === S.pick)) S.pick = opts[0][0]; h += '<div class="mt-2">' + sel("mbks-pick", "MBKX.pick=this.value", opts, S.pick) + '</div>'; }
+        else h += '<div class="text-[11px] text-amber-300 mt-2">لا يوجد في البنك ' + MBK_KIND_LABEL[S.kind] + ' للفصل المختار — أنشئ واحدًا أو بدّل الفصل</div>';
+    } else if (S.src === "old") {
+        const opts = (savedMockExamModels || []).filter(m => !m.bankTemp).map(m => [String(m.modelNumber), m.title || ("نموذج " + m.modelNumber)]);
+        if (!opts.some(o => o[0] === S.pick)) S.pick = opts.length ? opts[0][0] : "";
+        h += '<div class="mt-2">' + (opts.length ? sel("mbks-pick", "MBKX.pick=this.value", opts, S.pick) : '<span class="text-[11px] text-slate-400">لا توجد نماذج قديمة</span>') + '</div>';
+    } else h += '<div class="text-[11px] text-slate-400 mt-2">سيُنشأ نموذج جديد بأسئلة عشوائية من دروس الفصل الأول</div>';
+    h += '</div>';
+    const tree = Object.keys(classesData).map(cls => '<details data-cls="' + mbkEsc(cls) + '"' + (open.indexOf(cls) >= 0 ? " open" : "") + ' class="bg-[#0b1120] border border-slate-800 rounded-xl p-2.5"><summary class="cursor-pointer font-black text-amber-300 text-xs flex items-center gap-2"><input type="checkbox" onclick="event.stopPropagation()" onchange="mbksTogClass(this)" data-cls="' + mbkEsc(cls) + '"> ' + mbkEsc(cls) + ' <span class="text-slate-500">(' + toArabicDigits((classesData[cls] || []).length) + ')</span></summary><div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2 text-xs">' +
+        (classesData[cls] || []).map(nm => { const v = nm + " — " + cls; return '<label class="flex items-center gap-2 text-slate-100"><input type="checkbox" class="mbks-chk" data-cls="' + mbkEsc(cls) + '" value="' + mbkEsc(v) + '"' + (S.sel[v] ? " checked" : "") + '> ' + mbkEsc(nm) + '</label>'; }).join("") + '</div></details>').join("");
+    h += '<div><div class="mbkl-lbl">' + L() + 'الطلاب (من أي شعبة)</div><div class="space-y-1.5">' + (tree || '<span class="text-slate-500 text-xs">لا توجد شعب</span>') + '</div></div>';
+    h += '<button onclick="mbksCreate()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-5 py-3 rounded-xl text-sm shadow">🔑 إنشاء رمز حصة الدعم</button>';
+    box.innerHTML = h;
+};
+window.mbksCreate = async function () {
+    if (appSettings.currentRole !== "owner") return;
+    const S = MBKX, sel = mbksSelected();
+    if (!sel.length) { showToast("⚠️ اختر طالبًا واحدًا على الأقل", "warning"); return; }
+    try {
+        if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+        let model;
+        if (S.src === "bank") { const it = MBKB.items[(S.pick || "").slice(2)]; if (!it) { showToast("⚠️ اختر المحتوى من البنك", "warning"); return; } model = mbkBankToModel(it); }
+        else if (S.src === "old") { const m = (savedMockExamModels || []).find(x => String(x.modelNumber) === String(S.pick)); if (!m) { showToast("⚠️ اختر النموذج", "warning"); return; } model = { modelNumber: Number(m.modelNumber), sem: Number(m.sem) || 1, title: m.title || "", questions: JSON.parse(JSON.stringify(m.questions || [])) }; }
+        else {
+            if (mbkSem() === 2) { showToast("ℹ️ النموذج العشوائي للفصل الأول فقط. اختر محتوى من البنك للفصل الثاني.", "warning"); return; }
+            generateMockExamModel(true, false); syncAllToCloud(); model = currentExamModelSnapshot(); model.sem = 1;
+        }
+        if (JSON.stringify(model).length > 900000) { showToast("⚠️ حجم المحتوى كبير (الصور)", "error"); return; }
+        const code = await mbkMakeCode({ type: "support", kind: S.kind, sem: model.sem || mbkSem(), mode: "free", className: "حصة دعم", students: sel, model, active: true, allowed: null,
+            teacherName: appSettings.currentUserName || "", createdBy: appSettings.currentMemberId || "", createdByName: appSettings.currentUserName || "", createdAt: Date.now(), updatedAt: Date.now() });
+        if (!code) { showToast("❌ تعذر توليد رمز فريد", "error"); return; }
+        MBKL.lastCode = code;
+        try { mbkLog("session", "إنشاء حصة دعم " + code); } catch (e) {}
+        showToast("✅ رمز حصة الدعم: " + code, "success");
+        mbksRenderCodes();
+    } catch (e) { showToast("❌ تعذر الإنشاء: " + (e.code || e.message), "error"); }
+};
+
+/* ===== v14 — إحصاء أعمال المعلمين ===== */
+var MBKMON = { period: "all" };
+function mbkRecKind(r) {
+    if (r.bankKind) return r.bankKind;
+    if (r.type === "plan") return r.planType === "enrichment" ? "enrich" : "remedial";
+    if (r.type === "remedial") return "activity";
+    return "test";
+}
+function mbkRecTs(r) { const m = /_(\d{12,})/.exec(String(r.id || "")); return m ? Number(m[1]) : 0; }
+function mbkRecWho(r, id) {
+    if (r.doneBy && r.doneBy.id) return r.doneBy.id === id;
+    const nm = (membersCache[id] || {}).name || (id === appSettings.currentMemberId ? appSettings.currentUserName : ""); return !!nm && normName(r.teacherName) === normName(nm);
+}
+function mbkWorks(id, period) {
+    const lim = period === "7" ? Date.now() - 7 * 864e5 : period === "30" ? Date.now() - 30 * 864e5 : 0;
+    const recs = (resultsData || []).concat(plansData || []).filter(r => r && !r.support && mbkRecWho(r, id) && (!lim || mbkRecTs(r) >= lim));
+    const tasks = {};
+    recs.forEach(r => {
+        const kind = mbkRecKind(r), ts = mbkRecTs(r), name = r.bankName || r.activityTitle || "";
+        const day = ts ? new Date(ts).toISOString().slice(0, 10) : (r.date || "");
+        const key = r.code ? "C" + r.code : [kind, name, r.className, day].join("|");
+        const t = tasks[key] = tasks[key] || { kind, name, cls: r.className, sem: r.sem || 0, ts: 0, stu: {}, sum: 0, max: 0, code: r.code || "" };
+        t.stu[r.studentName] = 1; t.sum += Number(r.score) || 0; t.max += Number(r.maxScore) || 0; t.ts = Math.max(t.ts, ts);
+    });
+    const list = Object.values(tasks).sort((a, b) => b.ts - a.ts);
+    const cnt = { test: 0, activity: 0, remedial: 0, enrich: 0 }; list.forEach(t => { cnt[t.kind] = (cnt[t.kind] || 0) + 1; });
+    const subs = new Set((MBKS.subs || []).map(d => d.code));
+    const empty = Object.values(MBKS.codes || {}).filter(c => c && c.type !== "support" && c.createdBy === id && !subs.has(c.code) && (!lim || (c.createdAt || 0) >= lim)).length;
+    return { list, cnt, empty, total: list.length };
+}
+function mbkWorksBrief(id) {
+    const w = mbkWorks(id, "all"), c = w.cnt;
+    return '<span title="اختبارات">📝' + toArabicDigits(c.test) + '</span> <span title="أنشطة">🎯' + toArabicDigits(c.activity) + '</span> <span title="علاجية">🩹' + toArabicDigits(c.remedial) + '</span> <span title="إثرائية">🚀' + toArabicDigits(c.enrich) + '</span>';
+}
+function mbkWorksHtml(id, forPrint) {
+    const w = mbkWorks(id, MBKMON.period), c = w.cnt;
+    const rows = w.list.map(t => { const n = Object.keys(t.stu).length, avg = t.max ? Math.round(100 * t.sum / t.max) : 0;
+        return '<tr' + (forPrint ? "" : ' class="border-b border-slate-800"') + '><td>' + mbkEsc(MBK_KIND_LABEL[t.kind] || "") + '</td><td>' + mbkEsc(t.name) + '</td><td>' + mbkEsc(t.sem ? mbkSemName(t.sem) : "—") + '</td><td>' + mbkEsc(t.cls) + '</td><td>' + toArabicDigits(n) + '</td><td>' + toArabicDigits(avg) + '٪</td><td>' + mbkEsc(t.ts ? fmtMemberDate(t.ts) : "—") + '</td></tr>'; }).join("") || '<tr><td colspan="7">لا توجد أعمال منفذة في هذه الفترة</td></tr>';
+    const head = '<tr><th>النوع</th><th>المهمة</th><th>الفصل الدراسي</th><th>الشعبة</th><th>الطلاب</th><th>المتوسط</th><th>آخر تنفيذ</th></tr>';
+    const sum = 'اختبارات: ' + toArabicDigits(c.test) + ' • أنشطة: ' + toArabicDigits(c.activity) + ' • خطط علاجية: ' + toArabicDigits(c.remedial) + ' • خطط إثرائية: ' + toArabicDigits(c.enrich) + ' • الإجمالي: ' + toArabicDigits(w.total) + (w.empty ? ' • جلسات بلا مشاركين: ' + toArabicDigits(w.empty) : "");
+    if (forPrint) return '<h2>الأعمال المنفذة مع الطلاب</h2><div class="meta">' + sum + '</div><table>' + head + rows + '</table>';
+    return '<div class="md:col-span-3"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><div class="font-black text-sky-300">📊 الأعمال المنفذة فعليًا مع الطلاب</div><select onchange="MBKMON.period=this.value;mbkMonDetail(\'' + mbkEsc(id) + '\',true)" class="bg-[#1e293b] border border-slate-700 text-amber-300 text-[11px] font-black rounded-lg px-2 py-1"><option value="all"' + (MBKMON.period === "all" ? " selected" : "") + '>كل الفترة</option><option value="30"' + (MBKMON.period === "30" ? " selected" : "") + '>آخر ٣٠ يومًا</option><option value="7"' + (MBKMON.period === "7" ? " selected" : "") + '>آخر ٧ أيام</option></select></div>' +
+        '<div class="text-[11px] text-emerald-300 font-black mb-2">' + sum + '</div><div class="overflow-x-auto"><table class="w-full text-right"><thead class="text-slate-400 border-b border-slate-700">' + head.replace(/<th>/g, '<th class="py-1.5 px-2">') + '</thead><tbody>' + rows.replace(/<td>/g, '<td class="py-1.5 px-2">') + '</tbody></table></div></div>';
+}
+(function () {
+    const md = window.mbkMonDetail;
+    window.mbkMonDetail = function (id, keep) {
+        md.apply(this, arguments);
+        try { const box = mbk$("mbk-mon-detail"); const g = box && box.querySelector(".grid"); if (g && mbkMonOpen === id && !g.querySelector("[data-works]")) { const d = document.createElement("div"); d.className = "md:col-span-3"; d.setAttribute("data-works", "1"); d.innerHTML = mbkWorksHtml(id, false); g.insertBefore(d, g.firstChild); } } catch (e) { console.warn(e); }
+    };
+    const rm = window.mbkRenderMonitor;
+    window.mbkRenderMonitor = function () {
+        rm.apply(this, arguments);
+        try { document.querySelectorAll("#mbk-mon-tbody tr").forEach(tr => { const b = tr.querySelector("button[onclick^=\"mbkMonDetail\"]"); if (!b) return; const id = /'([^']+)'/.exec(b.getAttribute("onclick"))[1]; const td = document.createElement("td"); td.className = "px-3 py-2.5 text-slate-200 font-black whitespace-nowrap"; td.innerHTML = mbkWorksBrief(id); tr.insertBefore(td, tr.lastElementChild); }); } catch (e) { console.warn(e); }
+    };
+    const mh = window.mbkMonDetailHtml;
+    window.mbkMonDetailHtml = function (id) { return mh.apply(this, arguments) + mbkWorksHtml(id, true); };
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) {
+        const r = sw.apply(this, arguments);
+        try { if (t === "support") { mbksForm(); mbksRenderCodes(); } if (t === "members") mbkRenderMonitor(); } catch (e) {}
+        return r;
+    };
+})();
+function mbkWho() {
+    if (window.__studentMode) return appSettings.examBy ? { id: appSettings.examBy, name: appSettings.examByName || "" } : null;
+    return appSettings.currentMemberId ? { id: appSettings.currentMemberId, name: appSettings.currentUserName || "" } : null;
+}
+
+</script>
+<script>
+
+/* ===== v15 — صلاحيات: المعلم الأول يضيف معلمين، مدير المدرسة يطبع، المعلم يرى أعماله ===== */
+var MBKMY = { period: "all" };
+function mbkMyWorksRender() {
+    const box = mbk$("mbk-mywork"); if (!box) return;
+    const role = appSettings.currentRole, id = appSettings.currentMemberId;
+    if (!id || ["teacher", "supervisor", "owner"].indexOf(role) < 0) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    const saved = MBKMON.period; MBKMON.period = MBKMY.period;
+    let h = mbkWorksHtml(id, false); MBKMON.period = saved;
+    h = h.replace(/onchange="MBKMON\.period=this\.value;mbkMonDetail\('[^']*',true\)"/, 'onchange="MBKMY.period=this.value;mbkMyWorksRender()"');
+    box.innerHTML = '<div class="bg-[#0b1120] border border-emerald-500/30 rounded-2xl p-4 space-y-2"><div class="text-base font-black text-emerald-300">🏅 أعمالي المنفذة مع الطلاب</div><div class="grid grid-cols-1 gap-2 text-xs text-slate-200">' + h + '</div></div>';
+}
+const __prevApply = window.mbkMembersApplyRole;
+window.mbkMembersApplyRole = function () {
+    try { __prevApply.apply(this, arguments); } catch (e) {}
+    const view = mbk$("view-members"); if (!view) return;
+    const role = appSettings.currentRole, owner = role === "owner", sup = role === "supervisor";
+    Array.from(view.children).forEach(ch => {
+        if (ch.id === "mbk-monitor-card") return;
+        const isInvite = !!ch.querySelector("#invites-list"), isAdd = !!ch.querySelector("#memberNameInput"), isTable = !!ch.querySelector("#members-tbody");
+        ch.classList.toggle("hidden", isInvite || !(owner || (sup && (isAdd || isTable))));
+    });
+    const sel = mbk$("memberRoleSelect");
+    if (sel) { Array.from(sel.options).forEach(o => { o.hidden = o.disabled = sup && o.value !== "teacher"; }); if (sup) sel.value = "teacher"; }
+    const add = mbk$("memberNameInput");
+    if (add && sup) { const p = add.closest(".space-y-4")?.querySelector("p"); if (p) p.textContent = "أضف معلمًا واكتب له رمزه السري ثم سلّمه معرّف الدخول والرمز. يستطيع تغيير رمزه بنفسه من «حسابي». إضافة بقية الأدوار لمدير المنصة."; }
+    mbk$("btn-print-members")?.classList.toggle("hidden", !owner);
+};
+(function () {
+    const ra = window.addMember;
+    window.addMember = async function () {
+        const role = appSettings.currentRole;
+        if (role === "supervisor") {
+            const rv = mbk$("memberRoleSelect")?.value;
+            if (rv !== "teacher") { showToast("⛔ يمكنك إضافة معلمين فقط", "error"); return; }
+            appSettings.__supAdd = true;
+        }
+        try { return await ra.apply(this, arguments); } finally { appSettings.__supAdd = false; }
+    };
+    const rr = window.renderMembersTable;
+    window.renderMembersTable = function () {
+        rr.apply(this, arguments);
+        if (appSettings.currentRole !== "supervisor") return;
+        document.querySelectorAll("#members-tbody tr").forEach(tr => {
+            const b = tr.querySelector('button[onclick^="resetMemberPin"]'); const last = tr.lastElementChild;
+            const id = b ? /'([^']+)'/.exec(b.getAttribute("onclick"))[1] : "";
+            if (id && membersCache[id] && membersCache[id].role === "teacher") last.innerHTML = b.outerHTML;
+            else if (!/حسابك/.test(last.textContent)) last.innerHTML = '<span class="text-slate-500">—</span>';
+        });
+    };
+    const rp = window.resetMemberPin;
+    window.resetMemberPin = function (id) {
+        if (appSettings.currentRole === "supervisor" && !(membersCache[id] && membersCache[id].role === "teacher")) { showToast("⛔ يمكنك تعيين رمز للمعلمين فقط", "error"); return; }
+        return rp.apply(this, arguments);
+    };
+    const ss = window.setMemberStatus;
+    window.setMemberStatus = function () { if (appSettings.currentRole !== "owner") { showToast("⛔ الإيقاف والتفعيل لمدير المنصة فقط", "error"); return; } return ss.apply(this, arguments); };
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) {
+        const r = sw.apply(this, arguments);
+        try { if (t === "reports") mbkMyWorksRender(); if (t === "members") { mbkMembersApplyRole(); renderMembersTable(); } } catch (e) {}
+        return r;
+    };
+})();
+window.mbkPrintMonDetail = function (id) { if (!(mbkIsAdminRole() || appSettings.currentRole === "principal")) return; mbkPrintHtml("تقرير متابعة", mbkMonDetailHtml(id)); };
+
+</script>
+<script>
+/* ===== v16 — المستوى/الصعوبة + أنواع الأسئلة متعددة الأجزاء ===== */
+const MBK_MULTI = { blanks: 1, tftable: 1, compare: 1, match: 1 };
+const MBK_QT = { mcq: "اختيار من متعدد", tf: "صح/خطأ", short: "إجابة قصيرة", blanks: "فراغات متعددة", tftable: "جدول صح/خطأ", compare: "مقارنة بالرموز", match: "مطابقة" };
+const MBK_LEVELS = { know: "معرفة", apply: "تطبيق", reason: "استدلال" };
+const MBK_DIFFS = { low: "سهل", mid: "متوسط", high: "صعب" };
+function mbkTokIdx(n) { return Number(String(n).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))) - 1; }
+const MBK_TOK = /\[\[([0-9٠-٩]+)\]\]/g;
+function mbkHasTok(t) { return /\[\[[0-9٠-٩]+\]\]/.test(t || ""); }
+function mbkPartsKey(q) {
+    const P = q.parts || [], n = i => toArabicDigits(i + 1) + ") ";
+    if (q.qtype === "tftable") return P.map((p, i) => n(i) + (p.a === "T" ? "صح" : "خطأ")).join("  ");
+    if (q.qtype === "match") return P.map(p => p.t + " ← " + p.a).join("  ");
+    return P.map((p, i) => n(i) + p.a).join("  ");
+}
+function mbkMultiText(q, a) {
+    const P = q.parts || [];
+    return P.map((p, i) => {
+        let v = a[i]; if (!v) v = "—"; else if (q.qtype === "tftable") v = v === "T" ? "صح" : "خطأ";
+        return toArabicDigits(i + 1) + ") " + v;
+    }).join("  ");
+}
+function mbkPartOk(q, p, v) {
+    if (!v) return false;
+    if (q.qtype === "blanks") { const n = normalizeComparableAnswer(v); return [p.a].concat(p.acc || []).some(x => normalizeComparableAnswer(x) === n); }
+    return v === p.a;
+}
+function mbkGrade(q, chosen, qMark) {
+    if (!MBK_MULTI[q.qtype]) { const f = mbkIsCorrect(q, chosen); return { full: f, mark: f ? qMark : 0, text: chosen }; }
+    const P = q.parts || [], a = q._ans || [], each = qMark / (P.length || 1);
+    let ok = 0; P.forEach((p, i) => { if (mbkPartOk(q, p, a[i])) ok++; });
+    return { full: P.length > 0 && ok === P.length, mark: Math.round(each * ok * 100) / 100, text: a.some(x => x) ? mbkMultiText(q, a) : "لم يُجب" };
+}
+function mbkMSet(qi, j, v) {
+    const q = currentMockExamQuestions[qi]; if (!q) return;
+    q._ans = q._ans || []; q._ans[j] = v;
+    q._studentChoice = q._ans.some(x => x) ? mbkMultiText(q, q._ans) : "";
+}
+function mbkMPick(qi, j, v) { mbkMSet(qi, j, v); renderMockExamQuestions(); }
+function mbkMBlank(qi, j, v) { mbkMSet(qi, j, v.trim() ? v : ""); }
+function mbkQTextHtml(q, idx, locked) {
+    if (q.qtype !== "blanks") return q.text;
+    const a = q._ans || [];
+    return mbkEsc(q.text || "").replace(MBK_TOK, (m, n) => {
+        const j = mbkTokIdx(n);
+        return '<input type="text" ' + (locked ? "disabled " : "") + 'value="' + mbkEsc(locked ? "" : (a[j] || "")) + '" oninput="mbkMBlank(' + idx + ',' + j + ',this.value)" class="inline-block w-28 mx-1 bg-[#1e293b] border border-amber-500/60 text-white rounded-lg px-2 py-1 text-center text-lg outline-none">';
+    });
+}
+function mbkMultiAns(q, idx, locked, chosenVal) {
+    if (locked) return '<div class="text-sm text-slate-300">إجابتك: <b class="text-amber-300">' + mbkEsc(chosenVal || "لم يُجب") + '</b></div>';
+    const P = q.parts || [], a = q._ans || [];
+    const inp = "bg-[#1e293b] border border-slate-600 text-white rounded-xl px-3 py-2 text-lg outline-none";
+    const btn = (j, v, label) => '<button onclick="mbkMPick(' + idx + ',' + j + ',\'' + v + '\')" class="px-4 py-2 rounded-xl border font-extrabold text-lg ' + (a[j] === v ? "bg-amber-400 text-slate-950 border-amber-300" : "bg-[#1e293b] text-white border-slate-600") + '">' + label + '</button>';
+    const row = c => '<div class="flex flex-wrap items-center gap-2 bg-[#0f172a] border border-slate-800 rounded-xl p-2.5">' + c + '</div>';
+    if (q.qtype === "blanks") {
+        if (mbkHasTok(q.text)) return "";
+        return '<div class="space-y-2">' + P.map((p, j) => row('<b class="text-amber-300">' + toArabicDigits(j + 1) + ')</b><input type="text" value="' + mbkEsc(a[j] || "") + '" oninput="mbkMBlank(' + idx + ',' + j + ',this.value)" class="' + inp + ' w-44 text-center">')).join("") + '</div>';
+    }
+    if (q.qtype === "tftable") return '<div class="space-y-2">' + P.map((p, j) => row('<span class="flex-1 text-white text-lg font-bold">' + mbkEsc(p.t) + '</span>' + btn(j, "T", "صح") + btn(j, "F", "خطأ"))).join("") + '</div>';
+    if (q.qtype === "compare") return '<div class="space-y-2">' + P.map((p, j) => row('<span class="text-white text-xl font-extrabold">' + mbkEsc(p.t) + '</span><select onchange="mbkMPick(' + idx + ',' + j + ',this.value)" class="' + inp + ' w-20 text-center"><option value="">؟</option>' + ["<", ">", "="].map(s => '<option value="' + s + '"' + (a[j] === s ? " selected" : "") + '>' + mbkEsc(s) + '</option>').join("") + '</select><span class="text-white text-xl font-extrabold">' + mbkEsc(p.t2) + '</span>')).join("") + '</div>';
+    if (q.qtype === "match") {
+        const pool = Array.from(new Set(P.map(p => p.a))), ord = mbkShuffleIdx(pool.length, "m|" + idx + "|" + (q.text || "").length);
+        return '<div class="space-y-2">' + P.map((p, j) => row('<span class="flex-1 text-white text-lg font-bold">' + mbkEsc(p.t) + '</span><select onchange="mbkMPick(' + idx + ',' + j + ',this.value)" class="' + inp + ' w-56"><option value="">— اختر —</option>' + ord.map(k => '<option value="' + mbkEsc(pool[k]) + '"' + (a[j] === pool[k] ? " selected" : "") + '>' + mbkEsc(pool[k]) + '</option>').join("") + '</select>')).join("") + '</div>';
+    }
+    return "";
+}
+/* ---- الطباعة ---- */
+function mbkPaperText(q) {
+    if (q.qtype !== "blanks") return mbkEsc(q.text || "");
+    return mbkEsc(q.text || "").replace(MBK_TOK, '<span style="display:inline-block;min-width:70px;border-bottom:1px dotted #333">&nbsp;</span>');
+}
+function mbkMultiPaper(q, key) {
+    const P = q.parts || [], th = 'border:1px solid #777;padding:4px 8px', ok = '<span style="color:#065f46;font-weight:bold">';
+    if (q.qtype === "blanks") {
+        if (!key) return mbkHasTok(q.text) ? "" : P.map((p, i) => '<div class="line">' + toArabicDigits(i + 1) + ') ........................</div>').join("");
+        return '<div class="ans">✔ الإجابات: <b>' + mbkEsc(mbkPartsKey(q)) + '</b></div>';
+    }
+    if (q.qtype === "tftable") return '<table style="border-collapse:collapse;width:100%;margin-top:4px"><tr><th style="' + th + '">العبارة</th><th style="' + th + ';width:50px">صح</th><th style="' + th + ';width:50px">خطأ</th></tr>' + P.map(p => '<tr><td style="' + th + '">' + mbkEsc(p.t) + '</td><td style="' + th + ';text-align:center">' + (key && p.a === "T" ? ok + '✔</span>' : "&nbsp;") + '</td><td style="' + th + ';text-align:center">' + (key && p.a === "F" ? ok + '✔</span>' : "&nbsp;") + '</td></tr>').join("") + '</table>';
+    if (q.qtype === "compare") return '<table style="border-collapse:collapse;margin-top:4px">' + P.map(p => '<tr><td style="' + th + ';text-align:center;min-width:90px">' + mbkEsc(p.t) + '</td><td style="' + th + ';text-align:center;width:46px">' + (key ? ok + mbkEsc(p.a) + '</span>' : "&nbsp;") + '</td><td style="' + th + ';text-align:center;min-width:90px">' + mbkEsc(p.t2) + '</td></tr>').join("") + '</table>';
+    const pool = Array.from(new Set(P.map(p => p.a))), L = ["أ", "ب", "ج", "د", "هـ", "و", "ز", "ح"];
+    return '<table style="border-collapse:collapse;width:100%;margin-top:4px"><tr><th style="' + th + '">العمود الأول</th><th style="' + th + ';width:70px">الإجابة</th><th style="' + th + '">العمود الثاني</th></tr>' + P.map((p, i) => '<tr><td style="' + th + '">' + toArabicDigits(i + 1) + ') ' + mbkEsc(p.t) + '</td><td style="' + th + ';text-align:center">' + (key ? ok + L[pool.indexOf(p.a)] + '</span>' : "&nbsp;") + '</td><td style="' + th + '">' + (pool[i] != null ? L[i] + ') ' + mbkEsc(pool[i]) : "") + '</td></tr>').join("") + '</table>';
+}
+/* ---- المحرر ---- */
+const __blank0 = window.mbkbBlankQ;
+window.mbkbBlankQ = function () { const q = __blank0(); q.level = ""; q.diff = ""; q.guide = ""; q.parts = []; return q; };
+function mbkLvBadge(q) {
+    return (q.level ? ' <span class="px-1.5 py-0.5 rounded bg-indigo-900/60 text-indigo-200 text-[10px]">' + MBK_LEVELS[q.level] + '</span>' : "") + (q.diff ? ' <span class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-200 text-[10px]">' + MBK_DIFFS[q.diff] + '</span>' : "");
+}
+function mbkbMetaHtml(q) {
+    const sel = (k, map, cur) => '<select onchange="MBKB.q.' + k + '=this.value" class="mbkl-sel"><option value="">—</option>' + Object.keys(map).map(x => '<option value="' + x + '"' + (cur === x ? " selected" : "") + '>' + map[x] + '</option>').join("") + '</select>';
+    return '<div class="grid grid-cols-1 md:grid-cols-3 gap-2"><div><div class="mbkl-lbl">المستوى المعرفي</div>' + sel("level", MBK_LEVELS, q.level) + '</div><div><div class="mbkl-lbl">الصعوبة</div>' + sel("diff", MBK_DIFFS, q.diff) + '</div><div><div class="mbkl-lbl">إرشادات التصحيح (اختياري)</div><input class="w-full bg-[#1e293b] border border-slate-700 text-white rounded-lg px-2 py-2 text-sm outline-none" value="' + mbkEsc(q.guide || "") + '" oninput="MBKB.q.guide=this.value"></div></div>';
+}
+function mbkbPartsHtml(q) {
+    const P = q.parts || [], I = "bg-[#1e293b] border border-slate-700 text-white rounded-lg px-2 py-2 text-sm outline-none";
+    const del = i => '<button onclick="mbkbPDel(' + i + ')" class="bg-rose-700 text-white px-2 py-1 rounded text-[11px]">✖</button>';
+    let h = "";
+    if (q.qtype === "blanks") h += '<div class="text-[11px] text-sky-300">ضع [[١]] و[[٢]] … في نص السؤال حيث يظهر الفراغ (وإن لم تضعها تظهر الحقول أسفل النص). الدرجة تُوزَّع بالتساوي على الفراغات.</div>';
+    if (q.qtype === "tftable") h += '<div class="text-[11px] text-sky-300">اكتب كل عبارة وحدّد صحتها. الدرجة تُوزَّع بالتساوي على العبارات.</div>';
+    if (q.qtype === "compare") h += '<div class="text-[11px] text-sky-300">اكتب طرفَي كل مقارنة وحدّد الرمز الصحيح. الدرجة تُوزَّع بالتساوي.</div>';
+    if (q.qtype === "match") h += '<div class="text-[11px] text-sky-300">العمود الأول يقابله الجواب الصحيح في العمود الثاني (تُخلط الأجوبة للطالب).</div>';
+    h += P.map((p, i) => {
+        let c = "";
+        if (q.qtype === "blanks") c = '<span class="text-amber-300 font-black">' + toArabicDigits(i + 1) + '</span><input class="' + I + ' w-40" placeholder="الإجابة" value="' + mbkEsc(p.a || "") + '" oninput="MBKB.q.parts[' + i + '].a=this.value"><input class="' + I + ' flex-1" placeholder="صيغ أخرى مقبولة (افصل بفاصلة)" value="' + mbkEsc((p.acc || []).join("، ")) + '" oninput="MBKB.q.parts[' + i + '].acc=this.value.split(/[,،]/).map(s=>s.trim()).filter(Boolean)">';
+        else if (q.qtype === "tftable") c = '<input class="' + I + ' flex-1" placeholder="العبارة" value="' + mbkEsc(p.t || "") + '" oninput="MBKB.q.parts[' + i + '].t=this.value"><label class="text-slate-100 text-sm"><input type="radio" name="mbkb-p' + i + '" ' + (p.a === "T" ? "checked" : "") + ' onchange="MBKB.q.parts[' + i + '].a=\'T\'"> صح</label><label class="text-slate-100 text-sm"><input type="radio" name="mbkb-p' + i + '" ' + (p.a === "F" ? "checked" : "") + ' onchange="MBKB.q.parts[' + i + '].a=\'F\'"> خطأ</label>';
+        else if (q.qtype === "compare") c = '<input class="' + I + ' w-32" placeholder="الطرف الأول" value="' + mbkEsc(p.t || "") + '" oninput="MBKB.q.parts[' + i + '].t=this.value"><select onchange="MBKB.q.parts[' + i + '].a=this.value" class="' + I + '"><option value="">؟</option>' + ["<", ">", "="].map(s => '<option value="' + s + '"' + (p.a === s ? " selected" : "") + '>' + mbkEsc(s) + '</option>').join("") + '</select><input class="' + I + ' w-32" placeholder="الطرف الثاني" value="' + mbkEsc(p.t2 || "") + '" oninput="MBKB.q.parts[' + i + '].t2=this.value">';
+        else c = '<input class="' + I + ' flex-1" placeholder="العمود الأول" value="' + mbkEsc(p.t || "") + '" oninput="MBKB.q.parts[' + i + '].t=this.value"><span class="text-slate-400">←</span><input class="' + I + ' flex-1" placeholder="الإجابة المقابلة" value="' + mbkEsc(p.a || "") + '" oninput="MBKB.q.parts[' + i + '].a=this.value">';
+        return '<div class="flex flex-wrap items-center gap-2 bg-[#0b1120] border border-slate-800 rounded-xl p-2">' + c + del(i) + '</div>';
+    }).join("");
+    return h + '<button onclick="mbkbPAdd()" class="bg-slate-700 hover:bg-slate-600 text-white font-black px-3 py-1.5 rounded-lg text-xs">➕ إضافة سطر</button>';
+}
+function mbkbPAdd() { MBKB.q.parts.push({ t: "", t2: "", a: "", acc: [] }); mbkbRenderQForm(); }
+function mbkbPDel(i) { MBKB.q.parts.splice(i, 1); mbkbRenderQForm(); }
+const __qtype0 = window.mbkbQType;
+window.mbkbQType = function (t) {
+    if (!MBK_MULTI[t]) { MBKB.q.parts = []; return __qtype0(t); }
+    const q = MBKB.q; q.qtype = t; q.correct = -1; q.options = [];
+    const n = t === "blanks" ? 2 : 3; q.parts = []; for (let i = 0; i < n; i++) q.parts.push({ t: "", t2: "", a: "", acc: [] });
+    mbkbRenderQForm();
+};
+const __save0 = window.mbkbSaveQ;
+window.mbkbSaveQ = function (next) {
+    const q = MBKB.q, c = MBKB.cur; if (!c) return false;
+    if (!MBK_MULTI[q.qtype]) return __save0(next);
+    if (!q.lessonId) { showToast("⚠️ اختر الدرس", "warning"); return false; }
+    if (!(q.text || "").trim() && !q.image) { showToast("⚠️ اكتب نص السؤال أو أضف صورة", "warning"); return false; }
+    if (!(Number(q.mark) > 0)) { showToast("⚠️ حدّد درجة السؤال", "warning"); return false; }
+    const P = q.parts || [], n = P.length, bad = m => { showToast("⚠️ " + m, "warning"); return false; };
+    if (n < (q.qtype === "blanks" ? 1 : 2)) return bad(q.qtype === "blanks" ? "أضف فراغًا واحدًا على الأقل" : "أضف سطرين على الأقل");
+    if (q.qtype === "blanks" && P.some(p => !(p.a || "").trim())) return bad("اكتب إجابة كل فراغ");
+    if (q.qtype === "blanks" && mbkHasTok(q.text)) { const mx = Math.max.apply(null, (q.text.match(MBK_TOK) || []).map(s => mbkTokIdx(s.replace(/[\[\]]/g, "")) + 1)); if (mx > n) return bad("في النص فراغ رقم " + toArabicDigits(mx) + " ولا توجد إجابة له"); }
+    if (q.qtype === "tftable" && P.some(p => !(p.t || "").trim() || (p.a !== "T" && p.a !== "F"))) return bad("أكمل العبارات وحدّد صح/خطأ لكل واحدة");
+    if (q.qtype === "compare" && P.some(p => !(p.t || "").trim() || !(p.t2 || "").trim() || ["<", ">", "="].indexOf(p.a) < 0)) return bad("أكمل طرفَي كل مقارنة وحدّد الرمز");
+    if (q.qtype === "match") { if (P.some(p => !(p.t || "").trim() || !(p.a || "").trim())) return bad("أكمل العمودين"); if (new Set(P.map(p => p.a.trim())).size !== n) return bad("يجب أن تختلف الإجابات المقابلة"); }
+    if (((Number(q.mark) / n) * 2) % 1 > 1e-9) return bad("الدرجة تُوزَّع على " + toArabicDigits(n) + " أجزاء بنصف درجة كحد أدنى؛ عدّل الدرجة أو عدد الأسطر");
+    const o = JSON.parse(JSON.stringify(q)); delete o.acceptedText; o.options = []; o.correct = -1;
+    o.parts = o.parts.map(p => ({ t: (p.t || "").trim(), t2: (p.t2 || "").trim(), a: (p.a || "").trim(), acc: p.acc || [] }));
+    if (MBKB.qi >= 0) c.questions[MBKB.qi] = o; else c.questions.push(o);
+    MBKB.qi = -1; const b = mbkbBlankQ(); b.lessonId = o.lessonId; b.lesson = o.lesson; b.level = o.level; b.diff = o.diff; MBKB.q = b;
+    if (next) { /* يبقى النوع الافتراضي */ }
+    mbkbRenderList(); mbkbRenderQForm(); mbkbAuto(); showToast("✅ حُفظ السؤال", "success"); return true;
+};
+const __q2l = window.mbkQToLegacy;
+window.mbkQToLegacy = function (q) {
+    const o = __q2l(q); o.lessonId = q.lessonId || "";
+    if (q.level) o.level = q.level; if (q.diff) o.diff = q.diff; if (q.guide) o.guide = q.guide;
+    if (MBK_MULTI[q.qtype]) { o.options = []; o.accepted = []; o.parts = JSON.parse(JSON.stringify(q.parts || [])); o.correct = mbkPartsKey(q); }
+    return o;
+};
+
+/* ===== v16 م3 — نموذج تجريبي جاهز: الفصل الأول (٢٠ سؤالاً × ٢ = ٤٠) ===== */
+function mbkRng(seed) { let a = (Number(seed) || 1) * 2654435761 >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function mbkFmt(n) { return toArabicDigits(String(n).replace(".", "٫")); }
+function mbkMockSem1(seed) {
+    const R = mbkRng(seed), ri = (a, b) => a + Math.floor(R() * (b - a + 1)), pick = a => a[Math.floor(R() * a.length)];
+    const shuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
+    const F = mbkFmt, Q = [];
+    const L = id => mbkLessonsAll().find(l => l.id === id) || {};
+    const add = (lid, out, level, diff, o) => {
+        const l = L("g6-s1-" + lid);
+        Q.push(Object.assign({ qtype: "mcq", lessonId: l.id || "", lesson: l.id ? mbkLessonLabel(l) : "", outcomes: [out], text: "", image: "", options: [], correct: -1, mark: 2, level, diff, guide: "", parts: [] }, o));
+    };
+    const mcq = (text, right, wrong) => { const w = []; wrong.forEach(x => { x = String(x); if (x !== String(right) && w.indexOf(x) < 0) w.push(x); }); if (w.length < 3) throw new Error("mcq distractors<3: " + text); const opts = shuf([right].concat(w.slice(0, 3))); return { qtype: "mcq", text, options: opts.map(t => ({ t: String(t), img: "" })), correct: opts.indexOf(right) }; };
+    const short = (text, ans, acc) => ({ qtype: "short", text, correctText: String(ans), accepted: acc || [], options: [] });
+    const tf = (text, truth) => ({ qtype: "tf", text, options: [{ t: "صح", img: "" }, { t: "خطأ", img: "" }], correct: truth ? 0 : 1 });
+    const decAcc = v => { const s = String(v); return s.indexOf(".") >= 0 ? [s] : []; };
+    const isPrime = n => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+
+    /* ———— معرفة (٨) ———— */
+    // K1 القيمة المكانية — اختيار من متعدد — سهل
+    { const pos = ri(1, 5); let num, dd; do { num = ri(100000, 899999); dd = Number(String(num)[String(num).length - 1 - pos]); } while (dd === 0);
+        const right = dd * Math.pow(10, pos);
+        add("1-1", "6Nn2", "know", "low", Object.assign(mcq("ما القيمة المكانية للرقم " + F(dd) + " في العدد " + F(num) + "؟", F(right), [0, 1, 2, 3, 4, 5, 6].filter(k => k !== pos).sort((x, y) => Math.abs(x - pos) - Math.abs(y - pos)).map(k => F(dd * Math.pow(10, k)))), { guide: "درجتان للاختيار الصحيح" })); }
+    // K2 مقارنة بالرموز — سهل
+    { const base = ri(2, 9), rows = []; const mk = (a, b) => ({ t: F(a), t2: F(b), a: a > b ? ">" : a < b ? "<" : "=" });
+        rows.push(mk(ri(1000, 4999), ri(5000, 9999))); rows.push(mk(base + 0.5, base + 0.05)); const e = ri(11, 99) / 10; rows.push({ t: F(e), t2: F(e) + "٠", a: "=" }); rows.push(mk(ri(10000, 49999), ri(1000, 9999)));
+        add("1-2", "6Nn12", "know", "low", { qtype: "compare", text: "ضع الرمز المناسب ( < أو > أو = ) في كل مما يأتي:", parts: rows.map(r => Object.assign({ acc: [] }, r)), guide: "نصف درجة لكل مقارنة صحيحة" }); }
+    // K3 عوامل — إجابة قصيرة — متوسط
+    { const n = pick([12, 18, 20, 24, 28, 30, 36, 40]); let c = 0; for (let i = 1; i <= n; i++) if (n % i === 0) c++;
+        add("2-1", "6Nn6", "know", "mid", Object.assign(short("كم عددًا يمثّل عاملًا للعدد " + F(n) + "؟", F(c), [String(c)]), { guide: "درجتان للإجابة الصحيحة" })); }
+    // K4 جدول صح/خطأ — الأعداد الأولية — متوسط
+    { const p = pick([23, 29, 31, 37, 41, 43, 47]), cp = pick([21, 27, 33, 39, 51, 57]);
+        const rows = shuf([{ t: F(p) + " عدد أولي", a: "T" }, { t: F(cp) + " عدد أولي", a: "F" }, { t: "العدد ٢ هو العدد الأولي الزوجي الوحيد", a: "T" }, { t: "العدد ١ عدد أولي", a: "F" }]);
+        add("2-3", "6Nn19", "know", "mid", { qtype: "tftable", text: "حدّد صحة كل عبارة من العبارات الآتية (صح أو خطأ):", parts: rows.map(r => ({ t: r.t, t2: "", a: r.a, acc: [] })), guide: "نصف درجة لكل عبارة" }); }
+    // K5 الضرب والقسمة على ١٠ و١٠٠ — فراغات — سهل
+    { const a = ri(12, 98), m = pick([10, 100, 1000]), b = ri(2, 9) * m * pick([1, 10]);
+        add("3-1", "6Nn4", "know", "low", { qtype: "blanks", text: F(a) + " × " + F(m) + " = [[١]]" + "      " + F(b) + " ÷ " + F(m) + " = [[٢]]", parts: [{ t: "", t2: "", a: F(a * m), acc: [String(a * m)] }, { t: "", t2: "", a: F(b / m), acc: [String(b / m)] }], guide: "درجة لكل فراغ" }); }
+    // K6 تحويل وحدات الوقت — إجابة قصيرة — سهل
+    { const m = ri(3, 9); add("6-1", "6Mt1", "know", "low", Object.assign(short("كم ثانية في " + F(m) + " دقائق؟", F(m * 60), [String(m * 60)]), { guide: "درجتان" })); }
+    // K7 صح/خطأ — المضلعات — سهل
+    { const P = [["المثلث مضلع", true], ["الدائرة مضلع", false], ["المربع مضلع", true], ["الشكل الذي له ضلع منحنٍ ليس مضلعًا", true], ["شبه المنحرف ليس مضلعًا", false]]; const [t, v] = pick(P);
+        add("8-1", "6Gs1", "know", "low", Object.assign(tf("حدّد صحة العبارة: " + t, v), { guide: "درجتان" })); }
+    // K8 الأشكال الرباعية — اختيار من متعدد — متوسط
+    { const Pq = [["أي الأشكال الرباعية الآتية أضلاعه الأربعة متساوية وزواياه الأربع قائمة؟", "المربع", ["المستطيل", "المعين", "شبه المنحرف"]], ["أي الأشكال الرباعية الآتية فيه كل ضلعين متقابلين متوازيين وأضلاعه الأربعة متساوية وزواياه غير قائمة؟", "المعين", ["المربع", "المستطيل", "شبه المنحرف"]], ["أي الأشكال الرباعية الآتية فيه ضلعان متقابلان فقط متوازيان؟", "شبه المنحرف", ["المربع", "المستطيل", "متوازي الأضلاع"]]]; const [t, r, w] = pick(Pq);
+        add("8-2", "6Gs3", "know", "mid", Object.assign(mcq(t, r, w), { guide: "درجتان" })); }
+
+    /* ———— تطبيق (٨) ———— */
+    // A1 جمع عشري — قصيرة — سهل
+    { const a = ri(21, 79) / 10, b = ri(21, 79) / 10, s = Math.round((a + b) * 10) / 10; add("12-2", "6Nc12", "apply", "low", Object.assign(short("أوجد ناتج: " + F(a) + " + " + F(b) + " =", F(s), decAcc(s)), { guide: "درجتان" })); }
+    // A2 قسمة مع باقٍ — فراغات — سهل
+    { let a, b; do { a = ri(40, 97); b = ri(3, 9); } while (a % b === 0); add("4-2", "6Nc10", "apply", "low", { qtype: "blanks", text: F(a) + " ÷ " + F(b) + " ، الناتج = [[١]] والباقي = [[٢]]", parts: [{ t: "", t2: "", a: F(Math.floor(a / b)), acc: [String(Math.floor(a / b))] }, { t: "", t2: "", a: F(a % b), acc: [String(a % b)] }], guide: "درجة لكل فراغ" }); }
+    // A3 الضرب — اختيار من متعدد — متوسط
+    { const a = ri(23, 48), b = ri(12, 29), r = a * b; add("15-2", "6Nc18", "apply", "mid", Object.assign(mcq("ما ناتج: " + F(a) + " × " + F(b) + " ؟", F(r), [F(r + 10), F(r - 20), F(r - a), F(r + b)]), { guide: "درجتان" })); }
+    // A4 تحويل وحدات القياس — فراغات — متوسط
+    { const km = pick([1.5, 2.4, 3.5, 4.2, 6.8]), kg = pick([2.25, 3.75, 4.5, 1.2, 5.05]);
+        add("5-1", "6Ml2", "apply", "mid", { qtype: "blanks", text: F(km) + " كم = [[١]] م" + "      " + F(kg) + " كغم = [[٢]] غم", parts: [{ t: "", t2: "", a: F(Math.round(km * 1000)), acc: [String(Math.round(km * 1000))] }, { t: "", t2: "", a: F(Math.round(kg * 1000)), acc: [String(Math.round(kg * 1000))] }], guide: "درجة لكل فراغ" }); }
+    // A5 مدة زمنية — اختيار من متعدد — سهل
+    { const h1 = ri(6, 9), m1 = pick([0, 15, 30, 45]), dh = ri(1, 3), dm = pick([15, 30, 45]); let tot = h1 * 60 + m1 + dh * 60 + dm; const h2 = Math.floor(tot / 60), m2 = tot % 60; const p2 = n => (n < 10 ? "٠" : "") + F(n);
+        const fmtD = (h, m) => (h === 1 ? "ساعة" : h === 2 ? "ساعتان" : F(h) + " ساعات") + (m ? " و" + F(m) + " دقيقة" : ""); const wrongs = [fmtD(dh + 1, dm), fmtD(dh + 2, dm), fmtD(dh, dm === 45 ? 15 : dm + 15)];
+        add("6-1", "6Mt5", "apply", "low", Object.assign(mcq("غادرت حافلة الساعة " + p2(h1) + ":" + p2(m1) + " صباحًا ووصلت الساعة " + p2(h2) + ":" + p2(m2) + " صباحًا. ما مدة الرحلة؟", fmtD(dh, dm), wrongs), { guide: "درجتان" })); }
+    // A6 محيط مستطيل في سياق — قصيرة — متوسط
+    { const l = ri(12, 30), w = ri(6, 11); add("7-1", "6Ma1", "apply", "mid", Object.assign(short("حديقة مستطيلة طولها " + F(l) + " م وعرضها " + F(w) + " م. ما طول السياج اللازم لإحاطتها بالكامل؟ (بالمتر)", F(2 * (l + w)), [String(2 * (l + w))]), { guide: "درجة لقانون المحيط ودرجة للناتج" })); }
+    // A7 زوايا المثلث — قصيرة — متوسط
+    { const a = ri(35, 80), b = ri(30, 75), c = 180 - a - b; add("9-1", "6Gs6", "apply", "mid", Object.assign(short("في مثلث قياس زاويتين فيه " + F(a) + "° و" + F(b) + "°. ما قياس الزاوية الثالثة بالدرجات؟", F(c), [String(c), F(c) + "°", String(c) + "°"]), { guide: "درجتان" })); }
+    // A8 أعداد سالبة متعددة الخطوات — اختيار من متعدد — صعب
+    { const t0 = -ri(2, 6), up = ri(6, 11), dn = ri(3, 8), r = t0 + up - dn; const f = n => (n < 0 ? "‎-" : "") + F(Math.abs(n)) + "°س";
+        add("13-1", "6Nc13", "apply", "high", Object.assign(mcq("كانت درجة الحرارة ليلًا " + f(t0) + " ثم ارتفعت " + F(up) + " درجات في النهار، ثم انخفضت " + F(dn) + " درجات مساءً. كم أصبحت درجة الحرارة؟", f(r), [f(t0 + up + dn), f(-r), f(r + 2), f(r - 2), f(r + 1), f(r - 1), f(t0 - up + dn)]), { guide: "درجة لكل خطوة صحيحة في الحل" })); }
+
+    /* ———— استدلال (٤) ———— */
+    // R1 استراتيجية التنصيف والمضاعفة — صح/خطأ — متوسط
+    { const a = pick([14, 16, 18, 22, 24, 26]), b = pick([15, 25, 35, 45]), good = R() < 0.5;
+        add("3-2", "6Ps1", "reason", "mid", Object.assign(tf("قال سالم: يمكن حساب " + F(a) + " × " + F(b) + " بضرب " + F(a / 2) + " × " + F(good ? b * 2 : b) + ". هل قوله صحيح؟", good), { guide: "درجتان: الحكم الصحيح مع المنطق (تنصيف أحد العاملين يقابله مضاعفة الآخر)" })); }
+    // R2 عددان أوليان مجموعهما معطى — اختيار من متعدد — صعب
+    { const T = pick([24, 30, 36, 40, 42, 44]); const goodPairs = []; for (let x = 2; x <= T / 2; x++) if (isPrime(x) && isPrime(T - x)) goodPairs.push([x, T - x]);
+        const gp = pick(goodPairs); const bad = []; for (let x = 3; x < T - 2; x++) { const y = T - x; if (x <= y && !(isPrime(x) && isPrime(y)) && x % 2 === 1) bad.push([x, y]); }
+        const bw = shuf(bad).slice(0, 2); let wrongSum; do { wrongSum = [pick([3, 5, 7, 11, 13]), pick([13, 17, 19, 23])]; } while (wrongSum[0] + wrongSum[1] === T || !isPrime(wrongSum[0]) || !isPrime(wrongSum[1]));
+        const fp = p => F(p[0]) + " و " + F(p[1]);
+        add("2-3", "6Ps3", "reason", "high", Object.assign(mcq("أي زوج من الأعداد الآتية يتكوّن من عددين أوليين مجموعهما " + F(T) + "؟", fp(gp), [fp(bw[0]), fp(bw[1]), fp(wrongSum)]), { guide: "درجتان: التحقق من أولية العددين ومن المجموع" })); }
+    // R3 محيط → مساحة — قصيرة — صعب
+    { const l = ri(9, 16), w = ri(4, 8); add("7-1", "6Ps2", "reason", "high", Object.assign(short("مستطيل محيطه " + F(2 * (l + w)) + " سم وطوله " + F(l) + " سم. ما مساحته بالسنتيمتر المربع؟", F(l * w), [String(l * w)]), { guide: "درجة لإيجاد العرض ودرجة للمساحة" })); }
+    // R4 المتتالية — قصيرة — صعب
+    { const a = ri(2, 9), d = ri(3, 7); add("4-3", "6Ps6", "reason", "high", Object.assign(short("في المتتالية العددية: " + [0, 1, 2, 3].map(i => F(a + i * d)).join(" ، ") + " ، … ما الحد العاشر؟", F(a + 9 * d), [String(a + 9 * d)]), { guide: "درجة لاكتشاف القاعدة ودرجة للناتج" })); }
+    return Q;
+}
+window.mbkbGenerate = async function () {
+    const sem = mbkSem(), key = "mock" + sem, gen = sem === 2 ? mbkMockSem2 : mbkMockSem1;
+    const n = (Object.values(MBKB.items).filter(i => i.kind === "test" && i.template === key).length) + 1, seed = Date.now() % 100000 + n;
+    const it = { id: mbkNewId(), num: mbkNewNum(), kind: "test", sem, template: key, seed, name: "نموذج تجريبي (٤٠ درجة) — " + mbkSemName(sem) + " — " + toArabicDigits(n), questions: gen(seed), skill: "", lessonId: "", outcomes: [], createdBy: appSettings.currentMemberId || "", teacherName: appSettings.currentUserName || "", createdAt: Date.now(), updatedAt: Date.now() };
+    try { await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_bank", it.id), it); showToast("✅ تم توليد نموذج تجريبي من ٤٠ درجة (٢٠ سؤالاً) في البنك", "success"); } catch (e) { showToast("❌ تعذر الحفظ", "error"); }
+};
+
+/* ===== v16 م4 — نموذج تجريبي جاهز: الفصل الثاني (٢٠ سؤالاً × ٢ = ٤٠) ===== */
+function mbkMockSem2(seed) {
+    const R = mbkRng(seed), ri = (a, b) => a + Math.floor(R() * (b - a + 1)), pick = a => a[Math.floor(R() * a.length)];
+    const shuf = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
+    const F = mbkFmt, Q = [], fr = (a, b) => F(a) + "/" + F(b);
+    const add = (lid, out, level, diff, o) => {
+        const l = mbkLessonsAll().find(x => x.id === "g6-s2-" + lid) || {};
+        Q.push(Object.assign({ qtype: "mcq", lessonId: l.id || "", lesson: l.id ? mbkLessonLabel(l) : "", outcomes: [out], text: "", image: "", options: [], correct: -1, mark: 2, level, diff, guide: "", parts: [] }, o));
+    };
+    const mcq = (text, right, wrong) => { const w = []; wrong.forEach(x => { x = String(x); if (x !== String(right) && w.indexOf(x) < 0) w.push(x); }); if (w.length < 3) throw new Error("mcq distractors<3: " + text); const opts = shuf([right].concat(w.slice(0, 3))); return { qtype: "mcq", text, options: opts.map(t => ({ t: String(t), img: "" })), correct: opts.indexOf(right) }; };
+    const short = (text, ans, acc) => ({ qtype: "short", text, correctText: String(ans), accepted: acc || [], options: [] });
+    const tf = (text, truth) => ({ qtype: "tf", text, options: [{ t: "صح", img: "" }, { t: "خطأ", img: "" }], correct: truth ? 0 : 1 });
+    const bl = (text, arr) => ({ qtype: "blanks", text, parts: arr.map(v => ({ t: "", t2: "", a: F(v), acc: [String(v)] })) });
+    const decShort = (text, v) => { const c = Math.round(v * 100) / 100, t = String(c), t2 = c.toFixed(2); return short(text, F(t), [t, t2, F(t2)]); };
+
+    /* ———— معرفة (٨) ———— */
+    // K1 كسور متكافئة — سهل
+    { const a = ri(2, 5), b = ri(a + 1, 9), k = ri(2, 4);
+        add("27-1", "6Nn22", "know", "low", Object.assign(mcq("أي الكسور الآتية يكافئ الكسر " + fr(a, b) + " ؟", fr(a * k, b * k), [fr(a + k, b + k), fr(a * k, b), fr(a, b * k), fr(a + k, b * k)]), { guide: "درجتان" })); }
+    // K2 مطابقة كسر/عشري — سهل
+    { const pool = [["١/٢", "٠٫٥"], ["١/٤", "٠٫٢٥"], ["٣/٤", "٠٫٧٥"], ["١/٥", "٠٫٢"], ["١/١٠", "٠٫١"], ["٢/٥", "٠٫٤"], ["٣/٥", "٠٫٦"]];
+        add("28-1", "6Nn23", "know", "low", { qtype: "match", text: "صِل كل كسر اعتيادي بما يساويه من الأعداد العشرية:", parts: shuf(pool).slice(0, 4).map(p => ({ t: p[0], t2: "", a: p[1], acc: [] })), guide: "نصف درجة لكل مطابقة صحيحة" }); }
+    // K3 كسر → نسبة مئوية — سهل
+    { const d = pick([10, 20, 25, 50]), n = d === 10 ? ri(1, 9) : d === 20 ? ri(3, 17) : d === 25 ? ri(3, 22) : ri(7, 43), p = n * 100 / d;
+        add("28-2", "6Nn28", "know", "low", Object.assign(short("عبّر عن الكسر " + fr(n, d) + " بنسبة مئوية.", F(p) + "٪", [String(p), String(p) + "%", F(p)]), { guide: "درجتان" })); }
+    // K4 كسر غير اعتيادي → عدد كسري — متوسط
+    { const d = ri(3, 9), w = ri(2, 5), r = ri(1, d - 1), a = w * d + r;
+        add("27-2", "6Nn25", "know", "mid", Object.assign(bl(fr(a, d) + " = [[١]] و [[٢]]/" + F(d), [w, r]), { guide: "درجة لكل فراغ" })); }
+    // K5 المنوال — سهل
+    { const m = ri(3, 28); let others = []; while (others.length < 4) { const x = ri(2, 30); if (x !== m && others.indexOf(x) < 0) others.push(x); }
+        const data = shuf([m, m, m].concat(others)); add("21-1", "6Dh2", "know", "low", Object.assign(short("أوجد المنوال للبيانات الآتية: " + data.map(F).join(" ، "), F(m), [String(m)]), { guide: "درجتان" })); }
+    // K6 لغة الاحتمال — جدول صح/خطأ — متوسط
+    { const k = ri(7, 9), k2 = ri(7, 10), j = ri(1, 6);
+        const rows = shuf([{ t: "الحصول على العدد " + F(k) + " عند رمي مكعب أوجهه مرقمة من ١ إلى ٦ حدث مستحيل", a: "T" }, { t: "الحصول على عدد أقل من " + F(k2) + " عند رمي المكعب نفسه حدث مؤكد", a: "T" }, { t: "الحصول على العدد " + F(j) + " عند رمي المكعب نفسه حدث مؤكد", a: "F" }, { t: "الحصول على عدد زوجي عند رمي المكعب نفسه حدث مستحيل", a: "F" }]);
+        add("22-1", "6Db1", "know", "mid", { qtype: "tftable", text: "حدّد صحة كل عبارة من العبارات الآتية (صح أو خطأ):", parts: rows.map(r => ({ t: r.t, t2: "", a: r.a, acc: [] })), guide: "نصف درجة لكل عبارة" }); }
+    // K7 تحويل الوقت — فراغات — سهل
+    { const h = ri(2, 6) + 0.5, m = ri(2, 9);
+        add("18-1", "6Mt1", "know", "low", Object.assign(bl(F(h) + " ساعة = [[١]] دقيقة" + "      " + F(m) + " دقائق = [[٢]] ثانية", [h * 60, m * 60]), { guide: "درجة لكل فراغ" })); }
+    // K8 خصائص المجسمات — متوسط
+    { const S = [["المكعب", 6, 12, 8], ["متوازي المستطيلات", 6, 12, 8], ["المنشور الثلاثي", 5, 9, 6], ["المنشور الخماسي", 7, 15, 10]], s = pick(S), k = ri(1, 3), nm = ["أوجه", "حواف", "رؤوس"][k - 1], v = s[k];
+        add("33-1", "6Gs2", "know", "mid", Object.assign(mcq("كم عدد " + nm + " " + s[0] + "؟", F(v), [F(v + 1), F(v - 1), F(v + 2), F(v - 2), F(v + 3)]), { guide: "درجتان" })); }
+
+    /* ———— تطبيق (٨) ———— */
+    // A1 طرح عشري بالنقود — سهل
+    { const x = ri(150, 480) / 100, c = Math.round((5 - x) * 100) / 100;
+        add("25-1", "6Nc12", "apply", "low", Object.assign(decShort("اشترى سعيد كرّاسة بسعر " + F(x.toFixed(2)) + " ريال ودفع ٥ ريالات. كم ريالًا يتبقى معه؟", c), { guide: "درجتان" })); }
+    // A2 كسر من عدد — سهل
+    { const d = ri(3, 8), a = ri(1, d - 1), k = ri(3, 9);
+        add("26-2", "6Nc21", "apply", "low", Object.assign(short("أوجد " + fr(a, d) + " من العدد " + F(d * k) + " .", F(a * k), [String(a * k)]), { guide: "درجة للقسمة ودرجة للضرب" })); }
+    // A3 نسبة مئوية من عدد — فراغات — سهل
+    { const p1 = pick([10, 20, 25, 50]), n1 = ri(2, 9) * 100, p2 = pick([10, 50]), n2 = ri(11, 99) * 10;
+        add("28-2", "6Nn29", "apply", "low", Object.assign(bl(F(p1) + "٪ من " + F(n1) + " = [[١]]" + "      " + F(p2) + "٪ من " + F(n2) + " = [[٢]]", [n1 * p1 / 100, n2 * p2 / 100]), { guide: "درجة لكل فراغ" })); }
+    // A4 التناسب — متوسط
+    { const p = pick([2, 3, 4, 5, 6, 8]), a = ri(3, 5), c = a + ri(2, 4);
+        add("29-1", "6Nn30", "apply", "mid", Object.assign(short("اشترت هدى " + F(a) + " أقلام بمبلغ " + F(a * p) + " ريالات. كم ريالًا تدفع لشراء " + F(c) + " أقلام بالسعر نفسه؟", F(c * p), [String(c * p)]), { guide: "درجة لإيجاد سعر القلم ودرجة للناتج" })); }
+    // A5 السعر بعد الخصم — متوسط
+    { const base = pick([40, 60, 80, 120, 200]), p = pick([10, 20, 25, 50]), disc = base * p / 100, after = base - disc;
+        add("28-2", "6Ps8", "apply", "mid", Object.assign(mcq("سعر قميص " + F(base) + " ريالًا، وعليه خصم " + F(p) + "٪. ما سعره بعد الخصم بالريال؟", F(after), [F(disc), F(base - p), F(base + disc), F(after + 10), F(after - 5)]), { guide: "درجة لحساب مقدار الخصم ودرجة للسعر النهائي" })); }
+    // A6 الوسط الحسابي — متوسط
+    { const m = ri(10, 30), a = m + ri(-6, 6), b = m + ri(-6, 6), c = m + ri(-6, 6), d = 4 * m - a - b - c;
+        add("21-1", "6Dh3", "apply", "mid", Object.assign(mcq("ما الوسط الحسابي للأعداد: " + [a, b, c, d].map(F).join(" ، ") + " ؟", F(m), [F(m + 1), F(m - 1), F(m + 2), F(m - 2)]), { guide: "درجتان" })); }
+    // A7 مساحة شكل مركب — متوسط
+    { const a = ri(6, 10), b = ri(4, 6), c = ri(2, 4), d = ri(3, 5);
+        add("19-1", "6Ma3", "apply", "mid", Object.assign(short("شكل مركب من مستطيلين لا يتداخلان: بعدا الأول " + F(a) + " سم و" + F(b) + " سم، وبعدا الثاني " + F(c) + " سم و" + F(d) + " سم. ما مساحة الشكل بالسنتيمتر المربع؟", F(a * b + c * d), [String(a * b + c * d)]), { guide: "درجة لمساحة كل مستطيل" })); }
+    // A8 المناطق الزمنية — صعب
+    { const dep = ri(8, 12), dur = ri(3, 5), diff = ri(2, 4), arr = dep + dur - diff, t = n => (n < 10 ? "٠" : "") + F(n) + ":٠٠";
+        add("18-2", "6Mt8", "apply", "high", Object.assign(mcq("تقلع طائرة من مسقط الساعة " + t(dep) + " وتستغرق رحلتها " + F(dur) + " ساعات إلى مدينة يتأخر توقيتها عن توقيت مسقط بـ " + F(diff) + " ساعات. ما توقيت الوصول بحسب توقيت المدينة؟", t(arr), [t(arr + diff * 2), t(dep + dur), t(arr - 1), t(arr + 1), t(dep + dur + diff)]), { guide: "درجة لجمع مدة الرحلة ودرجة لتعديل فرق التوقيت" })); }
+
+    /* ———— استدلال (٤) ———— */
+    // R1 كسر من عدد — صح/خطأ — متوسط
+    { const d = ri(3, 8), a = ri(1, d - 1), n = d * ri(3, 8), good = R() < 0.5;
+        add("26-2", "6Ps1", "reason", "mid", Object.assign(tf("قال خالد: لإيجاد " + fr(a, d) + " العدد " + F(n) + " نقسم " + F(n) + " على " + F(good ? d : a) + " ثم نضرب الناتج في " + F(good ? a : d) + ". هل قوله صحيح؟", good), { guide: "درجتان: تقسيم العدد على المقام ثم الضرب في البسط" })); }
+    // R2 السعر قبل الخصم — صعب
+    { const p = pick([20, 25, 50]), base = pick([40, 60, 80, 120, 200]), after = base * (100 - p) / 100;
+        add("28-2", "6Ps8", "reason", "high", Object.assign(mcq("بعد خصم " + F(p) + "٪ أصبح سعر حقيبة " + F(after) + " ريالًا. ما سعرها قبل الخصم؟", F(base), [F(after + p), F(after + after * p / 100), F(after * 2 + 10), F(after + 10)]), { guide: "درجتان: فهم أن السعر بعد الخصم يمثل (١٠٠٪ − نسبة الخصم) من السعر الأصلي" })); }
+    // R3 الوسط الحسابي ومجموع — صعب
+    { const m = ri(12, 25), s = 4 * m + ri(-8, 8); add("21-2", "6Ps2", "reason", "high", Object.assign(short("الوسط الحسابي لخمسة أعداد يساوي " + F(m) + ". إذا كان مجموع أربعة منها " + F(s) + " فما العدد الخامس؟", F(5 * m - s), [String(5 * m - s)]), { guide: "درجة لإيجاد مجموع الأعداد الخمسة ودرجة للناتج" })); }
+    // R4 السنة الكبيسة — صعب
+    { const y = pick([2016, 2020, 2024]); add("31-2", "6Ps2", "reason", "high", Object.assign(short("وُلدت منى في ٢٩ فبراير " + F(y).replace(/٬/g, "") + " م. في أي سنة تالية يأتي أول عيد ميلاد لها في ٢٩ فبراير؟", F(y + 4).replace(/٬/g, ""), [String(y + 4)]), { guide: "درجتان: السنة الكبيسة تتكرر كل أربع سنوات" })); }
+    return Q;
+}
+
+/* ===== v16 م5+م6 — نموذج الإجابة وجدول المواصفات وطباعة بنمط الوزارة وتحليل المستويات ===== */
+function mbkMarkTxt(m) { m = Number(m) || 0; if (m === 1) return "درجة واحدة"; if (m === 2) return "درجتان"; if (m >= 3 && m <= 10 && m % 1 === 0) return mbkFmt(m) + " درجات"; return mbkFmt(m) + " درجة"; }
+function mbkLessonOf(q) {
+    const all = mbkLessonsAll();
+    let l = q.lessonId ? all.find(x => x.id === q.lessonId) : null;
+    if (!l && q.lesson) { const code = (q.lesson.split(" ")[0] || ""); l = all.find(x => toArabicDigits(x.number) === code); }
+    return l || null;
+}
+function mbkAnsText(q) {
+    if (MBK_MULTI[q.qtype]) return q.correct || "";
+    if (q.qtype === "short") return (q.correct || "") + ((q.accepted || []).length ? " (أو: " + q.accepted.join("، ") + ")" : "");
+    if (q.qtype === "tf") return q.correct || "";
+    const i = (q.options || []).indexOf(q.correct); return (i >= 0 ? ["أ", "ب", "ج", "د", "هـ"][i] + ") " : "") + (q.correct || "");
+}
+function mbkGuideText(q) {
+    if (q.guide) return q.guide;
+    if (MBK_MULTI[q.qtype]) { const n = (q.parts || []).length || 1; return mbkFmt(Math.round((Number(q.mark) / n) * 100) / 100) + " لكل جزء صحيح"; }
+    return "الدرجة كاملة للإجابة الصحيحة";
+}
+const MBK_CSS_TBL = 'border:1px solid #333;padding:3px 5px;';
+function mbkKeyTableHtml(qs) {
+    const th = s => '<th style="' + MBK_CSS_TBL + 'background:#e5e7eb">' + s + '</th>', td = (s, x) => '<td style="' + MBK_CSS_TBL + (x || "") + '">' + s + '</td>';
+    const rows = qs.map((q, i) => {
+        const l = mbkLessonOf(q), code = (q.outcomes || [])[0] || "";
+        return '<tr style="break-inside:avoid">' + td(toArabicDigits(i + 1), "text-align:center") + td(mbkEsc(code), "text-align:center;white-space:nowrap") + td(mbkEsc(code ? mbkOutText(code) : ""), "font-size:10.5px") + td(mbkEsc(MBK_LEVELS[q.level] || "—"), "text-align:center") + td(mbkEsc(MBK_DIFFS[q.diff] || "—"), "text-align:center") + td(mbkEsc(l ? mbkLessonLabel(l) + (l.bookPage ? " — ص " + toArabicDigits(l.bookPage) : "") : (q.lesson || "")), "font-size:10.5px") + td(mbkEsc(mbkAnsText(q)), "font-weight:bold") + td(mbkFmt(q.mark), "text-align:center") + td(mbkEsc(mbkGuideText(q)), "font-size:10.5px") + '</tr>';
+    }).join("");
+    const tot = qs.reduce((a, q) => a + (Number(q.mark) || 0), 0);
+    return '<table style="border-collapse:collapse;width:100%;font-size:11.5px"><tr>' + ["م", "رمز المخرج", "عنصر التقويم", "المستوى", "الصعوبة", "الموضوع", "الإجابة", "الدرجة", "إرشادات التصحيح"].map(th).join("") + '</tr>' + rows + '<tr>' + td("", "") + td("", "") + td("<b>المجموع</b>", "") + td("", "") + td("", "") + td("", "") + td("", "") + td("<b>" + mbkFmt(tot) + "</b>", "text-align:center") + td("", "") + '</tr></table>';
+}
+function mbkSpecTableHtml(qs) {
+    if (!qs.some(q => q.level)) return "";
+    const lv = ["know", "apply", "reason"], th = s => '<th style="' + MBK_CSS_TBL + 'background:#e5e7eb">' + s + '</th>', td = (s, x) => '<td style="' + MBK_CSS_TBL + 'text-align:center;' + (x || "") + '">' + s + '</td>';
+    const tot = qs.reduce((a, q) => a + (Number(q.mark) || 0), 0) || 1;
+    const build = (keyOf, labelOf, head) => {
+        const g = {}; qs.forEach((q, i) => { const l = mbkLessonOf(q); const k = keyOf(l, q); if (k == null) return; g[k] = g[k] || { l, cells: { know: [], apply: [], reason: [] }, sum: 0 }; const c = g[k].cells[q.level] || (g[k].cells[q.level] = []); c.push({ n: i + 1, m: Number(q.mark) || 0 }); g[k].sum += Number(q.mark) || 0; });
+        const keys = Object.keys(g).sort((a, b) => Number(a) - Number(b) || (a > b ? 1 : -1));
+        const colTot = { know: 0, apply: 0, reason: 0 };
+        const rows = keys.map(k => '<tr>' + '<td style="' + MBK_CSS_TBL + '">' + labelOf(g[k].l, k) + '</td>' + lv.map(L => { const c = g[k].cells[L] || []; const m = c.reduce((a, x) => a + x.m, 0); colTot[L] += m; return td(c.length ? mbkFmt(m) + '<br><span style="font-size:10px;color:#555">(س ' + c.map(x => toArabicDigits(x.n)).join("، ") + ')</span>' : "—"); }).join("") + td("<b>" + mbkFmt(g[k].sum) + "</b>") + '</tr>').join("");
+        const pct = L => mbkFmt(Math.round(colTot[L] * 1000 / tot) / 10) + "٪";
+        return '<table style="border-collapse:collapse;width:100%;font-size:11.5px;margin-bottom:10px"><tr>' + th(head) + lv.map(L => th(MBK_LEVELS[L])).join("") + th("المجموع") + '</tr>' + rows + '<tr><td style="' + MBK_CSS_TBL + '"><b>المجموع</b></td>' + lv.map(L => td("<b>" + mbkFmt(colTot[L]) + "</b>")).join("") + td("<b>" + mbkFmt(tot === 1 && !qs.length ? 0 : qs.reduce((a, q) => a + (Number(q.mark) || 0), 0)) + "</b>") + '</tr><tr><td style="' + MBK_CSS_TBL + '"><b>النسبة</b></td>' + lv.map(L => td(pct(L))).join("") + td("١٠٠٪") + '</tr></table>';
+    };
+    const byUnit = build((l, q) => l ? String(l.unit) : null, (l, k) => "الوحدة " + toArabicDigits(k) + " — " + mbkEsc(l.strand || "") + '<br><span style="font-size:10px;color:#555">' + mbkEsc(qs.map(q => mbkLessonOf(q)).filter(x => x && String(x.unit) === k).map(x => x.title).filter((v, i, a) => a.indexOf(v) === i).join("، ")) + '</span>', "الوحدة");
+    const byStrand = build((l, q) => l ? l.strand : null, (l, k) => mbkEsc(k), "المحور");
+    const dm = { low: 0, mid: 0, high: 0 }, dc = { low: 0, mid: 0, high: 0 }; qs.forEach(q => { if (q.diff) { dm[q.diff] += Number(q.mark) || 0; dc[q.diff]++; } });
+    const dline = '<p style="font-size:12px">توزيع الصعوبة: ' + ["low", "mid", "high"].map(d => MBK_DIFFS[d] + " " + toArabicDigits(dc[d]) + " أسئلة (" + mbkFmt(dm[d]) + " درجة، " + mbkFmt(Math.round(dm[d] * 1000 / tot) / 10) + "٪)").join(" — ") + '</p>';
+    return '<h2 style="font-size:15px;margin:14px 0 6px">جدول المواصفات (الوحدة × المستوى المعرفي)</h2>' + byUnit + '<h3 style="font-size:13px;margin:6px 0">حسب المحور</h3>' + byStrand + dline;
+}
+const __ph0 = window.mbkPaperHtml;
+window.mbkPaperHtml = function (title, kindLabel, qs, withKey, sem) {
+    const base = __ph0(title, kindLabel, qs, withKey, sem);
+    if (kindLabel !== "اختبار" && kindLabel !== (typeof MBK_KIND_LABEL !== "undefined" ? MBK_KIND_LABEL.test : "اختبار")) return base;
+    const s0 = base.indexOf('<div class="info">'); if (s0 < 0) return base;
+    const e0 = base.indexOf("</div>", s0) + 6, body = base.slice(e0, base.lastIndexOf("</body>"));
+    const css0 = base.slice(base.indexOf("<style>") + 7, base.indexOf("</style>"));
+    const n = qs.length, total = qs.reduce((a, q) => a + (Number(q.mark) || 0), 0);
+    const css = css0 + '@page{size:A4;margin:14mm 12mm 16mm;@bottom-left{content:"يتبع ←";font-size:11px;color:#444}@bottom-center{content:counter(page);font-size:11px}}' +
+        '.q{border:1.3px solid #222;border-radius:6px;padding:8px 12px;margin:0 0 10px;break-inside:avoid}.qh{display:flex;align-items:center;gap:6px}.mk{float:none;margin-inline-start:auto;border:1px solid #065f46;border-radius:12px;padding:0 10px;font-size:12px}' + (withKey ? "" : ".ls{display:none}") +
+        '.mt{border-collapse:collapse;width:100%;font-size:11px;text-align:center;margin:6px 0 10px}.mt td,.mt th{border:1px solid #333;padding:4px 1px}.ins{border:1px solid #999;border-radius:6px;padding:5px 10px;font-size:12px;margin-bottom:10px}.pb{break-before:page}h2{break-after:avoid}';
+    const semName = mbkSemName(Number(sem) || mbkSem());
+    const head = '<div class="hd"><div>سلطنة عُمان • وزارة التعليم<br>المديرية العامة للتربية والتعليم بمحافظة الداخلية<br><b>مدرسة أدم للبنين (٥ - ١٠)</b></div><div style="text-align:left">الصف السادس<br>مادة الرياضيات<br>' + semName + '</div></div>' +
+        '<h1>' + mbkEsc(title) + (withKey ? ' <span class="key">— نموذج الإجابة (للمعلم)</span>' : "") + '</h1>' +
+        '<div class="info"><span>الاسم: ......................................</span><span>الصف والشعبة: ..........</span><span>التاريخ: ..........</span><span>الزمن: ..........</span></div>';
+    const cells = f => qs.map(f).join("");
+    const mt = '<table class="mt"><tr><th style="width:70px">رقم السؤال</th>' + cells((q, i) => '<th>' + toArabicDigits(i + 1) + '</th>') + '<th>المجموع</th></tr><tr><td>الدرجة</td>' + cells(q => '<td>' + mbkFmt(q.mark) + '</td>') + '<td><b>' + mbkFmt(total) + '</b></td></tr><tr><td>درجة الطالب</td>' + cells(() => '<td>&nbsp;</td>') + '<td>&nbsp;</td></tr></table>';
+    const ins = '<div class="ins"><b>تعليمات:</b> يتكوّن الاختبار من ' + toArabicDigits(n) + ' سؤالًا، والدرجة الكلية ' + mbkFmt(total) + ' درجة. اقرأ كل سؤال بعناية، وأجب في المكان المخصص له، ولا تترك سؤالًا دون إجابة.</div>';
+    let out = head + mt + ins + body + '<p style="text-align:center;font-weight:bold;margin-top:12px">انتهت الأسئلة — مع تمنياتي لكم بالتوفيق</p>';
+    if (withKey) out += '<div class="pb"></div><h2 style="font-size:15px">جدول نموذج الإجابة</h2>' + mbkKeyTableHtml(qs) + mbkSpecTableHtml(qs);
+    return '<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>' + mbkEsc(title) + '</title><style>' + css + '</style></head><body>' + out + '</body></html>';
+};
+/* ---- تحليل المستويات في التقارير ---- */
+function mbkLevelAgg(details) {
+    const L = { know: { e: 0, m: 0, n: 0 }, apply: { e: 0, m: 0, n: 0 }, reason: { e: 0, m: 0, n: 0 } }, D = { low: { e: 0, m: 0, n: 0 }, mid: { e: 0, m: 0, n: 0 }, high: { e: 0, m: 0, n: 0 } };
+    let any = false;
+    (details || []).forEach(d => { const mx = Number(d.maxMark) || 0, e = typeof d.mark === "number" ? d.mark : (d.isCorrect ? mx : 0); if (d.level && L[d.level]) { any = true; L[d.level].e += e; L[d.level].m += mx; L[d.level].n++; } if (d.diff && D[d.diff]) { D[d.diff].e += e; D[d.diff].m += mx; D[d.diff].n++; } });
+    return any ? { L, D } : null;
+}
+function mbkLevelRowsHtml(map, names) {
+    return Object.keys(map).filter(k => map[k].m > 0).map(k => { const p = Math.round(map[k].e * 100 / map[k].m); return '<tr><td style="border:1px solid #94a3b8;padding:3px 6px">' + names[k] + '</td><td style="border:1px solid #94a3b8;padding:3px 6px;text-align:center">' + toArabicDigits(map[k].n) + '</td><td style="border:1px solid #94a3b8;padding:3px 6px;text-align:center">' + mbkFmt(map[k].e) + ' / ' + mbkFmt(map[k].m) + '</td><td style="border:1px solid #94a3b8;padding:3px 6px;text-align:center"><b>' + toArabicDigits(p) + '٪</b></td><td style="border:1px solid #94a3b8;padding:3px 6px;text-align:center">' + (p >= 70 ? "متحقق" : p >= 50 ? "يحتاج تعزيز" : "يحتاج علاجًا") + '</td></tr>'; }).join("");
+}
+function mbkLevelReport(rec) {
+    const old = document.getElementById("print-level-analysis"); if (old) old.remove();
+    const a = mbkLevelAgg(rec && rec.details); if (!a) return;
+    const tb = document.getElementById("print-details-tbody"), tbl = tb && tb.closest("table"); if (!tbl) return;
+    const th = '<tr style="background:#e2e8f0"><th style="border:1px solid #94a3b8;padding:3px 6px">البند</th><th style="border:1px solid #94a3b8">الأسئلة</th><th style="border:1px solid #94a3b8">الدرجة</th><th style="border:1px solid #94a3b8">النسبة</th><th style="border:1px solid #94a3b8">الحكم</th></tr>';
+    const div = document.createElement("div"); div.id = "print-level-analysis"; div.style.cssText = "margin:12px 0;font-size:12px;color:#0f172a";
+    div.innerHTML = '<div style="font-weight:800;margin-bottom:4px">تحليل الأداء حسب المستوى المعرفي</div><table style="border-collapse:collapse;width:100%">' + th + mbkLevelRowsHtml(a.L, MBK_LEVELS) + '</table><div style="font-weight:800;margin:8px 0 4px">تحليل الأداء حسب مستوى الصعوبة</div><table style="border-collapse:collapse;width:100%">' + th + mbkLevelRowsHtml(a.D, MBK_DIFFS) + '</table>';
+    tbl.parentNode.insertBefore(div, tbl.nextSibling);
+}
+const __orr0 = window.renderOfficialReportToDom;
+window.renderOfficialReportToDom = function (rec) { const r = __orr0.apply(this, arguments); try { mbkLevelReport(rec); } catch (e) {} return r; };
+/* تحليل الصفوف (بطاقة في تبويب التقارير) */
+function mbkClassLevelCard() {
+    const root = mbk$("mbk-lvlcard"); if (!root) return;
+    const by = {};
+    (resultsData || []).forEach(r => { if (r.type !== "mockexam" || !Array.isArray(r.details)) return; const a = mbkLevelAgg(r.details); if (!a) return; const c = r.className || "—"; const o = by[c] = by[c] || { n: 0, L: { know: [0, 0], apply: [0, 0], reason: [0, 0] } }; o.n++; Object.keys(a.L).forEach(k => { o.L[k][0] += a.L[k].e; o.L[k][1] += a.L[k].m; }); });
+    const cls = Object.keys(by);
+    if (!cls.length) { root.classList.add("hidden"); return; }
+    root.classList.remove("hidden");
+    const p = v => v[1] > 0 ? Math.round(v[0] * 100 / v[1]) : null, cell = v => { const x = p(v); return '<td class="px-3 py-2 text-center font-black ' + (x == null ? "text-slate-500" : x >= 70 ? "text-emerald-300" : x >= 50 ? "text-amber-300" : "text-rose-300") + '">' + (x == null ? "—" : toArabicDigits(x) + "٪") + '</td>'; };
+    root.innerHTML = '<div class="bg-[#0f172a] border border-slate-700 rounded-2xl p-4"><div class="text-sm font-black text-emerald-300 mb-2">📊 أداء الصفوف حسب المستوى المعرفي (النماذج التجريبية)</div><div class="overflow-x-auto"><table class="w-full text-sm text-slate-100"><thead><tr class="text-slate-400 text-xs"><th class="px-3 py-2 text-right">الصف</th><th class="px-3 py-2">عدد الطلبة</th><th class="px-3 py-2">معرفة</th><th class="px-3 py-2">تطبيق</th><th class="px-3 py-2">استدلال</th></tr></thead><tbody>' +
+        cls.map(c => '<tr class="border-t border-slate-800"><td class="px-3 py-2 font-black">' + mbkEsc(c) + '</td><td class="px-3 py-2 text-center">' + toArabicDigits(by[c].n) + '</td>' + cell(by[c].L.know) + cell(by[c].L.apply) + cell(by[c].L.reason) + '</tr>').join("") + '</tbody></table></div></div>';
+}
+const __rrt0 = window.renderReportsTable;
+window.renderReportsTable = function () { const r = __rrt0.apply(this, arguments); try { mbkClassLevelCard(); } catch (e) {} return r; };
 
 </script>
 </body>
