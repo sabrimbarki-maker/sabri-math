@@ -216,7 +216,7 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ١٦</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ٢٤</small></div>
         </div>
     </div>
 
@@ -277,6 +277,14 @@
 
                 <button onclick="switchMainTab('support')" id="nav-btn-support" class="main-nav-btn hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#151e32] hover:bg-[#1e293b] text-amber-300 border border-amber-500/50">
                     <span>🛟</span><span>حصة دعم</span>
+                </button>
+
+                <button onclick="switchMainTab('andocs')" id="nav-btn-andocs" class="main-nav-btn hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#151e32] hover:bg-[#1e293b] text-indigo-300 border border-indigo-500/50">
+                    <span>📊</span><span>وثائق التحليل</span>
+                </button>
+
+                <button onclick="switchMainTab('chat')" id="nav-btn-chat" class="main-nav-btn hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#151e32] hover:bg-[#1e293b] text-emerald-300 border border-emerald-500/50">
+                    <span>💬</span><span>التواصل</span><span id="mbk-chat-badge" class="hidden bg-rose-600 text-white text-[10px] font-black rounded-full px-1.5 py-0.5">٠</span>
                 </button>
 
                 <button onclick="switchMainTab('wheel')" id="nav-btn-wheel" class="main-nav-btn hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#151e32] hover:bg-[#1e293b] text-slate-200 border border-slate-700/80">
@@ -433,6 +441,8 @@
             </div>
         </div>
 
+        <div id="view-andocs" class="main-view hidden space-y-5"></div>
+        <div id="view-chat" class="main-view hidden space-y-5"></div>
         <div id="view-support" class="main-view hidden space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
                 <div class="bg-[#111827] border border-amber-500/40 rounded-2xl p-5 shadow-xl space-y-4">
@@ -1019,7 +1029,7 @@
                             <th class="px-3 py-2.5 font-black">الاسم</th><th class="px-3 py-2.5 font-black">الدور</th><th class="px-3 py-2.5 font-black">الحالة</th>
                             <th class="px-3 py-2.5 font-black">آخر دخول</th><th class="px-3 py-2.5 font-black">مرات الدخول</th>
                             <th class="px-3 py-2.5 font-black">اليوم</th><th class="px-3 py-2.5 font-black">الإجمالي</th>
-                            <th class="px-3 py-2.5 font-black">آخر مهمة</th><th class="px-3 py-2.5 font-black">الأعمال المنفذة</th><th class="px-3 py-2.5 font-black">تفاصيل</th>
+                            <th id="mbk-th-last" class="px-3 py-2.5 font-black">آخر مهمة</th><th class="px-3 py-2.5 font-black">الأعمال المنفذة</th><th class="px-3 py-2.5 font-black">تفاصيل</th>
                         </tr></thead>
                         <tbody id="mbk-mon-tbody" class="divide-y divide-slate-800/80"></tbody>
                     </table>
@@ -1072,7 +1082,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ١٦</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ٢٤</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -1593,12 +1603,12 @@
             } else {
                 document.querySelectorAll(".main-nav-btn").forEach(btn => btn.classList.remove("hidden"));
                 ["wheel", "plans", "mockexam"].forEach(k => document.getElementById("nav-btn-" + k)?.classList.add("hidden"));
-                if (appSettings.currentRole !== "owner" && appSettings.currentRole !== "supervisor") document.getElementById("nav-btn-members")?.classList.add("hidden");
+                if (appSettings.currentRole !== "owner" && appSettings.currentRole !== "principal") document.getElementById("nav-btn-members")?.classList.add("hidden");
                 const btnTeacherMode = document.getElementById("btn-teacher-mode");
                 if (btnTeacherMode) btnTeacherMode.classList.remove("hidden");
                 if (mockCtrl) mockCtrl.classList.remove("hidden");
                 document.getElementById("mockexam-code-panel")?.classList.remove("hidden");
-                if (appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor") setTimeout(() => { try { startMembersListener(); } catch (e) {} }, 0);
+                if (appSettings.currentRole === "owner") setTimeout(() => { try { startMembersListener(); } catch (e) {} }, 0);
 
                 if (rolePrefix) {
                     rolePrefix.textContent = appSettings.currentRole === "owner" ? "👑 مدير المنصة:" : (appSettings.currentRole === "supervisor" ? "👑 المعلم الأول للرياضيات:" : "🟢 المعلم الحالي:");
@@ -1615,7 +1625,7 @@
                 }
 
                 const newClsTeacherInp = document.getElementById("newClassTeacherInput");
-                if (newClsTeacherInp && appSettings.currentRole === "teacher") {
+                if (newClsTeacherInp && (appSettings.currentRole === "teacher" || appSettings.currentRole === "supervisor")) {
                     newClsTeacherInp.value = appSettings.currentUserName;
                     newClsTeacherInp.readOnly = true;
                 } else if (newClsTeacherInp) {
@@ -1623,7 +1633,7 @@
                 }
 
                 const visibleClasses = getVisibleClassesForCurrentUser();
-                if (appSettings.currentRole === "teacher" && visibleClasses.length === 0) {
+                if ((appSettings.currentRole === "teacher" || appSettings.currentRole === "supervisor") && visibleClasses.length === 0) {
                     switchMainTab("students");
                     showToast("مرحباً بك! يرجى إضافة فصولك الدراسية أولاً لتظهر في قوائمك", "info");
                 } else {
@@ -1633,7 +1643,7 @@
         }
         function getVisibleClassesForCurrentUser() {
             const all = Object.keys(classesData);
-            if (appSettings.currentRole === "supervisor" || appSettings.currentRole === "owner") {
+            if (appSettings.currentRole === "owner") {
 
                 return all;
             }
@@ -1642,7 +1652,7 @@
                     ? [appSettings.currentStudentClass]
                     : all;
             }
-            if (appSettings.currentRole === "teacher" && appSettings.currentUserName) {
+            if ((appSettings.currentRole === "teacher" || appSettings.currentRole === "supervisor") && appSettings.currentUserName) {
                 const currentT = appSettings.currentUserName.trim();
                 return all.filter(c => (classOwnersData[c] || "").trim() === currentT);
             }
@@ -1650,8 +1660,8 @@
         }
 
         function isItemOwnedByCurrentTeacher(itemTeacherName, itemClassName) {
-            if (appSettings.currentRole === "supervisor" || appSettings.currentRole === "owner") return true;
-            if (appSettings.currentRole !== "teacher" || !appSettings.currentUserName) return false;
+            if (appSettings.currentRole === "owner") return true;
+            if (!(appSettings.currentRole === "teacher" || appSettings.currentRole === "supervisor") || !appSettings.currentUserName) return false;
             const currentT = appSettings.currentUserName.trim();
             const ownedClasses = getVisibleClassesForCurrentUser();
             if (itemClassName && ownedClasses.includes(itemClassName)) return true;
@@ -1695,7 +1705,7 @@
         }
         function addNewClass() {
             const clsName = document.getElementById("newClassNameInput")?.value.trim();
-            const teacherName = appSettings.currentRole === "teacher"
+            const teacherName = (appSettings.currentRole === "teacher" || appSettings.currentRole === "supervisor")
                 ? appSettings.currentUserName
                 : (document.getElementById("newClassTeacherInput")?.value.trim() || appSettings.currentUserName || SUPERVISOR_NAME);
             const pin = document.getElementById("newClassTeacherPinInput")?.value.trim();
@@ -2361,7 +2371,7 @@
         }
 
         function clearAllSavedResults() {
-            if (appSettings.currentRole === "supervisor" || appSettings.currentRole === "owner") {
+            if (appSettings.currentRole === "owner") {
                 resultsData = [];
             } else {
                 resultsData = resultsData.filter(r => !isItemOwnedByCurrentTeacher(r.teacherName, r.className));
@@ -2439,7 +2449,7 @@
             document.getElementById("print-activity-name").textContent = rec.activityTitle || "نشاط تفاعلي";
             document.getElementById("print-total-score").textContent = `${toArabicDigits(score)} / ${toArabicDigits(maxS)}`;
 
-            const levelText = pct >= 85 ? "ممتاز (إتقان عالٍ)" : pct >= 70 ? "جيد جداً (متقن)" : pct >= 50 ? "جيد (بحاجة لتعزيز)" : "بحاجة لخطة علاجية مكثفة";
+            const levelText = mbkBand(maxS > 0 ? 100 * score / maxS : 0).t;
             document.getElementById("print-level-badge").textContent = `${toArabicDigits(pct)}% — ${levelText}`;
 
             const tbody = document.getElementById("print-details-tbody");
@@ -4082,7 +4092,7 @@ async function revokeInvite(code) {
             document.getElementById("acct-role").textContent = ROLE_LABELS[appSettings.currentRole] || appSettings.currentRole;
             document.getElementById("acct-id").textContent = appSettings.currentMemberId || "";
             ["acctOldPin", "acctNewPin", "acctNewPin2"].forEach(i => { const el = document.getElementById(i); if (el) el.value = ""; });
-            const adm = appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor";
+            const adm = appSettings.currentRole === "owner";
             document.getElementById("acct-admin-tools")?.classList.toggle("hidden", !adm);
             document.getElementById("supervisor-auth-modal")?.classList.remove("hidden");
         }
@@ -4140,7 +4150,7 @@ async function revokeInvite(code) {
 
         function startMembersListener() {
             try { refreshInvites(); } catch (e) {}
-            if (membersUnsub || (appSettings.currentRole !== "owner" && appSettings.currentRole !== "supervisor" && appSettings.currentRole !== "principal") || !window.fbx) return;
+            if (membersUnsub || (appSettings.currentRole !== "owner" && appSettings.currentRole !== "principal") || !window.fbx) return;
             membersUnsub = window.fbx.onSnapshot(window.fbx.collection(window.fbx.db, "mbk_members"), (snap) => {
                 const c = {};
                 snap.forEach(d => { c[d.id] = d.data(); });
@@ -4311,7 +4321,7 @@ async function revokeInvite(code) {
             try {
                 if (!(await mbkWaitCloud())) return;
                 const fx = window.fbx;
-                const all = appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor";
+                const all = appSettings.currentRole === "owner";
                 const q = all ? fx.collection(fx.db, "mbk_exam_codes")
                               : fx.query(fx.collection(fx.db, "mbk_exam_codes"), fx.where("createdBy", "==", appSettings.currentMemberId || "none"));
                 const snap = await fx.getDocs(q);
@@ -4362,7 +4372,7 @@ async function revokeInvite(code) {
         window.mergeExamSubmissions = function(docs, quiet) {
             if (!Array.isArray(docs) || !appSettings.currentRole || appSettings.currentRole === "student") return;
             const visible = new Set(getVisibleClassesForCurrentUser());
-            const wide = appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor";
+            const wide = appSettings.currentRole === "owner";
             let added = 0;
             docs.forEach(d => {
                 const rec = d && d.record;
@@ -4401,7 +4411,7 @@ async function revokeInvite(code) {
                 if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال، تحقق من الإنترنت", "error"); return; }
                 const s = await window.fbx.getDoc(window.fbx.doc(window.fbx.db, "mbk_exam_codes", code));
                 const d = s.exists() ? s.data() : null;
-                if (!d || (!d.active && d.mode !== "permit") || !Array.isArray(d.students) || !d.model) {
+                if (!d || !Array.isArray(d.students) || !d.model) {
                     mbkNoteFail("exam");
                     showToast("❌ رمز الامتحان غير صحيح أو مغلق", "error");
                     return;
@@ -5116,7 +5126,7 @@ async function mbkActStop() {
     window.completeStaffLogin = function (id, member, hash, silent) {
         const r = origLogin.apply(this, arguments);
         try { mbkActStart(id, member, silent); } catch (e) {}
-        if (member && (member.role === "owner" || member.role === "supervisor")) setTimeout(() => { try { mbkStartActListener(); } catch (e) {} }, 0);
+        if (member && member.role === "owner") setTimeout(() => { try { mbkStartActListener(); } catch (e) {} }, 0);
         return r;
     };
     const origLogout = window.logoutCurrentUser;
@@ -5129,7 +5139,7 @@ async function mbkActStop() {
 function mbkIsAdminRole() { return appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor"; }
 
 function mbkStartActListener() {
-    if (mbkActUnsub || !(mbkIsAdminRole() || appSettings.currentRole === "principal") || !window.fbx) return;
+    if (mbkActUnsub || !(appSettings.currentRole === "owner" || appSettings.currentRole === "principal") || !window.fbx) return;
     mbkActUnsub = window.fbx.onSnapshot(window.fbx.collection(window.fbx.db, "mbk_activity"), (snap) => {
         const c = {}; snap.forEach(d => { c[d.id] = d.data(); });
         mbkActCache = c; mbkRenderMonitor();
@@ -5158,7 +5168,7 @@ function mbkRenderMonitor() {
             '<td class="px-3 py-2.5 text-sky-300 font-black">' + toArabicDigits((a && a.loginCount) || 0) + '</td>' +
             '<td class="px-3 py-2.5 text-slate-200">' + mbkFmtMins(a && a.days ? a.days[today] : 0) + '</td>' +
             '<td class="px-3 py-2.5 text-slate-200">' + mbkFmtMins(a && a.totalMinutes) + '</td>' +
-            '<td class="px-3 py-2.5 text-slate-300">' + (last ? mbkEsc(last.text) + ' <span class="text-slate-500">(' + mbkEsc(fmtMemberDate(last.t)) + ')</span>' : "—") + '</td>' +
+            (mbkIsOwnerRole() ? '<td class="px-3 py-2.5 text-slate-300">' + (last ? mbkEsc(last.text) + ' <span class="text-slate-500">(' + mbkEsc(fmtMemberDate(last.t)) + ')</span>' : "—") + '</td>' : '') +
             '<td class="px-3 py-2.5"><button onclick="mbkMonDetail(\'' + mbkEsc(id) + '\')" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2 py-1 rounded-lg text-[11px]">📋 تفاصيل</button></td></tr>';
     }).join("");
     const sm = document.getElementById("mbk-mon-summary");
@@ -5177,10 +5187,10 @@ function mbkMonDetail(id, keep) {
     const evs = (a.events || []).slice(0, 30).map(e => '<li>' + mbkEsc(e.text) + ' <span class="text-slate-500">(' + mbkEsc(fmtMemberDate(e.t)) + ')</span></li>').join("") || '<li class="text-slate-500">لا مهام مسجلة بعد</li>';
     box.classList.remove("hidden");
     box.innerHTML = '<div class="bg-[#0b1120] border border-slate-700 rounded-2xl p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div class="font-black text-amber-300 text-sm">تفاصيل: ' + mbkEsc(m.name || id) + '</div><button onclick="mbkPrintMonDetail(\'' + mbkEsc(id) + '\')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-3 py-1 rounded-lg text-[11px]">🖨️ طباعة التقرير</button></div>' +
-        '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-200">' +
+        '<div class="grid grid-cols-1 ' + (mbkIsOwnerRole() ? 'md:grid-cols-3' : 'md:grid-cols-2') + ' gap-4 text-xs text-slate-200">' +
         '<div><div class="font-black text-sky-300 mb-1">🔑 آخر عمليات الدخول</div><ul class="space-y-0.5 list-disc pr-4">' + logins + '</ul></div>' +
         '<div><div class="font-black text-sky-300 mb-1">⏱ الوقت اليومي</div><ul class="space-y-0.5 list-disc pr-4">' + days + '</ul></div>' +
-        '<div><div class="font-black text-sky-300 mb-1">✅ المهام المنفذة</div><ul class="space-y-0.5 list-disc pr-4">' + evs + '</ul></div></div></div>';
+        (mbkIsOwnerRole() ? '<div><div class="font-black text-sky-300 mb-1">✅ المهام المنفذة</div><ul class="space-y-0.5 list-disc pr-4">' + evs + '</ul></div>' : '') + '</div></div>';
 }
 
 function mbkMembersApplyRole() {
@@ -5366,7 +5376,7 @@ function mbkMonDetailHtml(id) {
         ((a.logins || []).slice(0, 20).map((t, i) => '<tr><td>' + toArabicDigits(i + 1) + '</td><td>' + mbkEsc(fmtMemberDate(t)) + '</td></tr>').join("") || '<tr><td colspan="2">لا توجد بيانات</td></tr>') + '</table>';
     b += '<h2>الوقت المقضى يوميًا (آخر ١٤ يومًا)</h2><table><tr><th>اليوم</th><th>المدة</th></tr>' +
         (Object.keys(a.days || {}).sort().reverse().slice(0, 14).map(k => '<tr><td>' + mbkEsc(k) + '</td><td>' + mbkFmtMins(a.days[k]) + '</td></tr>').join("") || '<tr><td colspan="2">لا توجد بيانات</td></tr>') + '</table>';
-    b += '<h2>المهام المنفذة (آخر ٣٠)</h2><table><tr><th>المهمة</th><th>الوقت</th></tr>' +
+    if (mbkIsOwnerRole()) b += '<h2>المهام المنفذة (آخر ٣٠)</h2><table><tr><th>المهمة</th><th>الوقت</th></tr>' +
         ((a.events || []).slice(0, 30).map(e => '<tr><td>' + mbkEsc(e.text) + '</td><td>' + mbkEsc(fmtMemberDate(e.t)) + '</td></tr>').join("") || '<tr><td colspan="2">لا مهام مسجلة</td></tr>') + '</table>';
     return b;
 }
@@ -5499,7 +5509,7 @@ var MBKW = { code: "", name: "", un: null, data: null };
 window.__mbkRunner = false; window.__mbkFromLaunch = false;
 MBK_HUB_TABS = ["mockexam", "templates", "plans", "editor"];
 function mbk$(id) { return document.getElementById(id); }
-function mbkWide() { const r = appSettings.currentRole; return r === "owner" || r === "supervisor" || r === "principal"; }
+function mbkWide() { const r = appSettings.currentRole; return r === "owner" || r === "principal"; }
 function mbkTimeStr(ts) { try { return new Date(ts).toLocaleTimeString("ar-OM", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
 
 /* ---- visibility for principal ---- */
@@ -5578,15 +5588,15 @@ function mbkApplyRoleUI() {
     ["wheel", "plans", "mockexam", "editor", "templates"].forEach(k => show("nav-btn-" + k, false));
     const P = role === "principal", O = role === "owner";
     show("nav-btn-challenge", !P); show("nav-btn-bank", !P); show("nav-btn-students", !P);
-    show("nav-btn-reports", true); show("nav-btn-library", true);
-    show("nav-btn-members", O || role === "supervisor" || P); show("nav-btn-support", O);
+    show("nav-btn-reports", !P); show("nav-btn-library", true);
+    show("nav-btn-members", O || P); show("nav-btn-support", O);
     document.body.classList.toggle("mbk-ro", P);
     if (P) {
         const rp = mbk$("current-role-prefix"); if (rp) rp.textContent = "🏫 مدير المدرسة (مراقب):";
         const ml = mbk$("teacher-mode-label"); if (ml) ml.textContent = "حسابي — مدير المدرسة";
         mbk$("mockexam-teacher-controls")?.classList.add("hidden");
         setTimeout(() => { try { startMembersListener(); mbkStartActListener(); } catch (e) {} }, 0);
-        switchMainTab("reports");
+        switchMainTab("members");
     }
 }
 (function () {
@@ -5823,7 +5833,7 @@ async function mbksCreate() {
         const code = await mbkMakeCode({ type: "support", mode: "free", className: "حصة دعم", students: sel, model, active: true, allowed: null,
             teacherName: appSettings.currentUserName || "", createdBy: appSettings.currentMemberId || "", createdAt: Date.now(), updatedAt: Date.now() });
         if (!code) { showToast("❌ تعذر توليد رمز فريد", "error"); return; }
-        try { mbkLog("session", "إنشاء حصة دعم " + code); } catch (e) {}
+        try { mbkLog("support", "إنشاء حصة دعم " + code); } catch (e) {}
         showToast("✅ رمز حصة الدعم: " + code, "success");
     } catch (e) { showToast("❌ تعذر الإنشاء: " + (e.code || e.message), "error"); }
 }
@@ -5948,11 +5958,11 @@ var MBK_KIND_ICON = { test: "📝", activity: "🎯", remedial: "🩹", enrich: 
 function mbkLessonsAll() { try { return LIB_DATA.lessons.filter(l => !l.archived); } catch (e) { return []; } }
 function mbkLessonLabel(l) { return toArabicDigits(l.number) + " " + l.title; }
 function mbkOutText(c) { try { return libOut[c] || c; } catch (e) { return c; } }
-function mbkBankOwnerOk(it) { const r = appSettings.currentRole; return r === "owner" || r === "supervisor" || it.createdBy === appSettings.currentMemberId; }
+function mbkBankOwnerOk(it) { const r = appSettings.currentRole; return r === "owner" || it.createdBy === appSettings.currentMemberId; }
 function mbkBankStart() {
     if (MBKB.un || !window.fbx || !mbkIsStaff() || appSettings.currentRole === "principal") return;
     const fx = window.fbx, col = fx.collection(fx.db, "mbk_bank");
-    const wide = appSettings.currentRole === "owner" || appSettings.currentRole === "supervisor";
+    const wide = appSettings.currentRole === "owner";
     const q = wide ? col : fx.query(col, fx.where("createdBy", "==", appSettings.currentMemberId || "none"));
     MBKB.un = fx.onSnapshot(q, snap => { const c = {}; snap.forEach(d => { c[d.id] = d.data(); }); MBKB.items = c; try { mbkBankRender(); mbklRender(); } catch (e) {} }, e => console.warn("bank", e));
 }
@@ -6664,7 +6674,7 @@ window.mbksCreate = async function () {
             teacherName: appSettings.currentUserName || "", createdBy: appSettings.currentMemberId || "", createdByName: appSettings.currentUserName || "", createdAt: Date.now(), updatedAt: Date.now() });
         if (!code) { showToast("❌ تعذر توليد رمز فريد", "error"); return; }
         MBKL.lastCode = code;
-        try { mbkLog("session", "إنشاء حصة دعم " + code); } catch (e) {}
+        try { mbkLog("support", "إنشاء حصة دعم " + code); } catch (e) {}
         showToast("✅ رمز حصة الدعم: " + code, "success");
         mbksRenderCodes();
     } catch (e) { showToast("❌ تعذر الإنشاء: " + (e.code || e.message), "error"); }
@@ -6681,7 +6691,7 @@ function mbkRecKind(r) {
 function mbkRecTs(r) { const m = /_(\d{12,})/.exec(String(r.id || "")); return m ? Number(m[1]) : 0; }
 function mbkRecWho(r, id) {
     if (r.doneBy && r.doneBy.id) return r.doneBy.id === id;
-    const nm = (membersCache[id] || {}).name || (id === appSettings.currentMemberId ? appSettings.currentUserName : ""); return !!nm && normName(r.teacherName) === normName(nm);
+    const nm = (membersCache[id] || {}).name || (typeof MBKDIR !== "undefined" && MBKDIR[id] && MBKDIR[id].name) || (id === appSettings.currentMemberId ? appSettings.currentUserName : ""); return !!nm && normName(r.teacherName) === normName(nm);
 }
 function mbkWorks(id, period) {
     const lim = period === "7" ? Date.now() - 7 * 864e5 : period === "30" ? Date.now() - 30 * 864e5 : 0;
@@ -7235,6 +7245,1047 @@ function mbkClassLevelCard() {
 }
 const __rrt0 = window.renderReportsTable;
 window.renderReportsTable = function () { const r = __rrt0.apply(this, arguments); try { mbkClassLevelCard(); } catch (e) {} return r; };
+
+</script>
+<script>
+/* v17: المتابعة — المعلم الأول ومدير المدرسة يريان الدخول والوقت والأعمال المنجزة فقط */
+function mbkIsOwnerRole() { return appSettings.currentRole === "owner"; }
+(function () {
+    const rm = window.mbkRenderMonitor;
+    window.mbkRenderMonitor = function () {
+        rm.apply(this, arguments);
+        try { const th = document.getElementById("mbk-th-last"); if (th) { th.classList.toggle("hidden", !mbkIsOwnerRole()); th.style.display = mbkIsOwnerRole() ? "" : "none"; } } catch (e) {}
+    };
+})();
+
+</script>
+<script>
+/* ===== v18 — مصفوفة الصلاحيات: المالك وحده يدير الأعضاء؛ مدير المدرسة يرى حالة المعلمين فقط؛ البقية أعمالهم فقط ===== */
+(function () {
+    const O = () => appSettings.currentRole === "owner";
+    const am = window.addMember;
+    window.addMember = function () { if (!O()) { showToast("⛔ إضافة الأعضاء لمدير المنصة فقط", "error"); return; } return am.apply(this, arguments); };
+    const rp = window.resetMemberPin;
+    window.resetMemberPin = function () { if (!O()) { showToast("⛔ استرجاع الرمز لمدير المنصة فقط", "error"); return; } return rp.apply(this, arguments); };
+    window.mbkPrintMonDetail = function (id) { if (!O()) return; mbkPrintHtml("تقرير متابعة", mbkMonDetailHtml(id)); };
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) {
+        const r = appSettings.currentRole;
+        if (t === "members" && r !== "owner" && r !== "principal") t = "reports";
+        if (t === "reports" && r === "principal") t = "members";
+        return sw.call(this, t);
+    };
+})();
+
+/* ---- مدير المدرسة: ثلاثة أعمدة فقط ---- */
+function mbkPrincipalRows() {
+    const ids = Object.keys(membersCache || {}).filter(id => (membersCache[id] || {}).role !== "principal")
+        .sort((a, b) => (membersCache[a].createdAt || 0) - (membersCache[b].createdAt || 0));
+    return ids.map(id => {
+        const a = (mbkActCache || {})[id] || null;
+        return { id, name: membersCache[id].name || id, on: mbkIsOnline(a), last: a && a.lastLogin, sessions: mbkWorks(id, "all").total };
+    });
+}
+function mbkRenderMonitorP() {
+    const tb = mbk$("mbk-mon-tbody"); if (!tb) return;
+    const thead = tb.closest("table").querySelector("thead");
+    if (!thead.dataset.orig) thead.dataset.orig = thead.innerHTML;
+    const th = t => '<th class="px-3 py-2.5 font-black">' + t + '</th>';
+    thead.innerHTML = '<tr>' + th("الاسم") + th("الحالة") + th("آخر تسجيل دخول") + th("عدد الجلسات المنفذة") + '</tr>';
+    const rows = mbkPrincipalRows();
+    tb.innerHTML = rows.length ? rows.map(r => '<tr class="' + (r.on ? "bg-emerald-950/20" : "") + '"><td class="px-3 py-2.5 font-black text-white">' + mbkEsc(r.name) + '</td>' +
+        '<td class="px-3 py-2.5">' + (r.on ? '<span class="text-emerald-300 font-black">🟢 متصل</span>' : '<span class="text-slate-400">⚪ غير متصل</span>') + '</td>' +
+        '<td class="px-3 py-2.5 text-slate-300">' + mbkEsc(fmtMemberDate(r.last)) + '</td>' +
+        '<td class="px-3 py-2.5 text-sky-300 font-black">' + toArabicDigits(r.sessions) + '</td></tr>').join("") : '<tr><td colspan="4" class="px-3 py-5 text-center text-slate-500">لا يوجد معلمون</td></tr>';
+    const sm = mbk$("mbk-mon-summary"); if (sm) sm.textContent = toArabicDigits(rows.filter(r => r.on).length) + " متصل من " + toArabicDigits(rows.length);
+    mbk$("mbk-mon-detail")?.classList.add("hidden"); mbkMonOpen = "";
+    const p = mbk$("mbk-monitor-card").querySelector("p"); if (p) p.textContent = "الحالة العامة للمعلمين: متصل/غير متصل، آخر تسجيل دخول، وعدد الجلسات المنفذة مع الطلاب.";
+    let b = mbk$("btn-print-mon-p");
+    if (!b) { b = document.createElement("button"); b.id = "btn-print-mon-p"; b.className = "bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-3 py-1.5 rounded-lg text-xs"; b.textContent = "🖨️ طباعة"; b.onclick = mbkPrintMonSummary; sm.parentNode.insertBefore(b, sm); }
+    b.classList.remove("hidden");
+}
+function mbkPrintMonSummary() {
+    if (appSettings.currentRole !== "principal") return;
+    const rows = mbkPrincipalRows();
+    const b = mbkPrintHead("متابعة المعلمين") + '<table><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>آخر تسجيل دخول</th><th>عدد الجلسات المنفذة</th></tr>' +
+        (rows.map((r, i) => '<tr><td>' + toArabicDigits(i + 1) + '</td><td>' + mbkEsc(r.name) + '</td><td>' + (r.on ? "متصل" : "غير متصل") + '</td><td>' + mbkEsc(fmtMemberDate(r.last)) + '</td><td>' + toArabicDigits(r.sessions) + '</td></tr>').join("") || '<tr><td colspan="5">لا يوجد معلمون</td></tr>') + '</table>';
+    mbkPrintHtml("متابعة المعلمين", b);
+}
+(function () {
+    const rm = window.mbkRenderMonitor;
+    window.mbkRenderMonitor = function () {
+        const tb = mbk$("mbk-mon-tbody");
+        if (appSettings.currentRole === "principal") { try { mbkRenderMonitorP(); } catch (e) { console.warn(e); } return; }
+        try { const th = tb && tb.closest("table").querySelector("thead"); if (th && th.dataset.orig) { th.innerHTML = th.dataset.orig; delete th.dataset.orig; } mbk$("btn-print-mon-p")?.classList.add("hidden"); } catch (e) {}
+        return rm.apply(this, arguments);
+    };
+})();
+
+</script>
+<script>
+/* ===== v19 — وثيقة تحليل الجلسة + تقديرات الإتقان + المكتبة حسب الصف ===== */
+var MBK_BANDS = [
+    { min: 100, t: "إتقان ممتاز جدًا — الدرجة الكاملة", cls: "bg-fuchsia-500/20 text-fuchsia-300" },
+    { min: 90, t: "إتقان ممتاز جدًا", cls: "bg-emerald-500/25 text-emerald-200" },
+    { min: 80, t: "إتقان ممتاز", cls: "bg-emerald-500/20 text-emerald-300" },
+    { min: 70, t: "إتقان جيد جدًا", cls: "bg-teal-500/20 text-teal-300" },
+    { min: 60, t: "إتقان جيد", cls: "bg-sky-500/20 text-sky-300" },
+    { min: 50, t: "إتقان حسن", cls: "bg-yellow-500/20 text-yellow-300" },
+    { min: 0, t: "دون الإتقان — خطة علاجية", cls: "bg-amber-500/20 text-amber-300" }
+];
+function mbkBand(pct) { pct = Math.round((Number(pct) || 0) * 1e6) / 1e6; for (let i = 0; i < MBK_BANDS.length; i++) if (pct >= MBK_BANDS[i].min) return MBK_BANDS[i]; return MBK_BANDS[MBK_BANDS.length - 1]; }
+window.getMasteryBadgeHtml = function (score, maxScore) {
+    const pct = maxScore > 0 ? (score / maxScore) * 100 : 0, b = mbkBand(pct);
+    return '<span class="px-2.5 py-0.5 rounded-full ' + b.cls + ' text-[11px] font-black">' + b.t + '</span>';
+};
+
+/* ---- محرك التحليل ---- */
+function mbkAnNorm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+function mbkAnFp(n) { return toArabicDigits(String(Math.round(n * 10) / 10).replace(".", "٫")); }
+function mbkAnData(code) {
+    const c = (MBKS.codes || {})[code]; if (!c) return null;
+    const all = (resultsData || []).filter(r => r && r.code === code), byStu = {};
+    all.forEach(r => { byStu[r.studentName] = r; });
+    const recs = Object.values(byStu), n = recs.length;
+    const D = { code, c, recs, n, total: (c.students || []).length };
+    if (!n) return D;
+    const pct = r => (Number(r.maxScore) > 0 ? 100 * (Number(r.score) || 0) / Number(r.maxScore) : 0);
+    const sc = recs.map(r => Number(r.score) || 0), mx = Math.max.apply(null, recs.map(r => Number(r.maxScore) || 0));
+    D.mean = sc.reduce((a, b) => a + b, 0) / n; D.hi = Math.max.apply(null, sc); D.lo = Math.min.apply(null, sc); D.max = mx;
+    D.pass = recs.filter(r => pct(r) >= 50).length;
+    D.bands = MBK_BANDS.map(b => ({ b, k: 0 })); recs.forEach(r => { const bb = mbkBand(pct(r)); D.bands.forEach(x => { if (x.b === bb) x.k++; }); });
+    D.weak = recs.filter(r => pct(r) < 50).sort((a, b) => pct(a) - pct(b));
+    D.watch = recs.filter(r => pct(r) >= 50 && pct(r) < 60);
+    D.top = recs.filter(r => pct(r) >= 80).map(r => r.studentName);
+    // الأسئلة
+    const order = [], Q = {};
+    const model = (c.model && c.model.questions) || [];
+    const key = t => mbkAnNorm(t);
+    model.forEach(q => { const k = key(q.text); if (!Q[k]) { Q[k] = { text: q.text, q, rows: [] }; order.push(k); } });
+    recs.forEach(r => (r.details || []).forEach(d => {
+        const k = key(d.question); if (!Q[k]) { Q[k] = { text: d.question, q: null, rows: [] }; order.push(k); }
+        Q[k].rows.push({ stu: r.studentName, d, topStu: D.top.indexOf(r.studentName) >= 0 });
+    }));
+    D.questions = order.map((k, i) => {
+        const o = Q[k], rows = o.rows, m = rows.length;
+        const earned = rows.reduce((a, x) => a + (Number(x.d.mark) || 0), 0), maxm = rows.reduce((a, x) => a + (Number(x.d.maxMark) || 0), 0);
+        const first = rows[0] ? rows[0].d : {}, q = o.q || {};
+        const s = { i: i + 1, text: o.text, qtype: q.qtype || "", n: m, level: first.level || q.level || "", diff: first.diff || q.diff || "", outcomes: ((first.outcomes && first.outcomes.length) ? first.outcomes : (q.outcomes || [])).slice(),
+            full: rows.filter(x => x.d.isCorrect).length, zero: rows.filter(x => !x.d.isCorrect && !(Number(x.d.mark) > 0)).length, part: 0, fac: maxm ? 100 * earned / maxm : 0,
+            correctAns: first.correctAnswer || q.correct || "", dist: null, wrongs: [], unans: 0 };
+        s.part = m - s.full - s.zero;
+        rows.forEach(x => { if (/^\s*لم يُجب\s*$/.test(String(x.d.studentAnswer || "")) || !mbkAnNorm(x.d.studentAnswer)) s.unans++; });
+        const opts = (q.options || []).filter(x => mbkAnNorm(x)); 
+        if (opts.length >= 2 && !(q.qtype && ({ short: 1, blanks: 1, tftable: 1, compare: 1, match: 1 })[q.qtype])) {
+            s.dist = opts.map(op => ({ t: op, k: rows.filter(x => mbkAnNorm(x.d.studentAnswer) === mbkAnNorm(op)).length, ok: mbkAnNorm(op) === mbkAnNorm(q.correct || s.correctAns) }));
+        }
+        const wt = {}; rows.forEach(x => { if (x.d.isCorrect) return; const a = mbkAnNorm(x.d.studentAnswer); if (!a || a === "لم يُجب") return; wt[a] = (wt[a] || 0) + 1; });
+        s.wrongs = Object.keys(wt).map(a => ({ a, k: wt[a] })).filter(x => x.k >= 2).sort((a, b) => b.k - a.k).slice(0, 3);
+        const tops = rows.filter(x => x.topStu); s.topN = tops.length; s.topWrong = tops.filter(x => !x.d.isCorrect).length;
+        s.cls = s.fac >= 85 ? "سهل جدًا" : s.fac >= 60 ? "مناسب" : s.fac >= 35 ? "صعب" : "صعب جدًا";
+        const outTxt = s.outcomes.map(mbkOutText).filter(Boolean).slice(0, 2).join("؛ ");
+        let dMax = null; if (s.dist) s.dist.forEach(x => { if (!x.ok && (!dMax || x.k > dMax.k)) dMax = x; });
+        const okK = s.dist ? (s.dist.find(x => x.ok) || { k: 0 }).k : 0;
+        if (dMax && dMax.k >= Math.max(2, Math.ceil(0.4 * m)) && dMax.k > okK) {
+            s.verdict = "إعادة صياغة";
+            s.tip = "البديل «" + dMax.t + "» جذب " + toArabicDigits(dMax.k) + " من " + toArabicDigits(m) + " طلاب أكثر من الإجابة الصحيحة؛ راجع وضوح السؤال أو صياغة هذا البديل، فإن كان سليماً فناقش مع الصف سبب هذا الخطأ الشائع.";
+        } else if (s.topN >= 2 && s.topWrong / s.topN >= 0.5 && s.fac < 60) {
+            s.verdict = "إعادة صياغة";
+            s.tip = "أخطأ فيه " + toArabicDigits(s.topWrong) + " من " + toArabicDigits(s.topN) + " من الطلاب المتفوقين؛ يُحتمل غموض في السؤال أو خلل في مفتاح الإجابة فراجعهما قبل الحكم على الطلاب.";
+        } else if (s.fac < 50) {
+            s.verdict = "إعادة تدريس";
+            s.tip = "أعد تدريس" + (outTxt ? " المخرج («" + outTxt + "»)" : " المفهوم") + " بنشاط علاجي وأمثلة متنوعة" + (s.wrongs.length ? "، وابدأ بتفنيد الإجابة الشائعة «" + s.wrongs[0].a + "»" : "") + "، ثم أعد قياسه بسؤال مماثل.";
+        } else if (s.fac < 75) {
+            s.verdict = "تعزيز";
+            s.tip = "راجع الأخطاء الشائعة" + (s.wrongs.length ? " (مثل «" + s.wrongs[0].a + "»)" : "") + " في حصة قصيرة، وأعد قياس" + (outTxt ? " المخرج («" + outTxt + "»)" : "ه") + " بسؤال مشابه.";
+        } else {
+            s.verdict = "متقن";
+            s.tip = "مستوى الإتقان جيد؛ ثبّته بسؤال إثرائي أعمق أو بتطبيق في سياق جديد.";
+        }
+        if (m < 5) s.tip += " (العينة صغيرة: " + toArabicDigits(m) + " طلاب فقط، فتُقرأ النتيجة بحذر.)";
+        return s;
+    });
+    // الطلاب الضعفاء: الأسئلة التي أخطؤوا فيها والمخرجات المقترح علاجها
+    D.weakRows = D.weak.map(r => {
+        const wq = [], outs = {};
+        D.questions.forEach(s => {
+            const row = Q[mbkAnNorm(s.text)].rows.find(x => x.stu === r.studentName);
+            if (row && !row.d.isCorrect) { wq.push(s.i); (row.d.outcomes || s.outcomes || []).forEach(o => { outs[o] = 1; }); }
+        });
+        return { name: r.studentName, score: r.score, max: r.maxScore, pct: pct(r), wq, outs: Object.keys(outs).slice(0, 4).map(mbkOutText) };
+    });
+    // مستوى معرفي
+    const lv = {}; recs.forEach(r => (r.details || []).forEach(d => { if (!d.level) return; const o = lv[d.level] = lv[d.level] || { e: 0, m: 0 }; o.e += Number(d.mark) || 0; o.m += Number(d.maxMark) || 0; }));
+    D.levels = Object.keys(lv).map(k => ({ k, p: lv[k].m ? 100 * lv[k].e / lv[k].m : 0 }));
+    // إتقان المخرجات
+    const ou = {}; recs.forEach(r => (r.details || []).forEach(d => (d.outcomes || []).forEach(o => { const x = ou[o] = ou[o] || { e: 0, m: 0, q: {} }; x.e += Number(d.mark) || 0; x.m += Number(d.maxMark) || 0; x.q[mbkAnNorm(d.question)] = 1; })));
+    D.outcomes = Object.keys(ou).map(k => ({ k, t: mbkOutText(k), p: ou[k].m ? 100 * ou[k].e / ou[k].m : 0, q: Object.keys(ou[k].q).length })).sort((a, b) => a.p - b.p);
+    return D;
+}
+function mbkAnDocHtml(code) {
+    const D = mbkAnData(code); if (!D) return null;
+    const c = D.c, esc = mbkEsc, fp = mbkAnFp, ar = toArabicDigits;
+    const kind = ({ test: "اختبار", activity: "نشاط", remedial: "خطة علاجية", enrich: "خطة إثرائية" })[c.kind] || "جلسة";
+    const row = (k, v) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>';
+    const nm = (c.model && (c.model.bankName || c.model.title)) || "";
+    let b = mbkPrintHead("وثيقة تحليل الجلسة");
+    b += '<h2>١. بيانات الجلسة</h2><table class="kv">' + row("المحتوى", esc(kind + (nm ? ": " + nm : ""))) + row("الشعبة", esc(c.className || "")) + row("المعلم", esc(c.teacherName || c.createdByName || "")) +
+        row("رمز الجلسة", esc(code)) + row("تاريخ الإنشاء", esc(fmtMemberDate(c.createdAt))) + row("عدد المشاركين", ar(D.n) + " من " + ar(D.total) + " طالبًا") + '</table>';
+    if (!D.n) return b + '<p>لا توجد مشاركات مسجلة في هذه الجلسة بعد، فلا يمكن إعداد التحليل.</p>';
+    b += '<h2>٢. النتائج العامة</h2><table class="kv">' + row("المتوسط", ar(fp(D.mean)) + " من " + ar(D.max) + " (" + ar(fp(100 * D.mean / (D.max || 1))) + "٪)") + row("أعلى درجة", ar(D.hi)) + row("أدنى درجة", ar(D.lo)) +
+        row("نسبة النجاح (٥٠٪ فأكثر)", ar(D.pass) + " من " + ar(D.n) + " (" + ar(fp(100 * D.pass / D.n)) + "٪)") + '</table>';
+    b += '<h2>٣. توزيع التقديرات</h2><table><tr><th>التقدير</th><th>عدد الطلاب</th><th>النسبة</th></tr>' + D.bands.map(x => '<tr><td>' + esc(x.b.t) + '</td><td>' + ar(x.k) + '</td><td>' + ar(fp(100 * x.k / D.n)) + '٪</td></tr>').join("") + '</table>';
+    b += '<h2>٤. تحليل الأسئلة</h2>';
+    if (!D.questions.length) b += '<p>لا تتوافر تفاصيل الأسئلة لهذه الجلسة (سجلات قديمة)، فاقتصر التحليل على النتائج العامة.</p>';
+    else {
+        b += '<div class="meta">معامل السهولة = مجموع الدرجات المكتسبة ÷ مجموع الدرجات الممكنة للسؤال. التصنيف: ٨٥٪ فأكثر سهل جدًا، ٦٠–٨٤٪ مناسب، ٣٥–٥٩٪ صعب، دونها صعب جدًا.</div>' +
+            '<table><tr><th>#</th><th>السؤال</th><th>المستوى</th><th>صواب</th><th>جزئي</th><th>خطأ</th><th>معامل السهولة</th><th>الحكم</th></tr>' +
+            D.questions.map(s => '<tr><td>' + ar(s.i) + '</td><td>' + esc(s.text) + '</td><td>' + esc((MBK_LEVELS && MBK_LEVELS[s.level]) || "—") + '</td><td>' + ar(s.full) + '</td><td>' + ar(s.part) + '</td><td>' + ar(s.zero) + '</td><td>' + ar(fp(s.fac)) + '٪ (' + s.cls + ')</td><td><b>' + s.verdict + '</b></td></tr>').join("") + '</table>';
+        D.questions.forEach(s => {
+            b += '<h2>السؤال ' + ar(s.i) + ' — ' + s.verdict + '</h2><div>' + esc(s.text) + '</div>';
+            b += '<table class="kv">' + row("النوع / الصعوبة", esc(((MBK_QT && MBK_QT[s.qtype]) || "اختيار من متعدد") + " — " + ((MBK_DIFFS && MBK_DIFFS[s.diff]) || "—"))) + row("الإجابة الصحيحة", esc(s.correctAns || "—")) +
+                row("الإجابات", "صحيحة كاملة " + ar(s.full) + "، جزئية " + ar(s.part) + "، خاطئة " + ar(s.zero) + (s.unans ? "، بلا إجابة " + ar(s.unans) : "")) + (s.outcomes.length ? row("المخرج التعليمي", esc(s.outcomes.map(mbkOutText).join("؛ "))) : "") + '</table>';
+            if (s.dist) b += '<table><tr><th>البديل</th><th>عدد من اختاره</th><th>النسبة</th></tr>' + s.dist.map(x => '<tr><td>' + esc(x.t) + (x.ok ? " ✔" : "") + '</td><td>' + ar(x.k) + '</td><td>' + ar(fp(100 * x.k / s.n)) + '٪</td></tr>').join("") + '</table>';
+            if (s.wrongs.length) b += '<div>الأخطاء الشائعة: ' + s.wrongs.map(w => '«' + esc(w.a) + '» (' + ar(w.k) + ')').join("، ") + '</div>';
+            b += '<div><b>التغذية الراجعة المقترحة:</b> ' + esc(s.tip) + '</div>';
+        });
+    }
+    if (D.levels.length) b += '<h2>٥. الأداء حسب المستوى المعرفي</h2><table><tr><th>المستوى</th><th>النسبة</th><th>التقدير</th></tr>' + D.levels.map(x => '<tr><td>' + esc(MBK_LEVELS[x.k] || x.k) + '</td><td>' + ar(fp(x.p)) + '٪</td><td>' + esc(mbkBand(x.p).t) + '</td></tr>').join("") + '</table>';
+    else b += '<h2>٥. الأداء حسب المستوى المعرفي</h2><p>غير متاح: لم تُسجَّل مستويات الأسئلة في هذه الجلسة (تُسجَّل ابتداءً من الإصدار ١٦).</p>';
+    if (D.outcomes.length) b += '<h2>٦. إتقان المخرجات التعليمية</h2><table><tr><th>المخرج</th><th>الأسئلة</th><th>النسبة</th><th>التقدير</th></tr>' + D.outcomes.map(x => '<tr><td>' + esc(x.t) + '</td><td>' + ar(x.q) + '</td><td>' + ar(fp(x.p)) + '٪</td><td>' + esc(mbkBand(x.p).t) + '</td></tr>').join("") + '</table>';
+    b += '<h2>٧. الطلاب دون مستوى الإتقان (أقل من ٥٠٪)</h2>';
+    b += D.weakRows.length ? '<table><tr><th>#</th><th>الطالب</th><th>الدرجة</th><th>النسبة</th><th>الأسئلة الخاطئة</th><th>المخرجات المقترح علاجها</th></tr>' + D.weakRows.map((w, i) => '<tr><td>' + ar(i + 1) + '</td><td>' + esc(w.name) + '</td><td>' + ar(w.score) + ' / ' + ar(w.max) + '</td><td>' + ar(fp(w.pct)) + '٪</td><td>' + (w.wq.length ? w.wq.map(ar).join("، ") : "—") + '</td><td>' + (w.outs.length ? esc(w.outs.join("؛ ")) : "—") + '</td></tr>').join("") + '</table>' : '<p>لا يوجد طلاب دون ٥٠٪ في هذه الجلسة.</p>';
+    b += '<h2>٨. طلاب يحتاجون إلى متابعة (٥٠–٥٩٪)</h2><p>' + (D.watch.length ? D.watch.map(r => esc(r.studentName)).join("، ") : "لا يوجد.") + '</p>';
+    const low = D.questions.filter(s => s.verdict === "إعادة تدريس").map(s => ar(s.i)), rew = D.questions.filter(s => s.verdict === "إعادة صياغة").map(s => ar(s.i));
+    b += '<h2>٩. خلاصة وتوصيات</h2><ul>' + (low.length ? '<li>أسئلة تحتاج إلى إعادة تدريس لمخرجاتها: ' + low.join("، ") + '.</li>' : "") + (rew.length ? '<li>أسئلة يُنصح بمراجعة صياغتها: ' + rew.join("، ") + '.</li>' : "") +
+        (D.weak.length ? '<li>يُنصح بخطة علاجية لـ ' + ar(D.weak.length) + ' من الطلاب.</li>' : "") + (D.top.length ? '<li>يمكن تكليف ' + ar(D.top.length) + ' من الطلاب المتقنين (٨٠٪ فأكثر) بنشاط إثرائي.</li>' : "") + '</ul>';
+    b += '<div class="note">أُعدّت هذه الوثيقة آليًا من نتائج الجلسة المحفوظة، والتغذية الراجعة مقترحات قالبية تُراجع بتقدير المعلم.</div>';
+    return b;
+}
+function mbkAnalysis(code) {
+    const c = (MBKS.codes || {})[code];
+    if (!c) { showToast("⚠️ الجلسة غير موجودة", "warning"); return; }
+    if (!(appSettings.currentRole === "owner" || c.createdBy === appSettings.currentMemberId)) { showToast("⛔ وثيقة التحليل لصاحب الجلسة ومدير المنصة فقط", "error"); return; }
+    const body = mbkAnDocHtml(code); if (!body) return;
+    window.__mbkAnBody = body;
+    let ov = mbk$("mbk-an-ov"); if (ov) ov.remove();
+    ov = document.createElement("div"); ov.id = "mbk-an-ov"; ov.className = "no-print";
+    ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.92);display:flex;flex-direction:column;padding:12px";
+    ov.innerHTML = '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px"><button onclick="mbkPrintHtml(\'وثيقة تحليل الجلسة\',window.__mbkAnBody)" class="bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-sm">🖨️ طباعة</button><button onclick="document.getElementById(\'mbk-an-ov\').remove()" class="bg-slate-700 text-white font-black px-4 py-2 rounded-xl text-sm">✕ إغلاق</button></div>' +
+        '<div id="mbk-an-doc" style="flex:1;overflow:auto;background:#fff;color:#111;border-radius:12px;padding:18px;direction:rtl;font-family:Tahoma,Arial,sans-serif;font-size:13px"><style>#mbk-an-doc table{width:100%;border-collapse:collapse;margin:6px 0}#mbk-an-doc th,#mbk-an-doc td{border:1px solid #888;padding:5px 7px;text-align:right}#mbk-an-doc th{background:#eee}#mbk-an-doc h1{font-size:18px}#mbk-an-doc h2{font-size:14px;margin:14px 0 6px;border-bottom:1px solid #999}#mbk-an-doc .meta{color:#555;font-size:11px}#mbk-an-doc .kv td:first-child{width:35%;background:#f5f5f5;font-weight:bold}#mbk-an-doc .note{font-size:10px;color:#666;margin-top:12px}</style>' + body + '</div>';
+    document.body.appendChild(ov);
+}
+(function () { /* زر داخل كل بطاقة جلسة */
+    const f = window.mbkSessCardHtml || mbkSessCardHtml;
+    window.mbkSessCardHtml = function (c, opt) {
+        let h = f.apply(this, arguments);
+        const btn = '<button onclick="mbkAnalysis(\'' + c.code + '\')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs">📊 وثيقة التحليل</button>';
+        const i = h.lastIndexOf("🗑 حذف</button>");
+        return i < 0 ? h : h.slice(0, i + "🗑 حذف</button>".length) + btn + h.slice(i + "🗑 حذف</button>".length);
+    };
+})();
+
+/* ---- المكتبة الرقمية حسب الصف ---- */
+var LIBG = { grade: null };
+const MBK_ORD = ["", "الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر"];
+function mbkClsGrade(name) { const m = /^\s*(\d{1,2})/.exec(mbkNormDigits(String(name || ""))); return m ? Number(m[1]) : 0; }
+function mbkLibGrades() {
+    const set = {};
+    getVisibleClassesForCurrentUser().forEach(k => { const g = mbkClsGrade(k); if (g >= 1 && g <= 12) set[g] = 1; });
+    if (appSettings.currentRole === "owner" || !Object.keys(set).length) set[LIB_DATA.grade] = 1;
+    return Object.keys(set).map(Number).sort((a, b) => a - b);
+}
+function mbkLibGrade() {
+    const gs = mbkLibGrades();
+    if (LIBG.grade && gs.indexOf(LIBG.grade) >= 0) return LIBG.grade;
+    return gs.indexOf(LIB_DATA.grade) >= 0 ? LIB_DATA.grade : gs[0];
+}
+function mbkLibSetGrade(g) { LIBG.grade = Number(g); LIB.lesson = null; libRender(); }
+(function () {
+    const lr = window.libRender;
+    window.libRender = function () {
+        if (LIB.mode !== "staff" || !LIB.root) return lr.apply(this, arguments);
+        const gs = mbkLibGrades(), g = mbkLibGrade();
+        const bar = gs.length > 1 ? '<div class="flex flex-wrap items-center gap-2 mb-4"><span class="text-xs text-slate-400 font-black">الصف:</span>' + gs.map(x => '<button onclick="mbkLibSetGrade(' + x + ')" class="px-3 py-1.5 rounded-xl border text-xs font-black ' + (x === g ? "bg-emerald-600 text-white border-emerald-400/50" : "bg-[#0b1120] text-slate-300 border-slate-700") + '">' + MBK_ORD[x] + '</button>').join("") + '</div>' : "";
+        if (g !== LIB_DATA.grade) {
+            LIB.root.innerHTML = bar + '<div class="text-center py-12 space-y-2"><div class="text-4xl">📚</div><div class="text-lg font-black text-amber-300">مكتبة الصف ' + MBK_ORD[g] + ' غير متاحة حاليًا</div><div class="text-xs text-slate-400">ستُضاف قريبًا. المتاح حاليًا مكتبة الصف ' + MBK_ORD[LIB_DATA.grade] + '.</div></div>';
+            return;
+        }
+        lr.apply(this, arguments);
+        if (bar) LIB.root.insertAdjacentHTML("afterbegin", bar);
+    };
+})();
+
+</script>
+<script>
+/* ===== v20 — شاشة نتيجة الطالب والتصحيح + دخول المنجزين للجلسات المغلقة + طلب الاطلاع بموافقة المعلم ===== */
+/* ---- دخول الطالب: المنجز يدخل حتى لو الجلسة مغلقة، وغير المنجز يُمنع ---- */
+(function () {
+    const gs = window.gateStudentStart;
+    window.gateStudentStart = async function () {
+        const name = mbk$("gateStudentNameSelect")?.value || "";
+        if (pendingExam && name) {
+            try {
+                if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال، تحقق من الإنترنت", "error"); return; }
+                const fx = window.fbx;
+                const snap = await fx.getDoc(fx.doc(fx.db, "mbk_exam_submissions", examSubmissionId(pendingExam.code, name)));
+                const existing = snap.exists() ? snap.data().record : null;
+                if (existing) { enterStudentMode(pendingExam.code, pendingExam.data, name, existing); return; }
+                if (!pendingExam.data.active && pendingExam.data.mode !== "permit") { showToast("🔒 هذه الجلسة مغلقة حاليًا، اطلب من معلمك فتحها", "warning"); return; }
+            } catch (e) { showToast("❌ تعذر التحقق: " + (e.code || e.message), "error"); return; }
+        }
+        return gs.apply(this, arguments);
+    };
+    const ens = window.enterStudentMode;
+    window.enterStudentMode = function (code, data) { appSettings.examReview = (data && data.review) || "off"; return ens.apply(this, arguments); };
+})();
+
+/* ---- شاشة نتيجة الطالب ---- */
+function mbkStuLocked() {
+    try { return window.__studentMode ? getStudentMockSubmission(appSettings.currentStudentClass, appSettings.currentStudentName, activeMockExamModelNumber) : null; } catch (e) { return null; }
+}
+function mbkStuQText(t) { return mbkEsc(String(t || "").replace(MBK_TOK, "____")); }
+function mbkStuReviewHtml(sub) {
+    const mode = appSettings.examReview || "off";
+    if (mode === "off") return '<div class="text-xs text-slate-300 bg-[#0b1120] border border-slate-700 rounded-xl p-3">📌 سيتيح لك معلمك تصحيح الإجابات بعد أن ينتهي الجميع من الاختبار. ادخل بالرمز نفسه لتطّلع عليه حينها.</div>';
+    const qs = ((savedMockExamModels || [])[0] || {}).questions || [];
+    const items = (sub.details || []).map((d, i) => ({ d, i, g: (qs[i] || {}).guide })).filter(x => mode === "all" || !x.d.isCorrect);
+    if (!items.length) return '<div class="text-sm font-black text-emerald-300 bg-emerald-950/40 border border-emerald-500/40 rounded-xl p-3">🎉 أجبتَ عن جميع الأسئلة إجابة صحيحة، فلا أخطاء لتصحيحها.</div>';
+    return '<div class="space-y-3"><div class="text-sm font-black text-sky-300">' + (mode === "all" ? "📖 تصحيح الاختبار" : "🛠 تصحيح أخطائك") + '</div>' + items.map(x => {
+        const ok = x.d.isCorrect, part = !ok && Number(x.d.mark) > 0;
+        return '<div class="bg-[#0b1120] border ' + (ok ? "border-emerald-500/40" : "border-rose-500/40") + ' rounded-xl p-3 space-y-1.5 text-sm"><div class="flex items-center justify-between gap-2"><span class="font-black text-amber-300">السؤال ' + toArabicDigits(x.i + 1) + '</span><span class="text-[11px] font-black ' + (ok ? "text-emerald-300" : "text-rose-300") + '">' + (ok ? "✔ صحيحة" : part ? "◐ جزئية" : "✘ خاطئة") + ' — ' + toArabicDigits(x.d.mark || 0) + ' / ' + toArabicDigits(x.d.maxMark || 0) + '</span></div>' +
+            '<div class="text-white font-bold leading-loose">' + mbkStuQText(x.d.question) + '</div>' +
+            '<div class="text-slate-300">إجابتك: <b class="text-amber-300">' + mbkEsc(x.d.studentAnswer || "لم يُجب") + '</b></div>' +
+            (ok ? "" : '<div class="text-slate-300">الإجابة الصحيحة: <b class="text-emerald-300">' + mbkEsc(x.d.correctAnswer || "") + '</b></div>') +
+            (x.g ? '<div class="text-sky-200 text-xs">💡 إرشاد: ' + mbkEsc(x.g) + '</div>' : "") + '</div>';
+    }).join("") + '</div>';
+}
+function mbkStuResultApply() {
+    const ban = mbk$("mockexam-locked-banner"); if (!ban) return;
+    let box = mbk$("mbk-stu-result");
+    const sub = mbkStuLocked();
+    if (!sub) { if (box) box.classList.add("hidden"); return; }
+    if (!box) { box = document.createElement("div"); box.id = "mbk-stu-result"; ban.insertAdjacentElement("beforebegin", box); }
+    ban.classList.add("hidden");
+    const max = Number(sub.maxScore) || 40, sc = Number(sub.score) || 0, pct = 100 * sc / max, b = mbkBand(pct);
+    box.className = "bg-gradient-to-br from-emerald-950/70 to-[#0b1120] border-2 border-emerald-500/50 rounded-2xl p-5 space-y-4";
+    box.innerHTML = '<div class="text-center space-y-2"><div class="text-4xl">🌟</div><h3 class="text-xl font-black text-emerald-300">تم إنجاز الاختبار</h3>' +
+        '<div class="text-sm text-slate-200">شكرًا لك يا <b class="text-amber-300">' + mbkEsc(appSettings.currentStudentName || "") + '</b> على جهدك وإنجازك. تم رصد درجتك لدى معلمك.</div>' +
+        '<div class="inline-flex items-center gap-4 bg-slate-900/90 border border-emerald-400/50 rounded-2xl px-6 py-3"><div><span class="text-[10px] text-slate-400 block">درجتك</span><span class="text-2xl font-black text-amber-400">' + toArabicDigits(sc) + ' / ' + toArabicDigits(max) + '</span></div>' +
+        '<div><span class="text-[10px] text-slate-400 block">النسبة</span><span class="text-2xl font-black text-sky-300">' + toArabicDigits(Math.round(pct * 10) / 10) + '٪</span></div></div>' +
+        '<div><span class="px-3 py-1 rounded-full ' + b.cls + ' text-xs font-black">' + b.t + '</span></div>' +
+        '<div><button onclick="mbkStuPrint()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-4 py-2 rounded-xl text-xs shadow">🖨️ طباعة بطاقة النتيجة</button></div></div>' + mbkStuReviewHtml(sub);
+}
+function mbkStuPrint() {
+    const sub = mbkStuLocked(); if (!sub) return;
+    const max = Number(sub.maxScore) || 40, sc = Number(sub.score) || 0, pct = 100 * sc / max, row = (k, v) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>';
+    mbkPrintHtml("بطاقة نتيجة", '<h1>منصة مباركي التفاعلية للرياضيات — بطاقة نتيجة</h1><div class="meta">' + mbkEsc(sub.activityTitle || "") + '</div><table class="kv">' + row("الطالب", mbkEsc(sub.studentName || appSettings.currentStudentName || "")) + row("الشعبة", mbkEsc(sub.className || "")) +
+        row("الدرجة", toArabicDigits(sc) + " / " + toArabicDigits(max)) + row("النسبة", toArabicDigits(Math.round(pct * 10) / 10) + "٪") + row("التقدير", mbkEsc(mbkBand(pct).t)) + row("التاريخ", mbkEsc(sub.date || "")) + '</table><p>شكرًا لك على جهدك وإنجازك.</p>');
+}
+(function () {
+    const chk = window.checkStudentMockExamLockStatus;
+    window.checkStudentMockExamLockStatus = function () { const r = chk.apply(this, arguments); try { mbkStuResultApply(); } catch (e) { console.warn(e); } return r; };
+    const rq = window.renderMockExamQuestions;
+    window.renderMockExamQuestions = function () { const r = rq.apply(this, arguments); try { if (mbkStuLocked()) { const c = mbk$("mockexam-questions-container"); if (c) c.innerHTML = ""; } } catch (e) {} return r; };
+})();
+
+/* ---- مفتاح إتاحة التصحيح على بطاقة الجلسة ---- */
+const MBK_REV = [["off", "مغلق"], ["wrong", "أخطائي فقط"], ["all", "كل الأسئلة"]];
+async function mbkSetReview(code, mode) {
+    const c = (MBKS.codes || {})[code]; if (!c) return;
+    if (!(appSettings.currentRole === "owner" || c.createdBy === appSettings.currentMemberId)) { showToast("⛔ هذه الجلسة ليست لك", "error"); return; }
+    await mbkSessSet(code, { review: mode });
+    c.review = mode;
+    try { mbkSessRender(); } catch (e) {} try { mbksRenderCodes(); } catch (e) {}
+    showToast("✅ إتاحة التصحيح للطلاب: " + (MBK_REV.find(x => x[0] === mode) || [0, mode])[1], "success");
+}
+(function () {
+    const f = window.mbkSessCardHtml;
+    window.mbkSessCardHtml = function (c) {
+        const h = f.apply(this, arguments), cur = c.review || "off";
+        const rev = '<div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px]"><span class="text-slate-400 font-black">إتاحة التصحيح للطلاب:</span>' + MBK_REV.map(x => '<button onclick="mbkSetReview(\'' + c.code + '\',\'' + x[0] + '\')" class="px-2.5 py-1 rounded-lg border font-black ' + (cur === x[0] ? "bg-emerald-600 text-white border-emerald-400/50" : "bg-[#0b1120] text-slate-300 border-slate-700") + '">' + x[1] + '</button>').join("") + '</div>';
+        const i = h.lastIndexOf("</div>");
+        return i < 0 ? h : h.slice(0, i) + rev + h.slice(i);
+    };
+})();
+
+/* ---- طلب الاطلاع بموافقة المعلم ---- */
+var MBKDIR = {};
+var MBKAR = { mine: {}, forMe: {}, un: [], pend: -1, started: false, av: { period: "all", tid: "" } };
+async function mbkDirSync() {
+    if (appSettings.currentRole !== "owner" || !window.fbx || !Object.keys(membersCache || {}).length || MBKAR.syncing) return;
+    MBKAR.syncing = true;
+    try {
+        if (!(await mbkWaitCloud())) return;
+        const fx = window.fbx, snap = await fx.getDocs(fx.collection(fx.db, "mbk_directory")), have = {};
+        snap.forEach(d => { have[d.id] = d.data(); });
+        for (const id of Object.keys(membersCache)) {
+            const m = membersCache[id], want = { name: m.name, role: m.role, status: m.status || "active" }, h = have[id];
+            if (!h || h.name !== want.name || h.role !== want.role || h.status !== want.status) await fx.setDoc(fx.doc(fx.db, "mbk_directory", id), want);
+        }
+        for (const id of Object.keys(have)) if (!membersCache[id]) await fx.deleteDoc(fx.doc(fx.db, "mbk_directory", id));
+    } catch (e) { console.warn("dir", e); } finally { MBKAR.syncing = false; }
+}
+(function () {
+    const rr = window.renderMembersTable;
+    window.renderMembersTable = function () {
+        const r = rr.apply(this, arguments);
+        if (appSettings.currentRole === "owner") { clearTimeout(MBKAR.dt); MBKAR.dt = setTimeout(() => { try { mbkDirSync(); } catch (e) {} }, 1200); }
+        return r;
+    };
+})();
+function mbkARId(a, b) { return "AR_" + a + "_" + b; }
+function mbkARStart() {
+    const role = appSettings.currentRole, me = appSettings.currentMemberId;
+    if (!me || !window.fbx || MBKAR.started || (role !== "supervisor" && role !== "teacher")) return;
+    MBKAR.started = true;
+    mbkWaitCloud().then(ok => {
+        if (!ok || !MBKAR.started) return;
+        const fx = window.fbx, col = fx.collection(fx.db, "mbk_access_requests");
+        if (role === "supervisor") {
+            MBKAR.un.push(fx.onSnapshot(fx.collection(fx.db, "mbk_directory"), s => { const d = {}; s.forEach(x => { d[x.id] = x.data(); }); MBKDIR = d; mbkAccessRender(); }, e => console.warn("dir", e)));
+            MBKAR.un.push(fx.onSnapshot(fx.query(col, fx.where("requesterId", "==", me)), s => { const m = {}; s.forEach(x => { const v = x.data(); m[v.targetId] = Object.assign({ id: x.id }, v); }); MBKAR.mine = m; mbkAccessRender(); mbkARCheckOpen(); }, e => console.warn("ar", e)));
+        } else {
+            MBKAR.un.push(fx.onSnapshot(fx.query(col, fx.where("targetId", "==", me)), s => {
+                const m = {}; s.forEach(x => { m[x.id] = Object.assign({ id: x.id }, x.data()); }); MBKAR.forMe = m;
+                const pend = Object.values(m).filter(v => v.status === "pending").length;
+                if (MBKAR.pend >= 0 && pend > MBKAR.pend) showToast("📩 طلب جديد للاطلاع على أعمالك من " + (Object.values(m).find(v => v.status === "pending") || {}).requesterName, "info");
+                MBKAR.pend = pend; mbkAccessRender();
+            }, e => console.warn("ar", e)));
+        }
+    });
+}
+function mbkARStop() { MBKAR.un.forEach(u => { try { u(); } catch (e) {} }); MBKAR.un = []; MBKAR.started = false; MBKAR.mine = {}; MBKAR.forMe = {}; MBKAR.pend = -1; MBKDIR = {}; mbk$("mbk-access")?.remove(); mbk$("mbk-av-ov")?.remove(); }
+async function mbkARRequest(tid) {
+    if (appSettings.currentRole !== "supervisor") return;
+    const t = MBKDIR[tid]; if (!t || t.role !== "teacher") return;
+    const me = appSettings.currentMemberId;
+    try { await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_access_requests", mbkARId(me, tid)), { requesterId: me, requesterName: appSettings.currentUserName || "", targetId: tid, targetName: t.name, status: "pending", createdAt: Date.now(), updatedAt: Date.now() }); showToast("📨 أُرسل الطلب إلى " + t.name + " وبانتظار موافقته", "success"); }
+    catch (e) { showToast("❌ تعذر إرسال الطلب", "error"); }
+}
+async function mbkARCancel(tid) {
+    if (appSettings.currentRole !== "supervisor") return;
+    try { await window.fbx.deleteDoc(window.fbx.doc(window.fbx.db, "mbk_access_requests", mbkARId(appSettings.currentMemberId, tid))); showToast("تم إلغاء الطلب", "info"); } catch (e) { showToast("❌ تعذر الإلغاء", "error"); }
+}
+async function mbkARDecide(rid, status) {
+    const r = MBKAR.forMe[rid]; if (!r || r.targetId !== appSettings.currentMemberId) return;
+    try { await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_access_requests", rid), { status, updatedAt: Date.now() }, { merge: true }); showToast(status === "approved" ? "✅ تمت الموافقة" : status === "revoked" ? "⛔ سُحب الإذن" : "تم الرفض", "success"); }
+    catch (e) { showToast("❌ تعذر التنفيذ", "error"); }
+}
+function mbkAccessRender() {
+    const role = appSettings.currentRole; if (role !== "supervisor" && role !== "teacher") return;
+    const rep = mbk$("view-reports"); if (!rep) return;
+    let box = mbk$("mbk-access");
+    if (!box) { box = document.createElement("div"); box.id = "mbk-access"; box.className = "mb-4 hidden"; const a = mbk$("mbk-mywork"); if (a) a.insertAdjacentElement("afterend", box); else rep.insertBefore(box, rep.firstChild); }
+    const btn = (fn, t, cl) => '<button onclick="' + fn + '" class="' + cl + ' text-white font-bold px-3 py-1 rounded-lg text-[11px]">' + t + '</button>';
+    if (role === "teacher") {
+        const list = Object.values(MBKAR.forMe).filter(v => v.status === "pending" || v.status === "approved");
+        if (!list.length) { box.classList.add("hidden"); return; }
+        box.classList.remove("hidden");
+        box.innerHTML = '<div class="bg-[#0b1120] border border-indigo-500/30 rounded-2xl p-4 space-y-2"><div class="text-base font-black text-indigo-300">📩 طلبات الاطلاع على أعمالك</div>' + list.map(v => '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200 border-t border-slate-800 pt-2"><span>' +
+            (v.status === "pending" ? '<b class="text-amber-300">' + mbkEsc(v.requesterName) + '</b> يطلب الاطلاع على أعمالك ووثائق التحليل' : '<b class="text-emerald-300">' + mbkEsc(v.requesterName) + '</b> مسموح له الاطلاع على أعمالك ووثائق التحليل') + '</span><span class="flex gap-2">' +
+            (v.status === "pending" ? btn("mbkARDecide('" + v.id + "','approved')", "✅ موافقة", "bg-emerald-600 hover:bg-emerald-700") + btn("mbkARDecide('" + v.id + "','rejected')", "❌ رفض", "bg-rose-700 hover:bg-rose-800") : btn("mbkARDecide('" + v.id + "','revoked')", "⛔ سحب الإذن", "bg-amber-600 hover:bg-amber-700")) + '</span></div>').join("") + '</div>';
+        return;
+    }
+    const teachers = Object.keys(MBKDIR).filter(id => MBKDIR[id] && MBKDIR[id].role === "teacher" && id !== appSettings.currentMemberId).sort((a, b) => String(MBKDIR[a].name).localeCompare(String(MBKDIR[b].name), "ar"));
+    if (!teachers.length) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    box.innerHTML = '<div class="bg-[#0b1120] border border-indigo-500/30 rounded-2xl p-4 space-y-2"><div class="text-base font-black text-indigo-300">👁 الاطلاع على أعمال المعلمين</div><p class="text-[11px] text-slate-400">عند طلب الاطلاع يصل المعلمَ إشعار عند أول دخول له، ويرسل لك كل أعماله.</p>' + teachers.map(id => {
+        const r = MBKAR.mine[id], st = r ? r.status : "", name = mbkEsc(MBKDIR[id].name);
+        let state, act;
+        if (st === "approved") { state = '<span class="text-emerald-300 font-black">✅ مسموح</span>'; act = btn("mbkARView('" + id + "')", "👁 عرض الأعمال", "bg-indigo-700 hover:bg-indigo-800"); }
+        else if (st === "pending") { state = '<span class="text-amber-300 font-black">⏳ بانتظار الموافقة</span>'; act = btn("mbkARCancel('" + id + "')", "إلغاء الطلب", "bg-slate-700 hover:bg-slate-600"); }
+        else { state = st === "rejected" ? '<span class="text-rose-300 font-black">❌ رُفض الطلب</span>' : st === "revoked" ? '<span class="text-rose-300 font-black">🚫 سُحب الإذن</span>' : '<span class="text-slate-500">—</span>'; act = btn("mbkARRequest('" + id + "')", "📨 طلب الاطلاع", "bg-sky-700 hover:bg-sky-800"); }
+        return '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200 border-t border-slate-800 pt-2"><span class="font-black text-white">' + name + '</span><span class="flex items-center gap-3">' + state + act + '</span></div>';
+    }).join("") + '</div>';
+}
+function mbkARView(tid) {
+    const r = MBKAR.mine[tid];
+    if (appSettings.currentRole !== "supervisor" || !r || r.status !== "approved") { showToast("⛔ لا يوجد إذن بالاطلاع", "error"); return; }
+    MBKAR.av.tid = tid;
+    const saved = MBKMON.period; MBKMON.period = MBKAR.av.period;
+    let h = mbkWorksHtml(tid, false); MBKMON.period = saved;
+    h = h.replace(/onchange="MBKMON\.period=this\.value;mbkMonDetail\('[^']*',true\)"/, 'onchange="MBKAR.av.period=this.value;mbkARView(\'' + tid + '\')"');
+    let ov = mbk$("mbk-av-ov"); if (ov) ov.remove();
+    ov = document.createElement("div"); ov.id = "mbk-av-ov"; ov.className = "no-print";
+    ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.92);display:flex;flex-direction:column;padding:12px";
+    ov.innerHTML = '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px"><button onclick="document.getElementById(\'mbk-av-ov\').remove()" class="bg-slate-700 text-white font-black px-4 py-2 rounded-xl text-sm">✕ إغلاق</button></div><div style="flex:1;overflow:auto" class="bg-[#0b1120] border border-indigo-500/30 rounded-2xl p-4"><div class="text-base font-black text-indigo-300 mb-2">👁 أعمال الأستاذ ' + mbkEsc((MBKDIR[tid] || {}).name || r.targetName || "") + '</div><div class="grid grid-cols-1 gap-2 text-xs text-slate-200">' + h + '</div></div>';
+    document.body.appendChild(ov);
+}
+function mbkARCheckOpen() {
+    const ov = mbk$("mbk-av-ov"); if (!ov) return;
+    const r = MBKAR.mine[MBKAR.av.tid];
+    if (!r || r.status !== "approved") { ov.remove(); showToast("⛔ سحب المعلم إذن الاطلاع", "warning"); }
+}
+(function () {
+    const ra = window.mbkApplyRoleUI;
+    window.mbkApplyRoleUI = function () { const r = ra.apply(this, arguments); try { mbkARStart(); } catch (e) { console.warn(e); } return r; };
+    const lo = window.logoutCurrentUser;
+    window.logoutCurrentUser = async function () { try { mbkARStop(); } catch (e) {} return lo.apply(this, arguments); };
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) { const r = sw.apply(this, arguments); try { if (t === "reports") mbkAccessRender(); } catch (e) {} return r; };
+})();
+
+</script>
+<script>
+/* ===== v21 — مدير المنصة في قائمة الطلب + إحصاء مدير المدرسة + طلب وموافقة لمدير المدرسة ===== */
+function mbkARReqRole(r) { return r === "supervisor" || r === "principal"; }
+function mbkARTgtRole(r) { return r === "teacher" || r === "supervisor" || r === "owner"; }
+function mbkARPeople() {
+    const d = {}; Object.keys(MBKDIR || {}).forEach(id => { d[id] = MBKDIR[id]; });
+    if (appSettings.currentRole === "principal") Object.keys(membersCache || {}).forEach(id => { const m = membersCache[id]; if (m) d[id] = { name: m.name, role: m.role, status: m.status || "active" }; });
+    return d;
+}
+function mbkARTargets() {
+    const role = appSettings.currentRole, me = appSettings.currentMemberId, ppl = mbkARPeople();
+    const ok = role === "principal" ? ["teacher", "supervisor", "owner"] : role === "supervisor" ? ["teacher", "owner"] : [];
+    return Object.keys(ppl).filter(id => id !== me && ppl[id] && ok.indexOf(ppl[id].role) >= 0).sort((a, b) => String(ppl[a].name).localeCompare(String(ppl[b].name), "ar"));
+}
+function mbkARStart() {
+    const role = appSettings.currentRole, me = appSettings.currentMemberId;
+    const isReq = mbkARReqRole(role), isTgt = mbkARTgtRole(role);
+    if (!me || !window.fbx || MBKAR.started || (!isReq && !isTgt)) return;
+    MBKAR.started = true;
+    mbkWaitCloud().then(ok => {
+        if (!ok || !MBKAR.started) return;
+        const fx = window.fbx, col = fx.collection(fx.db, "mbk_access_requests");
+        if (isReq) {
+            MBKAR.un.push(fx.onSnapshot(fx.collection(fx.db, "mbk_directory"), s => { const d = {}; s.forEach(x => { d[x.id] = x.data(); }); MBKDIR = d; mbkAccessRender(); }, e => console.warn("dir", e)));
+            MBKAR.un.push(fx.onSnapshot(fx.query(col, fx.where("requesterId", "==", me)), s => { const m = {}; s.forEach(x => { const v = x.data(); m[v.targetId] = Object.assign({ id: x.id }, v); }); MBKAR.mine = m; mbkAccessRender(); mbkARCheckOpen(); }, e => console.warn("ar", e)));
+        }
+        if (isTgt) {
+            MBKAR.un.push(fx.onSnapshot(fx.query(col, fx.where("targetId", "==", me)), s => {
+                const m = {}; s.forEach(x => { m[x.id] = Object.assign({ id: x.id }, x.data()); }); MBKAR.forMe = m;
+                const pl = Object.values(m).filter(v => v.status === "pending"), pend = pl.length;
+                if (MBKAR.pend === -1 && pend > 0) showToast("📩 لديك " + toArabicDigits(pend) + " طلب اطلاع على أعمالك بانتظار ردك — تجده في تبويب «التقارير»", "info");
+                else if (MBKAR.pend >= 0 && pend > MBKAR.pend) showToast("📩 طلب جديد للاطلاع على أعمالك من " + (pl[0] || {}).requesterName, "info");
+                MBKAR.pend = pend; mbkAccessRender();
+            }, e => console.warn("ar", e)));
+        }
+    });
+}
+function mbkARStop() {
+    MBKAR.un.forEach(u => { try { u(); } catch (e) {} }); MBKAR.un = []; MBKAR.started = false; MBKAR.mine = {}; MBKAR.forMe = {}; MBKAR.pend = -1; MBKDIR = {};
+    ["mbk-access", "mbk-access-in", "mbk-pstats", "mbk-av-ov", "mbk-pl-ov"].forEach(i => mbk$(i)?.remove());
+}
+async function mbkARRequest(tid) {
+    if (!mbkARReqRole(appSettings.currentRole)) return;
+    if (mbkARTargets().indexOf(tid) < 0) return;
+    const t = mbkARPeople()[tid], me = appSettings.currentMemberId;
+    try { await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_access_requests", mbkARId(me, tid)), { requesterId: me, requesterName: appSettings.currentUserName || "", targetId: tid, targetName: t.name, status: "pending", createdAt: Date.now(), updatedAt: Date.now() }); showToast("📨 أُرسل الطلب إلى " + t.name + " وبانتظار موافقته", "success"); }
+    catch (e) { showToast("❌ تعذر إرسال الطلب", "error"); }
+}
+async function mbkARCancel(tid) {
+    if (!mbkARReqRole(appSettings.currentRole)) return;
+    try { await window.fbx.deleteDoc(window.fbx.doc(window.fbx.db, "mbk_access_requests", mbkARId(appSettings.currentMemberId, tid))); showToast("تم إلغاء الطلب", "info"); } catch (e) { showToast("❌ تعذر الإلغاء", "error"); }
+}
+function mbkARBox(id, anchors, parentId) {
+    let box = mbk$(id); if (box) return box;
+    box = document.createElement("div"); box.id = id; box.className = "mb-4 hidden";
+    for (const a of anchors) { const el = mbk$(a); if (el) { el.insertAdjacentElement("afterend", box); return box; } }
+    const p = mbk$(parentId); if (!p) return null; p.insertBefore(box, p.firstChild); return box;
+}
+function mbkAccessRender() {
+    const role = appSettings.currentRole;
+    if (mbkARReqRole(role)) mbkAccessReqRender(role);
+    if (mbkARTgtRole(role)) mbkAccessInRender(role);
+}
+function mbkABtn(fn, t, cl) { return '<button onclick="' + fn + '" class="' + cl + ' text-white font-bold px-3 py-1 rounded-lg text-[11px]">' + t + '</button>'; }
+function mbkAccessInRender(role) {
+    const box = mbkARBox("mbk-access-in", ["mbk-access", "mbk-mywork"], "view-reports"); if (!box) return;
+    const list = Object.values(MBKAR.forMe).filter(v => v.status === "pending" || v.status === "approved");
+    if (!list.length) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    box.innerHTML = '<div class="bg-[#0b1120] border border-indigo-500/30 rounded-2xl p-4 space-y-2"><div class="text-base font-black text-indigo-300">📩 طلبات الاطلاع على أعمالك</div>' + list.map(v => '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200 border-t border-slate-800 pt-2"><span>' +
+        (v.status === "pending" ? '<b class="text-amber-300">' + mbkEsc(v.requesterName) + '</b> يطلب الاطلاع على أعمالك ووثائق التحليل' : '<b class="text-emerald-300">' + mbkEsc(v.requesterName) + '</b> مسموح له الاطلاع على أعمالك ووثائق التحليل') + '</span><span class="flex gap-2">' +
+        (v.status === "pending" ? mbkABtn("mbkARDecide('" + v.id + "','approved')", "✅ موافقة", "bg-emerald-600 hover:bg-emerald-700") + mbkABtn("mbkARDecide('" + v.id + "','rejected')", "❌ رفض", "bg-rose-700 hover:bg-rose-800") : mbkABtn("mbkARDecide('" + v.id + "','revoked')", "⛔ سحب الإذن", "bg-amber-600 hover:bg-amber-700")) + '</span></div>').join("") + '</div>';
+}
+function mbkAccessReqRender(role) {
+    const P = role === "principal";
+    const box = P ? mbkARBox("mbk-access", ["mbk-pstats", "mbk-monitor-card"], "view-members") : mbkARBox("mbk-access", ["mbk-mywork"], "view-reports"); if (!box) return;
+    const ppl = mbkARPeople(), ids = mbkARTargets();
+    if (!ids.length) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    const RL = { owner: "مدير المنصة", supervisor: "المعلم الأول", teacher: "" };
+    box.innerHTML = '<div class="bg-[#0b1120] border border-indigo-500/30 rounded-2xl p-4 space-y-2"><div class="text-base font-black text-indigo-300">👁 الاطلاع على ' + (P ? "الأعمال المفصلة للمعلمين" : "أعمال المعلمين") + '</div><p class="text-[11px] text-slate-400">عند طلب الاطلاع يصل المعلمَ إشعار عند أول دخول له، ويرسل لك كل أعماله.</p>' + ids.map(id => {
+        const r = MBKAR.mine[id], st = r ? r.status : "", name = mbkEsc(ppl[id].name), rl = RL[ppl[id].role] ? ' <span class="text-[10px] text-slate-400 font-bold">(' + RL[ppl[id].role] + ')</span>' : "";
+        let state, act;
+        if (st === "approved") { state = '<span class="text-emerald-300 font-black">✅ مسموح</span>'; act = mbkABtn("mbkARView('" + id + "')", "👁 عرض الأعمال", "bg-indigo-700 hover:bg-indigo-800"); }
+        else if (st === "pending") { state = '<span class="text-amber-300 font-black">⏳ بانتظار الموافقة</span>'; act = mbkABtn("mbkARCancel('" + id + "')", "إلغاء الطلب", "bg-slate-700 hover:bg-slate-600"); }
+        else { state = st === "rejected" ? '<span class="text-rose-300 font-black">❌ رُفض الطلب</span>' : st === "revoked" ? '<span class="text-rose-300 font-black">🚫 سُحب الإذن</span>' : '<span class="text-slate-500">—</span>'; act = mbkABtn("mbkARRequest('" + id + "')", "📨 طلب الاطلاع", "bg-sky-700 hover:bg-sky-800"); }
+        const lst = P ? mbkABtn("mbkPList('" + id + "')", "📋 قائمة الأعمال", "bg-slate-700 hover:bg-slate-600") : "";
+        return '<div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200 border-t border-slate-800 pt-2"><span class="font-black text-white">' + name + rl + '</span><span class="flex flex-wrap items-center gap-2">' + state + lst + act + '</span></div>';
+    }).join("") + '</div>';
+}
+function mbkARView(tid) {
+    const r = MBKAR.mine[tid];
+    if (!mbkARReqRole(appSettings.currentRole) || !r || r.status !== "approved") { showToast("⛔ لا يوجد إذن بالاطلاع", "error"); return; }
+    MBKAR.av.tid = tid;
+    const saved = MBKMON.period; MBKMON.period = MBKAR.av.period;
+    let h = mbkWorksHtml(tid, false); MBKMON.period = saved;
+    h = h.replace(/onchange="MBKMON\.period=this\.value;mbkMonDetail\('[^']*',true\)"/, 'onchange="MBKAR.av.period=this.value;mbkARView(\'' + tid + '\')"');
+    let ov = mbk$("mbk-av-ov"); if (ov) ov.remove();
+    ov = document.createElement("div"); ov.id = "mbk-av-ov"; ov.className = "no-print";
+    ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.92);display:flex;flex-direction:column;padding:12px";
+    ov.innerHTML = '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px"><button onclick="document.getElementById(\'mbk-av-ov\').remove()" class="bg-slate-700 text-white font-black px-4 py-2 rounded-xl text-sm">✕ إغلاق</button></div><div style="flex:1;overflow:auto" class="bg-[#0b1120] border border-indigo-500/30 rounded-2xl p-4"><div class="text-base font-black text-indigo-300 mb-2">👁 أعمال الأستاذ ' + mbkEsc((mbkARPeople()[tid] || {}).name || r.targetName || "") + '</div><div class="grid grid-cols-1 gap-2 text-xs text-slate-200">' + h + '</div></div>';
+    document.body.appendChild(ov);
+}
+
+/* ---- مدير المدرسة: الإحصاء المجمّع وقائمة الأعمال (بلا أسماء طلاب ولا درجات فردية) ---- */
+function mbkAggStats(id) {
+    const recs = (resultsData || []).concat(plansData || []).filter(r => r && !r.support && mbkRecWho(r, id));
+    let sum = 0, max = 0, n = 0; const bands = {};
+    recs.forEach(r => { const s = Number(r.score) || 0, m = Number(r.maxScore) || 0; if (!m) return; sum += s; max += m; n++; const t = mbkBand(100 * s / m).t; bands[t] = (bands[t] || 0) + 1; });
+    const w = mbkWorks(id, "all");
+    return { sessions: w.total, cnt: w.cnt, n, avg: max ? 100 * sum / max : null, bands };
+}
+function mbkBandShort(t) { return String(t).replace("دون الإتقان — خطة علاجية", "دون الإتقان").replace("إتقان ", "").replace(" — الدرجة الكاملة", " (كاملة)"); }
+function mbkBandsText(bands) { return MBK_BANDS.filter(b => bands[b.t]).map(b => mbkBandShort(b.t) + " " + toArabicDigits(bands[b.t])).join(" • ") || "—"; }
+function mbkPStatsRows() { return mbkPrincipalRows().map(r => Object.assign({ id: r.id, name: r.name }, mbkAggStats(r.id))); }
+function mbkPStatsTable(rows, forPrint) {
+    const head = ["المعلم", "الجلسات", "اختبارات", "أنشطة", "علاجية", "إثرائية", "عدد النتائج", "متوسط النتائج", "توزيع التقديرات"];
+    const num = v => toArabicDigits(v), avg = a => a == null ? "—" : num(Math.round(a * 10) / 10) + "٪";
+    const body = rows.map(r => '<tr' + (forPrint ? "" : ' class="border-b border-slate-800"') + '><td>' + mbkEsc(r.name) + '</td><td>' + num(r.sessions) + '</td><td>' + num(r.cnt.test) + '</td><td>' + num(r.cnt.activity) + '</td><td>' + num(r.cnt.remedial) + '</td><td>' + num(r.cnt.enrich) + '</td><td>' + num(r.n) + '</td><td>' + avg(r.avg) + '</td><td>' + mbkEsc(mbkBandsText(r.bands)) + '</td></tr>').join("") || '<tr><td colspan="9">لا يوجد معلمون</td></tr>';
+    return '<table' + (forPrint ? "" : ' class="w-full text-right text-xs"') + '><thead' + (forPrint ? "" : ' class="text-slate-400 border-b border-slate-700"') + '><tr>' + head.map(h => '<th' + (forPrint ? "" : ' class="py-2 px-2"') + '>' + h + '</th>').join("") + '</tr></thead><tbody>' + (forPrint ? body : body.replace(/<td>/g, '<td class="py-2 px-2 text-slate-200">')) + '</tbody></table>';
+}
+function mbkPStatsRender() {
+    if (appSettings.currentRole !== "principal") return;
+    const mc = mbk$("mbk-monitor-card"); if (!mc) return;
+    let box = mbk$("mbk-pstats");
+    if (!box) { box = document.createElement("div"); box.id = "mbk-pstats"; box.className = "mb-4"; mc.insertAdjacentElement("afterend", box); }
+    box.innerHTML = '<div class="bg-[#0b1120] border border-emerald-500/30 rounded-2xl p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-base font-black text-emerald-300">📈 الإحصاء المجمّع للمعلمين</div><button onclick="mbkPrintPStats()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-3 py-1.5 rounded-lg text-xs">🖨️ طباعة الإحصاء</button></div><p class="text-[11px] text-slate-400">أرقام مجمّعة لكل معلم دون أسماء الطلاب ودرجاتهم الفردية. وللاطلاع على الأعمال المفصلة استخدم بطاقة الطلب أدناه.</p><div class="overflow-x-auto">' + mbkPStatsTable(mbkPStatsRows(), false) + '</div></div>';
+}
+function mbkPrintPStats() {
+    if (appSettings.currentRole !== "principal") return;
+    mbkPrintHtml("الإحصاء المجمّع للمعلمين", mbkPrintHead("الإحصاء المجمّع للمعلمين") + mbkPStatsTable(mbkPStatsRows(), true));
+}
+function mbkPList(id) {
+    if (appSettings.currentRole !== "principal") return;
+    const w = mbkWorks(id, "all"), nm = (mbkARPeople()[id] || {}).name || "";
+    const rows = w.list.map(t => '<tr class="border-b border-slate-800"><td class="py-1.5 px-2">' + mbkEsc(MBK_KIND_LABEL[t.kind] || "") + '</td><td class="py-1.5 px-2">' + mbkEsc(t.name) + '</td><td class="py-1.5 px-2">' + mbkEsc(t.cls) + '</td><td class="py-1.5 px-2">' + mbkEsc(t.ts ? fmtMemberDate(t.ts) : "—") + '</td></tr>').join("") || '<tr><td colspan="4" class="py-3 text-center text-slate-500">لا توجد أعمال منفذة</td></tr>';
+    mbk$("mbk-pl-ov")?.remove();
+    const ov = document.createElement("div"); ov.id = "mbk-pl-ov"; ov.className = "no-print";
+    ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.92);display:flex;flex-direction:column;padding:12px";
+    ov.innerHTML = '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px"><button onclick="document.getElementById(\'mbk-pl-ov\').remove()" class="bg-slate-700 text-white font-black px-4 py-2 rounded-xl text-sm">✕ إغلاق</button></div><div style="flex:1;overflow:auto" class="bg-[#0b1120] border border-emerald-500/30 rounded-2xl p-4"><div class="text-base font-black text-emerald-300 mb-2">📋 الأعمال المنفذة — ' + mbkEsc(nm) + '</div><table class="w-full text-right text-xs text-slate-200"><thead class="text-slate-400 border-b border-slate-700"><tr><th class="py-1.5 px-2">النوع</th><th class="py-1.5 px-2">المهمة</th><th class="py-1.5 px-2">الشعبة</th><th class="py-1.5 px-2">آخر تنفيذ</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    document.body.appendChild(ov);
+}
+(function () {
+    const rm = window.mbkRenderMonitor;
+    window.mbkRenderMonitor = function () {
+        const r = rm.apply(this, arguments);
+        try { if (appSettings.currentRole === "principal") { mbkPStatsRender(); mbkAccessRender(); } } catch (e) { console.warn(e); }
+        return r;
+    };
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) { const r = sw.apply(this, arguments); try { if (t === "reports" || t === "members") mbkAccessRender(); } catch (e) {} return r; };
+})();
+
+</script>
+<script>
+/* ===== v22 — تبويب «وثائق التحليل» ===== */
+var MBKAD = { ext: {}, loading: {}, f: { cls: "", tch: "" }, openTid: "" };
+function mbkAdMe() { return appSettings.currentMemberId; }
+function mbkAdSessions(codesObj, pred) {
+    return Object.keys(codesObj || {}).map(k => codesObj[k]).filter(c => c && c.code && c.type !== "support" && c.model && pred(c)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+function mbkAdStudents(code) {
+    const s = {};
+    (resultsData || []).forEach(r => { if (r && r.code === code && !r.support) s[r.studentName] = 1; });
+    (window.__lastSubDocs || []).forEach(d => { if (d && d.code === code && d.record && !d.record.support) s[d.record.studentName] = 1; });
+    return Object.keys(s).length;
+}
+function mbkAdCan(code) {
+    const me = mbkAdMe(), role = appSettings.currentRole;
+    const c = (MBKS.codes || {})[code];
+    if (c && (role === "owner" || c.createdBy === me)) return { c, how: "own" };
+    if (!mbkARReqRole(role)) return null;
+    let e = c; if (!e) Object.keys(MBKAD.ext).forEach(t => { if (MBKAD.ext[t] && MBKAD.ext[t][code]) e = MBKAD.ext[t][code]; });
+    if (!e) return null;
+    const r = (MBKAR.mine || {})[e.createdBy];
+    return r && r.status === "approved" ? { c: e, how: "approved", tid: e.createdBy } : null;
+}
+function mbkAdWith(code, c, fn) {
+    const had = (MBKS.codes || {})[code]; if (!had) MBKS.codes[code] = c;
+    const added = [];
+    try {
+        const have = {}; (resultsData || []).forEach(r => { if (r && r.code === code) have[r.studentName] = 1; });
+        (window.__lastSubDocs || []).forEach(d => { if (d && d.code === code && d.record && !d.record.support && !have[d.record.studentName]) { have[d.record.studentName] = 1; resultsData.push(d.record); added.push(d.record); } });
+        return fn();
+    } finally { added.forEach(r => { const i = resultsData.indexOf(r); if (i >= 0) resultsData.splice(i, 1); }); if (!had) delete MBKS.codes[code]; }
+}
+function mbkAnalysis(code) {
+    const p = mbkAdCan(code);
+    if (!p) { showToast((MBKS.codes || {})[code] ? "⛔ وثيقة التحليل لصاحب الجلسة ومدير المنصة، أو لمن وافق صاحبها على اطلاعه" : "⚠️ الجلسة غير موجودة", "error"); return; }
+    const body = mbkAdWith(code, p.c, () => mbkAnDocHtml(code)); if (!body) return;
+    window.__mbkAnBody = body; MBKAD.openTid = p.how === "approved" ? p.tid : "";
+    let ov = mbk$("mbk-an-ov"); if (ov) ov.remove();
+    ov = document.createElement("div"); ov.id = "mbk-an-ov"; ov.className = "no-print";
+    ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.92);display:flex;flex-direction:column;padding:12px";
+    const pr = p.how === "own" ? '<button onclick="mbkPrintHtml(\'وثيقة تحليل الجلسة\',window.__mbkAnBody)" class="bg-amber-400 text-slate-950 font-black px-4 py-2 rounded-xl text-sm">🖨️ طباعة</button>' : "";
+    ov.innerHTML = '<div style="display:flex;gap:8px;justify-content:center;margin-bottom:8px">' + pr + '<button onclick="document.getElementById(\'mbk-an-ov\').remove()" class="bg-slate-700 text-white font-black px-4 py-2 rounded-xl text-sm">✕ إغلاق</button></div>' +
+        '<div id="mbk-an-doc" style="flex:1;overflow:auto;background:#fff;color:#111;border-radius:12px;padding:18px;direction:rtl;font-family:Tahoma,Arial,sans-serif;font-size:13px"><style>#mbk-an-doc table{width:100%;border-collapse:collapse;margin:6px 0}#mbk-an-doc th,#mbk-an-doc td{border:1px solid #888;padding:5px 7px;text-align:right}#mbk-an-doc th{background:#eee}#mbk-an-doc h1{font-size:18px}#mbk-an-doc h2{font-size:14px;margin:14px 0 6px;border-bottom:1px solid #999}#mbk-an-doc .meta{color:#555;font-size:11px}#mbk-an-doc .kv td:first-child{width:35%;background:#f5f5f5;font-weight:bold}#mbk-an-doc .note{font-size:10px;color:#666;margin-top:12px}</style>' + body + '</div>';
+    document.body.appendChild(ov);
+}
+async function mbkAdFetch(tid) {
+    if (MBKAD.loading[tid] || !window.fbx) return;
+    MBKAD.loading[tid] = true;
+    try {
+        if (!(await mbkWaitCloud())) return;
+        const fx = window.fbx, snap = await fx.getDocs(fx.query(fx.collection(fx.db, "mbk_exam_codes"), fx.where("createdBy", "==", tid)));
+        const m = {}; snap.forEach(d => { m[d.id] = d.data(); }); MBKAD.ext[tid] = m;
+    } catch (e) { console.warn("adfetch", e); MBKAD.ext[tid] = MBKAD.ext[tid] || {}; }
+    finally { MBKAD.loading[tid] = false; mbkAdRender(); }
+}
+function mbkAdRefresh() { Object.keys(MBKAD.ext).forEach(t => { delete MBKAD.ext[t]; }); mbkAdRender(); }
+function mbkAdSet(k, v) { MBKAD.f[k] = v; mbkAdRender(); }
+function mbkAdTable(rows) {
+    if (!rows.length) return '<div class="text-xs text-slate-500 text-center py-5">لا توجد جلسات</div>';
+    const ar = toArabicDigits;
+    return '<div class="overflow-x-auto"><table class="w-full text-right text-xs"><thead class="text-slate-400 border-b border-slate-700"><tr>' + ["الجلسة", "الرمز", "الشعبة", "الأستاذ", "التاريخ", "المشاركون", "الحالة", ""].map(h => '<th class="py-2 px-2">' + h + '</th>').join("") + '</tr></thead><tbody>' +
+        rows.map(c => {
+            const nm = (c.model && (c.model.bankName || c.model.title)) || "—", n = mbkAdStudents(c.code), tot = (c.students || []).length;
+            return '<tr class="border-b border-slate-800 text-slate-200"><td class="py-2 px-2 font-black text-white">' + mbkEsc((MBK_KIND_LABEL[c.kind] ? MBK_KIND_LABEL[c.kind] + ": " : "") + nm) + '</td><td class="py-2 px-2 font-mono">' + mbkEsc(c.code) + '</td><td class="py-2 px-2">' + mbkEsc(c.className || "") + '</td><td class="py-2 px-2">' + mbkEsc(c.teacherName || "") + '</td><td class="py-2 px-2">' + mbkEsc(c.createdAt ? fmtMemberDate(c.createdAt) : "—") + '</td><td class="py-2 px-2">' + ar(n) + " من " + ar(tot) + '</td><td class="py-2 px-2">' + (c.active ? '<span class="text-emerald-300 font-black">🟢 متاحة</span>' : '<span class="text-slate-400">🔴 غير متاحة</span>') + '</td><td class="py-2 px-2"><button onclick="mbkAnalysis(\'' + mbkEsc(c.code) + '\')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-3 py-1 rounded-lg text-[11px]">📄 عرض الوثيقة</button></td></tr>';
+        }).join("") + '</tbody></table></div>';
+}
+function mbkAdRender() {
+    const view = mbk$("view-andocs"); if (!view) return;
+    const role = appSettings.currentRole, me = mbkAdMe(); if (!role || role === "student") return;
+    const owner = role === "owner", sel = (k, opts, lab) => '<select onchange="mbkAdSet(\'' + k + '\',this.value)" class="bg-[#1e293b] border border-slate-700 text-amber-300 text-[11px] font-black rounded-lg px-2 py-1"><option value="">' + lab + '</option>' + opts.map(o => '<option value="' + mbkEsc(o) + '"' + (MBKAD.f[k] === o ? " selected" : "") + '>' + mbkEsc(o) + '</option>').join("") + '</select>';
+    let html = "";
+    if (role !== "principal") {
+        let own = mbkAdSessions(MBKS.codes, c => owner || c.createdBy === me);
+        const cl = Array.from(new Set(own.map(c => c.className).filter(Boolean))).sort(), th = Array.from(new Set(own.map(c => c.teacherName).filter(Boolean))).sort();
+        if (MBKAD.f.cls) own = own.filter(c => c.className === MBKAD.f.cls);
+        if (owner && MBKAD.f.tch) own = own.filter(c => c.teacherName === MBKAD.f.tch);
+        html += '<div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-lg font-black text-indigo-300 flex items-center gap-2"><span>📊</span> ' + (owner ? "وثائق تحليل جميع الجلسات" : "وثائق تحليل جلساتي") + '</h2><span class="flex flex-wrap items-center gap-2">' + sel("cls", cl, "كل الشعب") + (owner ? sel("tch", th, "كل المعلمين") : "") + '<button onclick="mbkAdRefresh()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1 rounded-lg text-[11px]">🔄 تحديث</button></span></div><p class="text-[11px] text-slate-400">تُعدّ الوثيقة من نتائج الجلسة المحفوظة، وتظهر لأي جلسة متاحة أو غير متاحة ما دامت قائمة. الجلسة المحذوفة تختفي من القائمة.</p>' + mbkAdTable(own) + '</div>';
+    }
+    if (mbkARReqRole(role)) {
+        const appr = Object.keys(MBKAR.mine || {}).filter(t => MBKAR.mine[t] && MBKAR.mine[t].status === "approved");
+        html += '<div class="bg-[#111827] border border-indigo-500/30 rounded-2xl p-5 shadow-xl space-y-3 mt-4"><h2 class="text-lg font-black text-indigo-300 flex items-center gap-2"><span>📂</span> وثائق المعلمين المتاحة</h2>';
+        if (!appr.length) html += '<p class="text-[11px] text-slate-400">لا توجد موافقات بعد. اطلب الاطلاع من بطاقة «الاطلاع على أعمال المعلمين» ' + (role === "principal" ? 'في تبويب «المتابعة والإدارة»' : 'في تبويب «النتائج والتقارير»') + '، وعند موافقة المعلم تظهر هنا وثائق جلساته.</p>';
+        appr.forEach(t => {
+            const nm = (mbkARPeople()[t] || {}).name || MBKAR.mine[t].targetName || "";
+            if (!MBKAD.ext[t]) { mbkAdFetch(t); html += '<div class="text-xs text-slate-400">⏳ جارٍ تحميل جلسات ' + mbkEsc(nm) + '…</div>'; return; }
+            html += '<div class="space-y-2"><div class="font-black text-emerald-300 text-sm">' + mbkEsc(nm) + '</div>' + mbkAdTable(mbkAdSessions(MBKAD.ext[t], c => c.createdBy === t)) + '</div>';
+        });
+        html += '</div>';
+    }
+    view.innerHTML = html || '<div class="text-xs text-slate-500 text-center py-8">لا توجد وثائق</div>';
+}
+function mbkAdShowTab() {
+    document.querySelectorAll(".main-view").forEach(v => v.classList.add("hidden"));
+    mbk$("view-andocs")?.classList.remove("hidden");
+    document.querySelectorAll(".main-nav-btn").forEach(btn => {
+        btn.classList.remove("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-900/40", "border-emerald-400/50");
+        if (!btn.classList.contains("bg-[#151e32]")) btn.classList.add("bg-[#151e32]", "text-slate-200", "border-slate-700/80");
+    });
+    const b = mbk$("nav-btn-andocs"); if (b) { b.classList.remove("bg-[#151e32]", "text-slate-200"); b.classList.add("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-900/40", "border-emerald-400/50"); }
+    mbk$("challenge-hub-bar")?.classList.add("hidden"); mbk$("mbk-run-bar")?.classList.add("hidden");
+    window.__mbkRunner = false; window.__mbkFromLaunch = false;
+    try { mbkSessStart(); } catch (e) {}
+    mbkAdRender();
+}
+(function () {
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) {
+        if (t === "andocs" && appSettings.currentRole && appSettings.currentRole !== "student") { mbkAdShowTab(); return; }
+        return sw.apply(this, arguments);
+    };
+    const ra = window.mbkApplyRoleUI;
+    window.mbkApplyRoleUI = function () {
+        const r = ra.apply(this, arguments);
+        try { const role = appSettings.currentRole; mbk$("nav-btn-andocs")?.classList.toggle("hidden", !role || role === "student"); } catch (e) {}
+        return r;
+    };
+    const lo = window.logoutCurrentUser;
+    window.logoutCurrentUser = async function () { try { mbk$("nav-btn-andocs")?.classList.add("hidden"); mbk$("mbk-an-ov")?.remove(); MBKAD.ext = {}; MBKAD.openTid = ""; } catch (e) {} return lo.apply(this, arguments); };
+    const co = window.mbkARCheckOpen;
+    window.mbkARCheckOpen = function () {
+        co.apply(this, arguments);
+        try {
+            const ov = mbk$("mbk-an-ov");
+            if (ov && MBKAD.openTid) { const r = MBKAR.mine[MBKAD.openTid]; if (!r || r.status !== "approved") { ov.remove(); MBKAD.openTid = ""; showToast("⛔ سحب المعلم إذن الاطلاع", "warning"); } }
+            Object.keys(MBKAD.ext).forEach(t => { const r = MBKAR.mine[t]; if (!r || r.status !== "approved") delete MBKAD.ext[t]; });
+            if (mbk$("view-andocs") && !mbk$("view-andocs").classList.contains("hidden")) mbkAdRender();
+        } catch (e) {}
+    };
+    const sr = window.mbkSessRender;
+    if (sr) window.mbkSessRender = function () { const r = sr.apply(this, arguments); try { if (mbk$("view-andocs") && !mbk$("view-andocs").classList.contains("hidden")) mbkAdRender(); } catch (e) {} return r; };
+})();
+
+</script>
+<script>
+/* ===== v23 — عمود الحالة: اتصال الآن + نشاط آخر ٧ أيام ===== */
+function mbkActState(id, a) {
+    const now = Date.now(), wk = now - 7 * 864e5, on = mbkIsOnline(a);
+    let works = 0; try { works = mbkWorks(id, "7").total; } catch (e) {}
+    const logged = on || !!(a && ((a.lastLogin || 0) >= wk || (a.logins || []).some(t => t >= wk)));
+    const act = works > 0 ? "نشط — فاعل" : logged ? "نشط — غير فاعل" : "غير نشط";
+    const cls = works > 0 ? "text-emerald-300" : logged ? "text-amber-300" : "text-slate-500";
+    return { on, act, cls, works };
+}
+function mbkStatusCell(id, a, withSeen) {
+    const s = mbkActState(id, a);
+    const c = s.on ? '<span class="text-emerald-300 font-black">🟢 متصل حاليًا</span>' : '<span class="text-slate-400">⚪ غير متصل حاليًا' + (withSeen && a && a.lastSeen ? " — " + mbkEsc(fmtMemberDate(a.lastSeen)) : "") + '</span>';
+    return c + '<br><span class="text-[11px] font-black ' + s.cls + '">' + s.act + '</span>';
+}
+function mbkStatusText(id, a) { const s = mbkActState(id, a); return (s.on ? "متصل حاليًا" : "غير متصل حاليًا") + " • " + s.act; }
+function mbkMonLegend() {
+    const card = mbk$("mbk-monitor-card"); if (!card) return;
+    let d = mbk$("mbk-mon-legend");
+    if (!d) { d = document.createElement("p"); d.id = "mbk-mon-legend"; d.className = "text-[11px] text-slate-400"; const p = card.querySelector("p"); if (p) p.insertAdjacentElement("afterend", d); else card.appendChild(d); }
+    d.textContent = "النشاط يُحسب على آخر ٧ أيام: «نشط — فاعل» سجّل دخوله ونفّذ جلسات أو أعمالًا، «نشط — غير فاعل» سجّل دخوله دون أعمال منفذة، «غير نشط» لم يسجّل دخولًا.";
+}
+(function () {
+    const rm = window.mbkRenderMonitor;
+    window.mbkRenderMonitor = function () {
+        const r = rm.apply(this, arguments);
+        try {
+            const tb = mbk$("mbk-mon-tbody"); if (!tb) return r;
+            if (appSettings.currentRole === "principal") {
+                const rows = mbkPrincipalRows(), trs = tb.children;
+                rows.forEach((x, i) => { const tr = trs[i]; if (tr && tr.children[1]) tr.children[1].innerHTML = mbkStatusCell(x.id, (mbkActCache || {})[x.id] || null, false); });
+            } else {
+                tb.querySelectorAll("tr").forEach(tr => { const b = tr.querySelector('button[onclick^="mbkMonDetail"]'); if (!b || !tr.children[2]) return; const id = /'([^']+)'/.exec(b.getAttribute("onclick"))[1]; tr.children[2].innerHTML = mbkStatusCell(id, (mbkActCache || {})[id] || null, true); });
+            }
+            const sm = mbk$("mbk-mon-summary"); if (sm) sm.textContent = sm.textContent.replace(" متصل من ", " متصل حاليًا من ");
+            mbkMonLegend();
+        } catch (e) { console.warn(e); }
+        return r;
+    };
+    const md = window.mbkMonDetailHtml;
+    window.mbkMonDetailHtml = function (id) {
+        const h = md.apply(this, arguments);
+        return h.replace(/(<td>الحالة الحالية<\/td><td>)(?:متصل|غير متصل)(<\/td>)/, (m, a, b) => a + mbkStatusText(id, (mbkActCache || {})[id] || {}) + b);
+    };
+})();
+function mbkPrintMonSummary() {
+    if (appSettings.currentRole !== "principal") return;
+    const rows = mbkPrincipalRows();
+    const b = mbkPrintHead("متابعة المعلمين") + '<table><tr><th>#</th><th>الاسم</th><th>الحالة</th><th>آخر تسجيل دخول</th><th>عدد الجلسات المنفذة</th></tr>' +
+        (rows.map((r, i) => '<tr><td>' + toArabicDigits(i + 1) + '</td><td>' + mbkEsc(r.name) + '</td><td>' + mbkEsc(mbkStatusText(r.id, (mbkActCache || {})[r.id] || null)) + '</td><td>' + mbkEsc(fmtMemberDate(r.last)) + '</td><td>' + toArabicDigits(r.sessions) + '</td></tr>').join("") || '<tr><td colspan="5">لا يوجد معلمون</td></tr>') + '</table>' +
+        '<div class="meta">النشاط على آخر ٧ أيام: نشط — فاعل (دخول وأعمال منفذة)، نشط — غير فاعل (دخول دون أعمال)، غير نشط (لا دخول).</div>';
+    mbkPrintHtml("متابعة المعلمين", b);
+}
+
+</script>
+<script>
+/* ===== v24 — تبويب «التواصل»: محادثة جماعية لأعضاء المنصة ===== */
+var MBKCH = { msgs: {}, un: null, started: false, reply: null, img: "", sending: false, lastRead: 0 };
+var MBKCH_MAX = 100, MBKCH_IMGS = 20, MBKCH_TAGS = { question: ["❓", "استفسار"], suggestion: ["💡", "اقتراح تطوير"], announce: ["📢", "إعلان"] };
+function mbkChatMe() { return appSettings.currentMemberId; }
+function mbkChatIsOwner() { return appSettings.currentRole === "owner"; }
+function mbkChatOk() { const r = appSettings.currentRole; return !!r && r !== "student" && !!mbkChatMe(); }
+function mbkChatKey() { return "mbk_chat_read_" + mbkChatMe(); }
+function mbkChatSorted() { return Object.keys(MBKCH.msgs).map(k => Object.assign({ id: k }, MBKCH.msgs[k])).sort((a, b) => (a.ts || 0) - (b.ts || 0)); }
+function mbkChatUnread() { const me = mbkChatMe(); return mbkChatSorted().filter(m => (m.ts || 0) > MBKCH.lastRead && m.authorId !== me && !m.deleted && !m.system).length; }
+function mbkChatViewOpen() { const v = mbk$("view-chat"); return !!v && !v.classList.contains("hidden"); }
+function mbkChatMarkRead() {
+    const l = mbkChatSorted(), mx = l.length ? l[l.length - 1].ts || 0 : 0; MBKCH.lastRead = Math.max(MBKCH.lastRead, mx, 0);
+    try { localStorage.setItem(mbkChatKey(), String(MBKCH.lastRead)); } catch (e) {}
+}
+function mbkChatBadge() {
+    const b = mbk$("mbk-chat-badge"); if (!b) return;
+    const n = mbkChatOk() ? mbkChatUnread() : 0;
+    b.textContent = n > 99 ? "٩٩+" : toArabicDigits(n); b.classList.toggle("hidden", n === 0);
+}
+function mbkChatStart() {
+    if (MBKCH.started || !mbkChatOk() || !window.fbx) return;
+    MBKCH.started = true;
+    try { MBKCH.lastRead = Number(localStorage.getItem(mbkChatKey())) || 0; } catch (e) { MBKCH.lastRead = 0; }
+    mbkWaitCloud().then(ok => {
+        if (!ok || !MBKCH.started) return;
+        const fx = window.fbx;
+        MBKCH.un = fx.onSnapshot(fx.collection(fx.db, "mbk_chat"), s => {
+            const m = {}; s.forEach(x => { m[x.id] = x.data(); }); MBKCH.msgs = m;
+            if (mbkChatViewOpen()) { mbkChatMarkRead(); mbkChatRender(false); }
+            mbkChatBadge();
+        }, e => console.warn("chat", e));
+    });
+}
+function mbkChatStop() {
+    try { if (MBKCH.un) MBKCH.un(); } catch (e) {}
+    MBKCH.un = null; MBKCH.started = false; MBKCH.msgs = {}; MBKCH.reply = null; MBKCH.img = ""; MBKCH.lastRead = 0;
+    mbk$("mbk-chat-badge")?.classList.add("hidden"); mbk$("nav-btn-chat")?.classList.add("hidden"); mbk$("mbk-chat-img-ov")?.remove();
+    const v = mbk$("view-chat"); if (v) { v.innerHTML = ""; delete v.dataset.built; }
+}
+function mbkChatSnip(m) { return m ? (m.deleted ? "رسالة محذوفة" : (m.text ? String(m.text).slice(0, 60) : (m.img ? "📷 صورة" : ""))) : "رسالة محذوفة"; }
+function mbkChatBuildView() {
+    const v = mbk$("view-chat"); if (!v || v.dataset.built) return; v.dataset.built = "1";
+    const owner = mbkChatIsOwner();
+    v.innerHTML = '<div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">' +
+        '<div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-lg font-black text-emerald-300 flex items-center gap-2"><span>💬</span> التواصل بين أعضاء المنصة</h2>' + (owner ? '<button onclick="mbkChatWipe()" class="bg-rose-700 hover:bg-rose-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs">🗑 مسح المحادثة كلها</button>' : "") + '</div>' +
+        '<p class="text-[11px] text-slate-400">لوحة عامة للأعضاء فقط لتبادل الآراء والاستفسارات واقتراحات التطوير. تُحفظ آخر ١٠٠ رسالة، ويحذف العضو رسالته متى شاء.</p>' +
+        '<div id="mbk-chat-pins"></div>' +
+        '<div id="mbk-chat-list" class="flex flex-col gap-2 overflow-y-auto bg-[#0b1120] border border-slate-800 rounded-2xl p-3" style="height:56vh;min-height:260px"></div>' +
+        '<div id="mbk-chat-reply" class="hidden"></div><div id="mbk-chat-imgprev" class="hidden"></div>' +
+        '<div class="flex flex-col gap-2"><div class="flex flex-wrap items-center gap-2"><select id="mbk-chat-tag" class="bg-[#1e293b] border border-slate-700 text-amber-300 text-[11px] font-black rounded-lg px-2 py-1.5"><option value="">بلا وسم</option><option value="question">❓ استفسار</option><option value="suggestion">💡 اقتراح تطوير</option>' + (owner ? '<option value="announce">📢 إعلان</option>' : "") + '</select>' +
+        '<button onclick="document.getElementById(\'mbk-chat-file\').click()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs">📷 لقطة شاشة</button><input id="mbk-chat-file" type="file" accept="image/*" class="hidden" onchange="mbkChatPick(this)"></div>' +
+        '<div class="flex gap-2 items-end"><textarea id="mbk-chat-text" rows="2" maxlength="1000" placeholder="اكتب رسالتك… (Ctrl+Enter للإرسال، ويمكنك لصق صورة)" class="flex-1 bg-[#0b1120] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" onkeydown="if(event.key===\'Enter\'&&(event.ctrlKey||event.metaKey)){event.preventDefault();mbkChatSend();}" onpaste="mbkChatPaste(event)"></textarea>' +
+        '<button id="mbk-chat-send" onclick="mbkChatSend()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-4 py-2 rounded-xl text-sm">📤 إرسال</button></div></div></div>';
+}
+function mbkChatRender(forceBottom) {
+    const v = mbk$("view-chat"); if (!v || !mbkChatOk()) return;
+    mbkChatBuildView();
+    const list = mbk$("mbk-chat-list"); if (!list) return;
+    const near = list.scrollHeight - list.scrollTop - list.clientHeight < 80, me = mbkChatMe(), owner = mbkChatIsOwner(), all = mbkChatSorted();
+    let lastDay = "", h = "";
+    all.forEach(m => {
+        const d = new Date(m.ts || 0); const dk = d.toDateString();
+        if (dk !== lastDay) { lastDay = dk; let lab = ""; try { lab = d.toLocaleDateString("ar-OM", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { lab = dk; } h += '<div class="text-center text-[10px] text-slate-500 my-1">' + mbkEsc(lab) + '</div>'; }
+        if (m.system) { h += '<div class="text-center"><span class="inline-block bg-slate-800 text-slate-300 text-[11px] font-bold px-3 py-1 rounded-full">' + mbkEsc(m.text || "") + '</span></div>'; return; }
+        const mine = m.authorId === me;
+        const wrap = 'id="mbk-ch-' + mbkEsc(m.id) + '" class="max-w-[85%] ' + (mine ? "self-start bg-emerald-900/50 border-emerald-500/30" : "self-end bg-slate-800 border-slate-600/50") + ' border rounded-2xl px-3 py-2 text-xs text-slate-100 space-y-1"';
+        if (m.deleted) { h += '<div ' + wrap + '><span class="text-slate-400 italic">🚫 ' + (m.deletedBy === "owner" ? "حذفها مدير المنصة" : "حُذفت هذه الرسالة") + '</span></div>'; return; }
+        const tg = MBKCH_TAGS[m.tag];
+        let q = ""; if (m.replyTo) { const o = MBKCH.msgs[m.replyTo.id]; q = '<div class="border-r-2 border-sky-400 bg-black/20 rounded px-2 py-1 text-[11px] text-slate-300"><b class="text-sky-300">' + mbkEsc(m.replyTo.name || "") + '</b><br>' + mbkEsc(o && !o.deleted ? mbkChatSnip(o) : "رسالة محذوفة") + '</div>'; }
+        const acts = '<span class="flex gap-2 text-[10px] text-slate-400"><button onclick="mbkChatReply(\'' + mbkEsc(m.id) + '\')" class="hover:text-sky-300">↩ رد</button>' + (owner ? '<button onclick="mbkChatPin(\'' + mbkEsc(m.id) + '\')" class="hover:text-amber-300">' + (m.pinned ? "📌 إلغاء التثبيت" : "📌 تثبيت") + '</button>' : "") + ((mine || owner) ? '<button onclick="mbkChatDel(\'' + mbkEsc(m.id) + '\')" class="hover:text-rose-300">🗑 حذف</button>' : "") + '</span>';
+        h += '<div ' + wrap + '><div class="flex flex-wrap items-center gap-2"><b class="text-emerald-300">' + mbkEsc(m.authorName || "") + '</b><span class="text-[10px] text-amber-300">' + mbkEsc((ROLE_LABELS && ROLE_LABELS[m.authorRole]) || "") + '</span>' + (tg ? '<span class="px-2 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 text-[10px] font-black">' + tg[0] + " " + tg[1] + '</span>' : "") + (m.pinned ? '<span title="مثبتة">📌</span>' : "") + '</div>' + q +
+            (m.text ? '<div style="white-space:pre-wrap;word-break:break-word">' + mbkEsc(m.text) + '</div>' : "") +
+            (m.img ? '<img src="' + m.img + '" alt="لقطة" onclick="mbkChatImgOpen(\'' + mbkEsc(m.id) + '\')" style="max-width:100%;max-height:220px;border-radius:10px;cursor:zoom-in">' : "") +
+            '<div class="flex items-center justify-between gap-3"><span class="text-[10px] text-slate-500">' + mbkEsc(mbkTimeStr(m.ts)) + '</span>' + acts + '</div></div>';
+    });
+    list.innerHTML = h || '<div class="text-xs text-slate-500 text-center py-8">لا توجد رسائل بعد — ابدأ المحادثة</div>';
+    if (forceBottom || near) list.scrollTop = list.scrollHeight;
+    const pins = all.filter(m => m.pinned && !m.deleted && !m.system).slice(-3).reverse(), pb = mbk$("mbk-chat-pins");
+    if (pb) pb.innerHTML = pins.length ? '<div class="bg-amber-950/30 border border-amber-500/30 rounded-xl p-2 space-y-1">' + pins.map(m => '<button onclick="mbkChatGo(\'' + mbkEsc(m.id) + '\')" class="block w-full text-right text-[11px] text-amber-200">📌 <b>' + mbkEsc(m.authorName || "") + ':</b> ' + mbkEsc(mbkChatSnip(m)) + '</button>').join("") + '</div>' : "";
+}
+function mbkChatGo(id) { const el = mbk$("mbk-ch-" + id); if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} } }
+function mbkChatReply(id) {
+    const m = MBKCH.msgs[id]; if (!m || m.deleted) return;
+    MBKCH.reply = { id, name: m.authorName || "", snippet: mbkChatSnip(m) };
+    const b = mbk$("mbk-chat-reply"); if (b) { b.classList.remove("hidden"); b.innerHTML = '<div class="flex items-center justify-between gap-2 bg-black/20 border-r-2 border-sky-400 rounded px-3 py-1.5 text-[11px] text-slate-300"><span>↩ رد على <b class="text-sky-300">' + mbkEsc(m.authorName || "") + '</b>: ' + mbkEsc(mbkChatSnip(m)) + '</span><button onclick="mbkChatReplyClear()" class="text-rose-300 font-black">✕</button></div>'; }
+    mbk$("mbk-chat-text")?.focus();
+}
+function mbkChatReplyClear() { MBKCH.reply = null; const b = mbk$("mbk-chat-reply"); if (b) { b.classList.add("hidden"); b.innerHTML = ""; } }
+function mbkChatImgClear() { MBKCH.img = ""; const b = mbk$("mbk-chat-imgprev"); if (b) { b.classList.add("hidden"); b.innerHTML = ""; } const f = mbk$("mbk-chat-file"); if (f) f.value = ""; }
+function mbkChatSetImg(url) {
+    MBKCH.img = url; const b = mbk$("mbk-chat-imgprev");
+    if (b) { b.classList.remove("hidden"); b.innerHTML = '<div class="flex items-center gap-3 bg-black/20 rounded-xl p-2"><img src="' + url + '" style="max-height:80px;border-radius:8px"><span class="text-[11px] text-slate-400">' + toArabicDigits(Math.round(url.length / 1024)) + ' ك.ب</span><button onclick="mbkChatImgClear()" class="text-rose-300 font-black">✕</button></div>'; }
+}
+function mbkChatCompress(file) {
+    return new Promise((resolve, reject) => {
+        const url = URL.createObjectURL(file), im = new Image();
+        im.onload = () => {
+            try {
+                let scale = Math.min(1, 700 / Math.max(im.width, im.height)), out = "";
+                for (let t = 0; t < 4; t++) {
+                    const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(im.width * scale)); c.height = Math.max(1, Math.round(im.height * scale));
+                    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+                    let q = 0.6; out = c.toDataURL("image/jpeg", q);
+                    while (out.length > 90000 && q > 0.3) { q -= 0.1; out = c.toDataURL("image/jpeg", q); }
+                    if (out.length <= 90000) break; scale *= 0.75;
+                }
+                URL.revokeObjectURL(url);
+                if (out.length > 120000) reject(new Error("big")); else resolve(out);
+            } catch (e) { reject(e); }
+        };
+        im.onerror = () => { URL.revokeObjectURL(url); reject(new Error("bad")); };
+        im.src = url;
+    });
+}
+async function mbkChatPick(inp) {
+    const f = inp && inp.files && inp.files[0]; if (!f) return;
+    if (!/^image\//.test(f.type)) { showToast("⚠️ اختر ملف صورة", "warning"); return; }
+    try { mbkChatSetImg(await mbkChatCompress(f)); } catch (e) { showToast("❌ تعذر تجهيز الصورة (جرّب صورة أصغر)", "error"); }
+}
+function mbkChatPaste(ev) {
+    try {
+        const items = (ev.clipboardData && ev.clipboardData.items) || [];
+        for (const it of items) if (it.type && it.type.indexOf("image/") === 0) { const f = it.getAsFile(); if (f) { ev.preventDefault(); mbkChatCompress(f).then(mbkChatSetImg).catch(() => showToast("❌ تعذر تجهيز الصورة", "error")); } return; }
+    } catch (e) {}
+}
+async function mbkChatSend() {
+    if (!mbkChatOk() || MBKCH.sending) return;
+    const ta = mbk$("mbk-chat-text"), text = (ta ? ta.value : "").trim(), img = MBKCH.img;
+    if (!text && !img) return;
+    if (text.length > 1000) { showToast("⚠️ الرسالة أطول من ١٠٠٠ حرف", "warning"); return; }
+    let tag = (mbk$("mbk-chat-tag") || {}).value || ""; if (!MBKCH_TAGS[tag] || (tag === "announce" && !mbkChatIsOwner())) tag = "";
+    if (img) { const ok = await mbkAsk({ title: "إرسال لقطة شاشة", text: "قد تُظهر اللقطة أسماء طلاب أو درجاتهم. تأكد من إخفاء ما لا يجوز مشاركته قبل الإرسال.", okText: "إرسال" }); if (!ok) return; }
+    MBKCH.sending = true;
+    try {
+        if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+        const fx = window.fbx, ts = Date.now(), id = ts + "_" + Math.random().toString(36).slice(2, 6);
+        await fx.setDoc(fx.doc(fx.db, "mbk_chat", id), { ts, authorId: mbkChatMe(), authorName: appSettings.currentUserName || "", authorRole: appSettings.currentRole, tag, text, img: img || "", replyTo: MBKCH.reply || null, deleted: false, deletedBy: "", pinned: false, system: false });
+        if (ta) ta.value = ""; mbkChatReplyClear(); mbkChatImgClear();
+        MBKCH.msgs[id] = { ts, authorId: mbkChatMe(), authorName: appSettings.currentUserName || "", authorRole: appSettings.currentRole, tag, text, img: img || "", replyTo: null, deleted: false, pinned: false };
+        mbkChatMarkRead(); mbkChatRender(true); mbkChatBadge();
+        mbkChatPrune();
+    } catch (e) { showToast("❌ تعذر إرسال الرسالة", "error"); } finally { MBKCH.sending = false; }
+}
+async function mbkChatPrune() {
+    try {
+        const fx = window.fbx, all = mbkChatSorted();
+        let extra = all.length - MBKCH_MAX;
+        for (const m of all) { if (extra <= 0) break; if (m.pinned) continue; await fx.deleteDoc(fx.doc(fx.db, "mbk_chat", m.id)); extra--; }
+        const withImg = all.filter(m => m.img && !m.deleted);
+        for (let i = 0; i < withImg.length - MBKCH_IMGS; i++) await fx.setDoc(fx.doc(fx.db, "mbk_chat", withImg[i].id), { img: "" }, { merge: true });
+    } catch (e) { console.warn("prune", e); }
+}
+async function mbkChatDel(id) {
+    const m = MBKCH.msgs[id], me = mbkChatMe(), owner = mbkChatIsOwner();
+    if (!m || m.deleted || m.system || !(m.authorId === me || owner)) return;
+    const ok = await mbkAsk({ title: "حذف الرسالة", text: (m.authorId === me ? "ستُحذف رسالتك نهائيًا (نصها وصورتها) ولا يمكن استرجاعها." : "ستُحذف رسالة " + (m.authorName || "") + " نهائيًا وتظهر «حذفها مدير المنصة»."), okText: "حذف" });
+    if (!ok) return;
+    try {
+        if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
+        const fx = window.fbx;
+        await fx.setDoc(fx.doc(fx.db, "mbk_chat", id), { deleted: true, deletedBy: m.authorId === me ? "self" : "owner", text: "", img: "", tag: "", replyTo: null, pinned: false }, { merge: true });
+        MBKCH.msgs[id] = Object.assign({}, m, { deleted: true, deletedBy: m.authorId === me ? "self" : "owner", text: "", img: "", pinned: false }); mbkChatRender(false);
+    } catch (e) { showToast("❌ تعذر الحذف", "error"); }
+}
+async function mbkChatPin(id) {
+    if (!mbkChatIsOwner()) return;
+    const m = MBKCH.msgs[id]; if (!m || m.deleted || m.system) return;
+    try { await window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_chat", id), { pinned: !m.pinned }, { merge: true }); showToast(m.pinned ? "تم إلغاء التثبيت" : "📌 تم التثبيت", "success"); }
+    catch (e) { showToast("❌ تعذر التنفيذ", "error"); }
+}
+async function mbkChatWipe() {
+    if (!mbkChatIsOwner()) return;
+    if (!(await mbkConfirmWithPin("مسح المحادثة كلها", "ستُحذف جميع الرسائل والصور نهائيًا ولا يمكن استرجاعها."))) return;
+    try {
+        const fx = window.fbx, snap = await fx.getDocs(fx.collection(fx.db, "mbk_chat")), ids = []; snap.forEach(d => ids.push(d.id));
+        for (const i of ids) await fx.deleteDoc(fx.doc(fx.db, "mbk_chat", i));
+        const ts = Date.now();
+        await fx.setDoc(fx.doc(fx.db, "mbk_chat", ts + "_sys"), { ts, system: true, text: "بدأت محادثة جديدة بتاريخ " + fmtMemberDate(ts), deleted: false, pinned: false, authorId: "", authorName: "" });
+        showToast("🗑 تم مسح المحادثة", "success");
+    } catch (e) { showToast("❌ تعذر المسح", "error"); }
+}
+function mbkChatImgOpen(id) {
+    const m = MBKCH.msgs[id]; if (!m || !m.img) return;
+    mbk$("mbk-chat-img-ov")?.remove();
+    const ov = document.createElement("div"); ov.id = "mbk-chat-img-ov"; ov.className = "no-print";
+    ov.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.95);display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out";
+    ov.onclick = () => ov.remove(); ov.innerHTML = '<img src="' + m.img + '" style="max-width:100%;max-height:100%;border-radius:12px">';
+    document.body.appendChild(ov);
+}
+function mbkChatShowTab() {
+    document.querySelectorAll(".main-view").forEach(v => v.classList.add("hidden"));
+    mbk$("view-chat")?.classList.remove("hidden");
+    document.querySelectorAll(".main-nav-btn").forEach(btn => {
+        btn.classList.remove("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-900/40", "border-emerald-400/50");
+        if (!btn.classList.contains("bg-[#151e32]")) btn.classList.add("bg-[#151e32]", "text-slate-200", "border-slate-700/80");
+    });
+    const b = mbk$("nav-btn-chat"); if (b) { b.classList.remove("bg-[#151e32]", "text-slate-200"); b.classList.add("bg-emerald-600", "text-white", "shadow-lg", "shadow-emerald-900/40", "border-emerald-400/50"); }
+    mbk$("challenge-hub-bar")?.classList.add("hidden"); mbk$("mbk-run-bar")?.classList.add("hidden");
+    window.__mbkRunner = false; window.__mbkFromLaunch = false;
+    mbkChatStart(); mbkChatMarkRead(); mbkChatRender(true); mbkChatBadge();
+}
+(function () {
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) {
+        if (t === "chat" && mbkChatOk()) { mbkChatShowTab(); return; }
+        return sw.apply(this, arguments);
+    };
+    const ra = window.mbkApplyRoleUI;
+    window.mbkApplyRoleUI = function () {
+        const r = ra.apply(this, arguments);
+        try { const ok = mbkChatOk(); mbk$("nav-btn-chat")?.classList.toggle("hidden", !ok); if (ok) mbkChatStart(); } catch (e) {}
+        return r;
+    };
+    const lo = window.logoutCurrentUser;
+    window.logoutCurrentUser = async function () { try { mbkChatStop(); } catch (e) {} return lo.apply(this, arguments); };
+})();
 
 </script>
 </body>
