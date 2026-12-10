@@ -114,6 +114,14 @@
   });
 </script>
 
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MBARKIMATH">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b1120] text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
 
@@ -216,7 +224,7 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ٢٤</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ٢٦</small></div>
         </div>
     </div>
 
@@ -1082,7 +1090,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ٢٤</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات — إعداد وتطوير: <b>الأستاذ صبري مباركي</b><small>الإصدار ٢٦</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -2298,7 +2306,7 @@
             if (filtered.length > 0) {
                 const avgPct = filtered.reduce((acc, r) => acc + ((Number(r.score) || 0) / (Number(r.maxScore) || 40)), 0) / filtered.length;
                 const avg40 = (avgPct * 40).toFixed(1);
-                const mastered = filtered.filter(r => ((Number(r.score) || 0) / (Number(r.maxScore) || 40)) >= 0.75).length;
+                const mastered = filtered.filter(r => ((Number(r.score) || 0) / (Number(r.maxScore) || 40)) >= 0.5).length;
                 const remCount = filtered.length - mastered;
 
                 if (avgScoreEl) avgScoreEl.textContent = toArabicDigits(avg40);
@@ -8285,6 +8293,140 @@ function mbkChatShowTab() {
     };
     const lo = window.logoutCurrentUser;
     window.logoutCurrentUser = async function () { try { mbkChatStop(); } catch (e) {} return lo.apply(this, arguments); };
+})();
+
+</script>
+<script>
+/* ===== v25 — إحصاء مدير المدرسة موزعًا على المعلم × الفصل الدراسي × الشعبة (الإتقان ≥ ٥٠٪) ===== */
+var MBKPS = { tch: "", sem: "", cls: "" };
+function mbkPSSem(r) { return Number(r.sem) === 2 ? 2 : 1; }
+function mbkPSSemName(n) { return n === 2 ? "الفصل الدراسي الثاني" : "الفصل الدراسي الأول"; }
+function mbkPSRecs() { return (resultsData || []).filter(r => r && !r.support); }
+function mbkPSAcc() { return { n: 0, sumPct: 0, mastered: 0, bands: {}, sessions: 0, cnt: { test: 0, activity: 0, remedial: 0, enrich: 0 } }; }
+function mbkPSAdd(a, rs, ts) {
+    rs.forEach(r => { const p = (Number(r.score) || 0) / (Number(r.maxScore) || 40); a.n++; a.sumPct += p; if (p >= 0.5) a.mastered++; const t = mbkBand(100 * p).t; a.bands[t] = (a.bands[t] || 0) + 1; });
+    ts.forEach(t => { a.sessions++; a.cnt[t.kind] = (a.cnt[t.kind] || 0) + 1; });
+}
+function mbkPStatsData() {
+    const recsAll = mbkPSRecs(), people = mbkPrincipalRows().filter(x => !MBKPS.tch || x.id === MBKPS.tch);
+    const rows = [], grand = mbkPSAcc();
+    people.forEach(x => {
+        const recs = recsAll.filter(r => mbkRecWho(r, x.id) && (!MBKPS.cls || r.className === MBKPS.cls));
+        const tasks = mbkWorks(x.id, "all").list.filter(t => !MBKPS.cls || t.cls === MBKPS.cls);
+        let any = false;
+        [1, 2].filter(s => !MBKPS.sem || Number(MBKPS.sem) === s).forEach(s => {
+            const rs = recs.filter(r => mbkPSSem(r) === s), ts = tasks.filter(t => (Number(t.sem) === 2 ? 2 : 1) === s);
+            if (!rs.length && !ts.length) return;
+            any = true; const a = mbkPSAcc(); mbkPSAdd(a, rs, ts); mbkPSAdd(grand, rs, ts); rows.push({ name: x.name, sem: s, a });
+        });
+        if (!any) rows.push({ name: x.name, sem: 0, a: mbkPSAcc() });
+    });
+    return { rows, grand };
+}
+function mbkPSKinds(c) { const L = [["test", "اختبارات"], ["activity", "أنشطة"], ["remedial", "علاجية"], ["enrich", "إثرائية"]]; return L.filter(x => c[x[0]]).map(x => x[1] + " " + toArabicDigits(c[x[0]])).join(" • ") || "—"; }
+function mbkPStatsCells(a) {
+    const ar = toArabicDigits, n = a.n, avg = n ? (a.sumPct / n) * 40 : null, mr = n ? Math.round(a.mastered / n * 100) : null;
+    return [ar(a.sessions), mbkPSKinds(a.cnt), ar(n), avg == null ? "—" : ar(avg.toFixed(1)), mr == null ? "—" : ar(mr) + "٪", n ? ar(n - a.mastered) : "—", mbkBandsText(a.bands)];
+}
+function mbkPStatsTable(d, forPrint) {
+    const head = ["المعلم", "الفصل الدراسي", "الجلسات", "الأنواع", "الأعمال المسجلة", "المتوسط (من ٤٠)", "نسبة الإتقان", "بحاجة لخطة علاجية", "توزيع التقديرات"];
+    const tr = (cells, cls) => '<tr' + (forPrint ? "" : ' class="border-b border-slate-800 ' + (cls || "") + '"') + '>' + cells.map(c => '<td' + (forPrint ? "" : ' class="py-2 px-2 text-slate-200"') + '>' + c + '</td>').join("") + '</tr>';
+    const body = d.rows.map(r => tr([mbkEsc(r.name), r.sem ? mbkPSSemName(r.sem) : "—"].concat(mbkPStatsCells(r.a)))).join("") || '<tr><td colspan="9">لا يوجد معلمون</td></tr>';
+    const tot = d.rows.length ? tr(["<b>الإجمالي</b>", "—"].concat(mbkPStatsCells(d.grand)), "bg-slate-900/60 font-black") : "";
+    return '<table' + (forPrint ? "" : ' class="w-full text-right text-xs"') + '><thead' + (forPrint ? "" : ' class="text-slate-400 border-b border-slate-700"') + '><tr>' + head.map(h => '<th' + (forPrint ? "" : ' class="py-2 px-2"') + '>' + h + '</th>').join("") + '</tr></thead><tbody>' + body + tot + '</tbody></table>';
+}
+function mbkPSSet(k, v) { MBKPS[k] = v; mbkPStatsRender(); }
+function mbkPStatsRender() {
+    if (appSettings.currentRole !== "principal") return;
+    const mc = mbk$("mbk-monitor-card"); if (!mc) return;
+    let box = mbk$("mbk-pstats");
+    if (!box) { box = document.createElement("div"); box.id = "mbk-pstats"; box.className = "mb-4"; mc.insertAdjacentElement("afterend", box); }
+    const people = mbkPrincipalRows(), classes = Array.from(new Set(mbkPSRecs().map(r => r.className).filter(Boolean))).sort();
+    const sel = (k, opts, lab) => '<select onchange="mbkPSSet(\'' + k + '\',this.value)" class="bg-[#1e293b] border border-slate-700 text-amber-300 text-[11px] font-black rounded-lg px-2 py-1"><option value="">' + lab + '</option>' + opts.map(o => '<option value="' + mbkEsc(o[0]) + '"' + (String(MBKPS[k]) === String(o[0]) ? " selected" : "") + '>' + mbkEsc(o[1]) + '</option>').join("") + '</select>';
+    box.innerHTML = '<div class="bg-[#0b1120] border border-emerald-500/30 rounded-2xl p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><div class="text-base font-black text-emerald-300">📈 الإحصاء المجمّع للمعلمين</div><span class="flex flex-wrap items-center gap-2">' +
+        sel("tch", people.map(p => [p.id, p.name]), "كل المعلمين") + sel("sem", [["1", "الفصل الدراسي الأول"], ["2", "الفصل الدراسي الثاني"]], "كل الفصول") + sel("cls", classes.map(c => [c, c]), "كل الشعب") +
+        '<button onclick="mbkPrintPStats()" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-3 py-1.5 rounded-lg text-xs">🖨️ طباعة الإحصاء</button></span></div>' +
+        '<p class="text-[11px] text-slate-400">أرقام مجمّعة دون أسماء الطلاب ودرجاتهم الفردية. نسبة الإتقان: نسبة النتائج ٥٠٪ فأكثر، وبحاجة لخطة علاجية: النتائج دون ٥٠٪. وللاطلاع على الأعمال المفصلة استخدم بطاقة الطلب أدناه.</p><div class="overflow-x-auto">' + mbkPStatsTable(mbkPStatsData(), false) + '</div></div>';
+}
+function mbkPrintPStats() {
+    if (appSettings.currentRole !== "principal") return;
+    const p = mbkPrincipalRows().find(x => x.id === MBKPS.tch);
+    const flt = '<div class="meta">المعلم: ' + mbkEsc(p ? p.name : "الكل") + ' • الفصل: ' + (MBKPS.sem ? mbkPSSemName(Number(MBKPS.sem)) : "الكل") + ' • الشعبة: ' + mbkEsc(MBKPS.cls || "الكل") + '</div>';
+    const note = '<div class="meta">نسبة الإتقان: نسبة النتائج ٥٠٪ فأكثر. بحاجة لخطة علاجية: النتائج دون ٥٠٪. المتوسط محسوب من ٤٠.</div>';
+    mbkPrintHtml("الإحصاء المجمّع للمعلمين", mbkPrintHead("الإحصاء المجمّع للمعلمين") + flt + mbkPStatsTable(mbkPStatsData(), true) + note);
+}
+
+</script>
+<script>
+/* ===== v26 — النتائج مفصولة بالفصل الدراسي: لكل فصل بطاقاته الأربع وجدوله ===== */
+function mbkRSem(r) { return Number(r.sem) === 2 ? 2 : 1; }
+function mbkRSecStats(list) {
+    const n = list.length; if (!n) return { n: 0, avg: null, mr: null, rem: null };
+    const pcts = list.map(r => (Number(r.score) || 0) / (Number(r.maxScore) || 40)), m = pcts.filter(p => p >= 0.5).length;
+    return { n, avg: (pcts.reduce((a, b) => a + b, 0) / n * 40).toFixed(1), mr: Math.round(m / n * 100), rem: n - m };
+}
+function mbkRSecRow(r, idx) {
+    const maxS = Number(r.maxScore) || 40, taskName = r.activityTitle || (r.type === "mockexam" ? "امتحان تجريبي" : "نشاط علاجي");
+    return '<tr class="hover:bg-slate-800/40"><td class="py-2.5 px-3 text-slate-400 font-bold">' + toArabicDigits(idx + 1) + '</td><td class="py-2.5 px-3 font-extrabold text-white">' + mbkEsc(r.studentName) + '</td><td class="py-2.5 px-3 text-amber-300 font-bold">' + mbkEsc(r.className) + '</td><td class="py-2.5 px-3 text-sky-300 font-bold">' + mbkEsc(taskName) + '</td><td class="py-2.5 px-3 text-center font-black text-emerald-400">' + toArabicDigits(r.score) + ' / ' + toArabicDigits(maxS) + '</td><td class="py-2.5 px-3">' + getMasteryBadgeHtml(r.score, maxS) + '</td><td class="py-2.5 px-3 text-center"><button onclick="printResultById(\'' + r.id + '\')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-3 py-1 rounded-lg text-[11px] shadow">🖨️ طباعة التقرير</button> <button onclick="mbkDeleteReport(\'' + r.id + '\')" class="bg-rose-700 hover:bg-rose-800 text-white font-black px-3 py-1 rounded-lg text-[11px] shadow">🗑 حذف</button></td></tr>';
+}
+function mbkRenderSemSections() {
+    const view = mbk$("view-reports"); if (!view) return;
+    const tb = mbk$("reports-tbody"), wrap = tb && tb.closest(".overflow-x-auto"); if (wrap) wrap.classList.add("hidden");
+    let box = mbk$("mbk-semsec");
+    if (!box) { box = document.createElement("div"); box.id = "mbk-semsec"; box.className = "space-y-5"; if (wrap) wrap.insertAdjacentElement("beforebegin", box); else return; }
+    const filterClass = (mbk$("reportsFilterClass") || {}).value || "ALL", search = ((mbk$("reportsSearchInput") || {}).value || "").trim();
+    const list = (resultsData || []).filter(r => isItemOwnedByCurrentTeacher(r.teacherName, r.className)).filter(r => (filterClass === "ALL" || r.className === filterClass) && (!search || (r.studentName || "").includes(search)));
+    const card = (t, v, c) => '<div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3"><span class="text-[11px] text-slate-400 font-bold block">' + t + '</span><span class="text-xl font-black ' + c + ' mt-1 block">' + v + '</span></div>';
+    box.innerHTML = [1, 2].map(s => {
+        const L = list.filter(r => mbkRSem(r) === s), st = mbkRSecStats(L), nm = s === 2 ? "الفصل الدراسي الثاني" : "الفصل الدراسي الأول";
+        const body = L.length ? L.map((r, i) => mbkRSecRow(r, i)).join("") : '<tr><td colspan="7" class="py-5 text-center text-slate-500">لا توجد نتائج مسجلة في هذا الفصل</td></tr>';
+        return '<section id="mbk-sem-' + s + '" class="border border-slate-700 rounded-2xl p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="text-base font-black text-amber-300">📘 ' + nm + '</h3><span class="text-xs text-slate-400 font-bold">' + toArabicDigits(st.n) + ' عمل</span></div>' +
+            '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' + card("إجمالي الأعمال المسجلة", toArabicDigits(st.n), "text-white") + card("متوسط الدرجات (من 40)", st.avg == null ? "—" : toArabicDigits(st.avg), "text-sky-400") + card("نسبة الإتقان", st.mr == null ? "—" : toArabicDigits(st.mr) + "%", "text-emerald-400") + card("بحاجة لخطة علاجية", st.rem == null ? "—" : toArabicDigits(st.rem), "text-amber-400") + '</div>' +
+            '<div class="overflow-x-auto bg-[#0b1120] border border-slate-800 rounded-2xl"><table class="w-full text-right text-xs"><thead class="bg-[#151e32] text-slate-300"><tr><th class="py-3 px-3">#</th><th class="py-3 px-3">اسم الطالب</th><th class="py-3 px-3">الصف</th><th class="py-3 px-3">اسم المهمة</th><th class="py-3 px-3 text-center">الدرجة</th><th class="py-3 px-3">التصنيف</th><th class="py-3 px-3 text-center">الطباعة</th></tr></thead><tbody class="divide-y divide-slate-800">' + body + '</tbody></table></div></section>';
+    }).join("");
+}
+(function () {
+    const f = window.renderReportsTable;
+    window.renderReportsTable = function () { const r = f.apply(this, arguments); try { mbkRenderSemSections(); } catch (e) { console.error(e); } return r; };
+    const lbl = document.querySelector("#view-reports .grid.grid-cols-2.lg\\:grid-cols-4"); 
+    if (lbl) { const h = document.createElement("div"); h.className = "text-xs text-slate-400 font-bold -mb-3"; h.textContent = "المجموع لكل الفصول (التفصيل لكل فصل في الأسفل)"; lbl.insertAdjacentElement("beforebegin", h); }
+})();
+
+/* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
+const MBK_APP_VER = "٢٦";
+(function () {
+    const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    let dp = null;
+    function pill(id, html, cls) { if (document.getElementById(id)) return null; const d = document.createElement("div"); d.id = id; d.style.cssText = "position:fixed;bottom:12px;left:12px;z-index:9999;max-width:calc(100vw - 24px)"; d.className = cls || ""; d.innerHTML = html; document.body.appendChild(d); return d; }
+    function noKey() { try { return localStorage.getItem("mbk_pwa_hide") === "1"; } catch (e) { return false; } }
+    window.mbkPwaHide = function () { try { localStorage.setItem("mbk_pwa_hide", "1"); } catch (e) {} const d = document.getElementById("mbk-pwa-pill"); if (d) d.remove(); };
+    window.mbkPwaInstall = async function () { if (!dp) return; dp.prompt(); try { await dp.userChoice; } catch (e) {} dp = null; const d = document.getElementById("mbk-pwa-pill"); if (d) d.remove(); };
+    function showInstall(ios) {
+        if (standalone() || noKey()) return;
+        const body = ios ? '<span>لتثبيت المنصة: اضغط «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»</span>' : '<button onclick="mbkPwaInstall()" class="font-black" style="background:#fbbf24;color:#0f172a;border-radius:10px;padding:5px 12px;font-size:12px">📲 تثبيت المنصة</button>';
+        pill("mbk-pwa-pill", body + ' <button onclick="mbkPwaHide()" aria-label="إغلاق" style="color:#94a3b8;font-size:14px;padding:0 4px">✕</button>', "").style.cssText += ";background:#0f172a;border:1px solid #334155;color:#e2e8f0;border-radius:14px;padding:7px 10px;font-size:12px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.4)";
+    }
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); dp = e; showInstall(false); });
+    window.addEventListener("appinstalled", () => { const d = document.getElementById("mbk-pwa-pill"); if (d) d.remove(); });
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone() && online) setTimeout(() => showInstall(true), 4000);
+    window.mbkUpdateBanner = function () {
+        const d = pill("mbk-upd-pill", '<button onclick="location.reload()" class="font-black" style="background:#10b981;color:#06251b;border-radius:10px;padding:6px 14px;font-size:12px">🔄 يتوفر إصدار جديد — اضغط للتحديث</button>', "");
+        if (d) { d.style.bottom = "56px"; }
+    };
+    window.mbkCheckNewVer = async function () {
+        if (!online) return false;
+        try {
+            const t = await (await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })).text();
+            const m = t.match(/<small>الإصدار ([^<]+)<\/small>/);
+            if (m && m[1].trim() !== MBK_APP_VER) { mbkUpdateBanner(); return true; }
+        } catch (e) {}
+        return false;
+    };
+    if (online && "serviceWorker" in navigator) {
+        window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").then(r => { try { r.update(); } catch (e) {} }).catch(() => {}); setTimeout(mbkCheckNewVer, 20000); });
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") mbkCheckNewVer(); });
+        setInterval(mbkCheckNewVer, 30 * 60 * 1000);
+    }
 })();
 
 </script>
