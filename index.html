@@ -227,7 +227,7 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٢</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٤</small></div>
         </div>
     </div>
 
@@ -1093,7 +1093,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٢</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٤</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -7390,6 +7390,7 @@ function mbkAnData(code) {
         s.part = m - s.full - s.zero;
         s.lesson = first.lesson || q.lesson || ""; s.qkey = mbkQOutKey(o.text); s.raw = s.outcomes.slice();
         try { const live = ((MBKB.items || {})[(c.model || {}).bankId] || {}).questions || [], lq = live.find(x => mbkAnNorm(x.text) === mbkAnNorm(o.text)); if (lq && (lq.outcomes || []).length) { s.outcomes = lq.outcomes.slice(); s.live = true; } } catch (e) {}
+        if (!s.live) { const ol = (c.outLive || {})[s.qkey]; if (ol && ol.length) { s.outcomes = ol.slice(); s.live = true; } }
         { const ov = (c.qOut || {})[s.qkey]; if (ov) { s.outcomes = [ov]; s.fixed = true; } s.multi = s.outcomes.length > 1; }
         { let arr = []; try { const ls = mbkLessonsAll(), L = ls.find(l => l.id === (first.lessonId || q.lessonId)) || ls.find(l => mbkLessonLabel(l) === s.lesson); if (L) arr = mbkFramePool(L); } catch (e) {} s.raw.concat(s.outcomes).forEach(x => { if (arr.indexOf(x) < 0) arr.push(x); }); s.pool = arr; }
         rows.forEach(x => { if (/^\s*لم يُجب\s*$/.test(String(x.d.studentAnswer || "")) || !mbkAnNorm(x.d.studentAnswer)) s.unans++; });
@@ -7973,7 +7974,7 @@ function mbkAdTable(rows) {
     return '<div class="overflow-x-auto"><table class="w-full text-right text-xs"><thead class="text-slate-400 border-b border-slate-700"><tr>' + ["الجلسة", "الرمز", "الشعبة", "الأستاذ", "التاريخ", "المشاركون", "الحالة", ""].map(h => '<th class="py-2 px-2">' + h + '</th>').join("") + '</tr></thead><tbody>' +
         rows.map(c => {
             const nm = (c.model && (c.model.bankName || c.model.title)) || "—", n = mbkAdStudents(c.code), tot = (c.students || []).length;
-            return '<tr class="border-b border-slate-800 text-slate-200"><td class="py-2 px-2 font-black text-white">' + mbkEsc((MBK_KIND_LABEL[c.kind] ? MBK_KIND_LABEL[c.kind] + ": " : "") + nm) + '</td><td class="py-2 px-2 font-mono">' + mbkEsc(c.code) + '</td><td class="py-2 px-2">' + mbkEsc(c.className || "") + '</td><td class="py-2 px-2">' + mbkEsc(c.teacherName || "") + '</td><td class="py-2 px-2">' + mbkEsc(c.createdAt ? fmtMemberDate(c.createdAt) : "—") + '</td><td class="py-2 px-2">' + ar(n) + " من " + ar(tot) + '</td><td class="py-2 px-2">' + (c.active ? '<span class="text-emerald-300 font-black">🟢 متاحة</span>' : '<span class="text-slate-400">🔴 غير متاحة</span>') + '</td><td class="py-2 px-2"><button onclick="mbkAnalysis(\'' + mbkEsc(c.code) + '\')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-3 py-1 rounded-lg text-[11px]">📄 عرض الوثيقة</button></td></tr>';
+            return '<tr class="border-b border-slate-800 text-slate-200"><td class="py-2 px-2 font-black text-white">' + mbkEsc((MBK_KIND_LABEL[c.kind] ? MBK_KIND_LABEL[c.kind] + ": " : "") + nm) + '</td><td class="py-2 px-2 font-mono">' + mbkEsc(c.code) + '</td><td class="py-2 px-2">' + mbkEsc(c.className || "") + '</td><td class="py-2 px-2">' + mbkEsc(c.teacherName || "") + '</td><td class="py-2 px-2">' + mbkEsc(c.createdAt ? fmtMemberDate(c.createdAt) : "—") + '</td><td class="py-2 px-2">' + ar(n) + " من " + ar(tot) + '</td><td class="py-2 px-2">' + (c.active ? '<span class="text-emerald-300 font-black">🟢 مفتوحة</span>' : '<span class="text-slate-400">🔴 مغلقة</span>') + '</td><td class="py-2 px-2"><button onclick="mbkAnalysis(\'' + mbkEsc(c.code) + '\')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-bold px-3 py-1 rounded-lg text-[11px]">📄 عرض الوثيقة</button></td></tr>';
         }).join("") + '</tbody></table></div>';
 }
 function mbkAdRender() {
@@ -8414,7 +8415,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٣٢";
+const MBK_APP_VER = "٣٤";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -8879,6 +8880,91 @@ window.mbkToggleClosed = function (boxId) { MBK_SHOWCLOSED[boxId] = !MBK_SHOWCLO
     const st = document.createElement("style");
     st.textContent = ".mbk-sess-closed{opacity:.55;border-color:#334155!important}.mbk-sess-closed .mbk-bigcode{text-shadow:none!important;color:#94a3b8!important;font-size:.7em!important}";
     document.head.appendChild(st);
+})();
+
+/* ===== v33 — أرقام عربية تلقائية في محرر البنك ===== */
+(function () {
+    const ed = document.getElementById("mbkb-editor"); if (!ed) return;
+    const A = "٠١٢٣٤٥٦٧٨٩";
+    ed.addEventListener("input", function (e) {
+        const el = e.target;
+        if (!el || (el.tagName !== "INPUT" && el.tagName !== "TEXTAREA")) return;
+        const ty = (el.getAttribute("type") || "text").toLowerCase();
+        if (ty !== "text" && ty !== "search" && el.tagName !== "TEXTAREA") return;
+        if (el.dir === "ltr" || el.hasAttribute("data-latin")) return;
+        const v = el.value; if (!/[0-9]/.test(v)) return;
+        const a = el.selectionStart, b = el.selectionEnd;
+        el.value = v.replace(/[0-9]/g, d => A[+d]);
+        try { el.setSelectionRange(a, b); } catch (x) {}
+    }, true);
+})();
+
+/* ===== v33 — المراقب: سجل النتائج (قراءة فقط) بعد موافقة المعلم ===== */
+var MBKARES = { tid: "", cls: "", q: "" };
+window.mbkARResults = function (tid, keep) {
+    const r = MBKAR.mine[tid];
+    if (!mbkARReqRole(appSettings.currentRole) || !r || r.status !== "approved") { showToast("⛔ لا يوجد إذن بالاطلاع", "error"); return; }
+    if (!keep || MBKARES.tid !== tid) MBKARES = { tid, cls: "", q: "" };
+    const all = (resultsData || []).concat(plansData || []).filter(x => x && !x.support && mbkRecWho(x, tid)).sort((a, b) => mbkRecTs(b) - mbkRecTs(a));
+    const classes = Array.from(new Set(all.map(x => x.className).filter(Boolean)));
+    const q = normName(MBKARES.q || "");
+    const rows = all.filter(x => (!MBKARES.cls || x.className === MBKARES.cls) && (!q || normName(x.studentName || "").includes(q)));
+    const nm = (mbkARPeople()[tid] || {}).name || r.targetName || "";
+    let sum = 0, mx = 0; rows.forEach(x => { sum += Number(x.score) || 0; mx += Number(x.maxScore) || 0; });
+    const body = rows.slice(0, 500).map((x, i) => {
+        const m = Number(x.maxScore) || 0, sc = Number(x.score) || 0, band = m ? mbkBandShort(mbkBand(100 * sc / m).t) : "—";
+        const t = mbkRecTs(x);
+        return '<tr class="border-b border-slate-800"><td class="py-1.5 px-2">' + toArabicDigits(i + 1) + '</td><td class="py-1.5 px-2 font-black text-white">' + mbkEsc(x.studentName || "") + '</td><td class="py-1.5 px-2">' + mbkEsc(x.className || "") + '</td><td class="py-1.5 px-2">' + mbkEsc(x.bankName || x.activityTitle || "") + '</td><td class="py-1.5 px-2">' + toArabicDigits(sc) + " / " + toArabicDigits(m) + '</td><td class="py-1.5 px-2">' + mbkEsc(band) + '</td><td class="py-1.5 px-2">' + mbkEsc(t ? fmtMemberDate(t) : "—") + '</td></tr>';
+    }).join("") || '<tr><td colspan="7" class="py-6 text-center text-slate-500">لا توجد نتائج</td></tr>';
+    let ov = mbk$("mbk-ares-ov"); const scroll = ov && ov.querySelector(".mbk-ares-sc") ? ov.querySelector(".mbk-ares-sc").scrollTop : 0; if (ov) ov.remove();
+    ov = document.createElement("div"); ov.id = "mbk-ares-ov"; ov.className = "no-print";
+    ov.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(2,6,23,.95);display:flex;flex-direction:column;padding:12px";
+    ov.innerHTML = '<div style="display:flex;justify-content:center;margin-bottom:8px"><button onclick="document.getElementById(\'mbk-ares-ov\').remove()" class="bg-slate-700 text-white font-black px-4 py-2 rounded-xl text-sm">✕ إغلاق</button></div>' +
+        '<div class="mbk-ares-sc bg-[#0b1120] border border-indigo-500/30 rounded-2xl p-4 text-slate-200" style="flex:1;overflow:auto">' +
+        '<div class="text-base font-black text-indigo-300">📋 سجل نتائج: ' + mbkEsc(nm) + ' <span class="text-[11px] text-slate-400 font-bold">(للاطلاع فقط)</span></div>' +
+        '<div class="flex flex-wrap items-center gap-2 my-3"><select onchange="MBKARES.cls=this.value;mbkARResults(\'' + mbkEsc(tid) + '\',true)" class="bg-[#1e293b] border border-slate-700 text-amber-300 text-xs font-black rounded-lg px-2 py-1.5"><option value="">كل الشعب</option>' + classes.map(c => '<option value="' + mbkEsc(c) + '"' + (MBKARES.cls === c ? " selected" : "") + '>' + mbkEsc(c) + '</option>').join("") + '</select>' +
+        '<input id="mbk-ares-q" type="text" placeholder="ابحث باسم الطالب…" value="' + mbkEsc(MBKARES.q || "") + '" onchange="MBKARES.q=this.value;mbkARResults(\'' + mbkEsc(tid) + '\',true)" class="bg-[#1e293b] border border-slate-700 text-white text-xs rounded-lg px-3 py-1.5 flex-1 min-w-[160px] outline-none">' +
+        '<span class="text-[11px] text-emerald-300 font-black">' + toArabicDigits(rows.length) + ' نتيجة' + (mx ? ' • المتوسط ' + toArabicDigits(Math.round(1000 * sum / mx) / 10) + '٪' : '') + '</span></div>' +
+        '<div class="overflow-x-auto"><table class="w-full text-right text-xs"><thead class="text-slate-400 border-b border-slate-700"><tr><th class="py-1.5 px-2">#</th><th class="py-1.5 px-2">الطالب</th><th class="py-1.5 px-2">الشعبة</th><th class="py-1.5 px-2">المهمة</th><th class="py-1.5 px-2">الدرجة</th><th class="py-1.5 px-2">التصنيف</th><th class="py-1.5 px-2">التاريخ</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+        (rows.length > 500 ? '<div class="text-[11px] text-slate-500 mt-2">يُعرض أول ٥٠٠ نتيجة. استعمل الشعبة أو البحث لتضييق القائمة.</div>' : "") + '</div>';
+    document.body.appendChild(ov);
+    const sc = ov.querySelector(".mbk-ares-sc"); if (sc && scroll) sc.scrollTop = scroll;
+};
+(function () {
+    const av = window.mbkARView;
+    window.mbkARView = function (tid) {
+        av.apply(this, arguments);
+        try {
+            const ov = mbk$("mbk-av-ov"), bar = ov && ov.firstElementChild;
+            if (bar && !bar.querySelector("[data-ares]")) { const b = document.createElement("button"); b.setAttribute("data-ares", "1"); b.className = "bg-indigo-700 hover:bg-indigo-800 text-white font-black px-4 py-2 rounded-xl text-sm"; b.textContent = "📋 سجل النتائج"; b.onclick = function () { mbkARResults(tid); }; bar.appendChild(b); }
+        } catch (e) { console.warn(e); }
+    };
+})();
+
+/* ===== v34 — توحيد مخرجات وثيقة التحليل بين المعلم ومن وافق على اطلاعه ===== */
+(function () {
+    const orig = window.mbkAnalysis;
+    window.mbkAnalysis = async function (code) {
+        try {
+            const p = mbkAdCan(code), fx = window.fbx;
+            if (p && p.how === "approved" && fx && p.tid) {
+                const sn = await fx.getDoc(fx.doc(fx.db, "mbk_exam_codes", code));
+                if (sn.exists()) { MBKAD.ext[p.tid] = MBKAD.ext[p.tid] || {}; MBKAD.ext[p.tid][code] = sn.data(); }
+            }
+        } catch (e) { console.warn("fresh session", e); }
+        const r = orig.apply(this, arguments);
+        try {
+            const p2 = mbkAdCan(code);
+            if (p2 && p2.how === "own" && appSettings.currentRole !== "principal") {
+                const D = mbkAnData(code), c = (MBKS.codes || {})[code];
+                if (D && D.questions && c) {
+                    const m = {}; D.questions.forEach(s => { if (s.live && !s.fixed && s.outcomes && s.outcomes.length) m[s.qkey] = s.outcomes.slice(); });
+                    if (Object.keys(m).length && JSON.stringify(m) !== JSON.stringify(c.outLive || {})) { c.outLive = m; mbkSessSet(code, { outLive: m }); }
+                }
+            }
+        } catch (e) { console.warn("outLive", e); }
+        return r;
+    };
 })();
 </script>
 </body>
