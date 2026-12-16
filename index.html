@@ -208,6 +208,13 @@
                         <label class="flex items-start gap-2 text-[11px] text-amber-200 leading-relaxed"><input type="checkbox" id="gateStudentPledge" onchange="mbkPledgeSync()" class="mt-0.5"><span>أتعهد بأنني صاحب هذا الاسم.</span></label>
                         <button id="gateStudentStartBtn" onclick="gateStudentStart()" class="opacity-50 w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition">📝 بدء الامتحان</button>
                     </div>
+                    <div id="gateStudentStepC" class="hidden space-y-2.5">
+                        <div class="text-xs text-slate-300">الامتحان: <strong id="gateStepCName" class="text-amber-300"></strong></div>
+                        <div class="flex gap-2">
+                            <input type="text" id="gateStepCInput" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمزك الشخصي" onkeydown="if(event.key==='Enter') pxEnter()" placeholder="رمزك الشخصي (٦ أرقام)" class="flex-1 min-w-0 bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                            <button id="gateStepCBtn" onclick="pxEnter()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs shadow transition">دخول</button>
+                        </div>
+                    </div>
                     <div id="gateStudentStep3" class="hidden space-y-3 text-center">
                         <div class="text-xs text-slate-300">الطالب: <strong id="gateWaitName" class="text-amber-300"></strong></div>
                         <div id="gateWaitMsg" class="rounded-xl border border-amber-500/40 bg-amber-950/20 text-amber-200 text-xs font-black py-3 px-2">⏳ بانتظار إذن المعلم…</div>
@@ -227,7 +234,7 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٦</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٧</small></div>
         </div>
     </div>
 
@@ -286,8 +293,8 @@
                     <span>المتابعة والإدارة</span>
                 </button>
 
-                <button onclick="switchMainTab('support')" id="nav-btn-support" class="main-nav-btn hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#151e32] hover:bg-[#1e293b] text-amber-300 border border-amber-500/50">
-                    <span>🛟</span><span>حصة دعم</span>
+                <button onclick="switchMainTab('px')" id="nav-btn-px" class="main-nav-btn hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#151e32] hover:bg-[#1e293b] text-amber-300 border border-amber-500/50">
+                    <span id="nav-px-ic">🔒</span><span id="nav-px-t">خاص</span>
                 </button>
 
                 <button onclick="switchMainTab('andocs')" id="nav-btn-andocs" class="main-nav-btn hidden flex items-center justify-center gap-2 py-3 px-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#151e32] hover:bg-[#1e293b] text-indigo-300 border border-indigo-500/50">
@@ -454,23 +461,7 @@
 
         <div id="view-andocs" class="main-view hidden space-y-5"></div>
         <div id="view-chat" class="main-view hidden space-y-5"></div>
-        <div id="view-support" class="main-view hidden space-y-5">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
-                <div class="bg-[#111827] border border-amber-500/40 rounded-2xl p-5 shadow-xl space-y-4">
-                    <h2 class="text-lg font-black text-amber-300 flex items-center gap-2"><span>🛟</span> حصة دعم — لمدير المنصة فقط</h2>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">اختر المحتوى وطلابًا من أي شعبة (فرادى أو شعبة كاملة أو مزيجًا) ثم ولّد رمزًا. نتائج هذه الحصة تظهر هنا فقط، منفصلة عن نتائج الفصول ولا تدخل في الإحصاء.</p>
-                    <div id="mbks-form" class="space-y-4"></div>
-                </div>
-                <div class="bg-[#111827] border border-amber-500/30 rounded-2xl p-5 shadow-xl space-y-3 lg:sticky lg:top-3">
-                    <div class="text-sm font-black text-sky-300">🔑 رموز حصص الدعم</div>
-                    <div id="mbks-codes" class="space-y-3"></div>
-                </div>
-            </div>
-            <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-2">
-                <div class="text-sm font-black text-emerald-300">📊 نتائج حصص الدعم</div>
-                <div id="mbks-results" class="overflow-x-auto"></div>
-            </div>
-        </div>
+        <div id="view-px" class="main-view hidden space-y-5"></div>
 
         <div id="view-challenge" class="main-view space-y-6">
             <div class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl">
@@ -1093,7 +1084,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٦</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٧</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -1189,7 +1180,7 @@
                 import(base + "firebase-auth.js"),
                 import(base + "firebase-firestore.js")
             ]);
-            M = { appM, authM, fsM };
+            M = { appM, authM, fsM }; window.__fbM = M;
         } catch (e) {
             console.error('Firebase load error:', e);
             setBadge('❌ تعذر تحميل خدمة الحفظ السحابي');
@@ -1223,6 +1214,7 @@
                     };
                     // ===== نهاية موضع الإعدادات =====
 
+                    window.__fbC = firebaseConfig;
                     const app = initializeApp(firebaseConfig);
                     const auth = getAuth(app);
                     const db = getFirestore(app);
@@ -5540,7 +5532,6 @@ function mbkTimeStr(ts) { try { return new Date(ts).toLocaleTimeString("ar-OM", 
     window.mergeExamSubmissions = function (docs, quiet) {
         const all = Array.isArray(docs) ? docs : [];
         MBKS.subs = all.filter(d => d && (d.type === "support" || (d.record && d.record.support)));
-        try { mbksRenderResults(); } catch (e) {}
         return mg.call(this, all.filter(d => !(d && (d.type === "support" || (d.record && d.record.support)))), quiet);
     };
     ["mbkDeleteReport", "mbkDeletePlan", "deleteMember", "deleteClassFull", "clearAllSavedResults"].forEach(n => {
@@ -5556,13 +5547,13 @@ function mbkTimeStr(ts) { try { return new Date(ts).toLocaleTimeString("ar-OM", 
         const role = appSettings.currentRole;
         if (role && role !== "student") {
             if (role === "principal" && ["reports", "library", "members"].indexOf(t) < 0) t = "reports";
-            if (t === "support" && role !== "owner") t = "launch";
+            if (t === "px" && role !== "owner") t = "launch";
             if (t === "challenge" && !window.__mbkRunner) t = "launch";
             if (t === "grades") t = "launch";
         }
         if (["challenge", "wheel", "plans", "mockexam"].indexOf(t) < 0 || (t === "mockexam" && !window.__mbkFromLaunch)) { window.__mbkRunner = false; window.__mbkFromLaunch = false; }
         const r = o.call(this, t);
-        try { if (t === "launch") { mbkSessStart(); mbklRender(); mbkSessRender(); } if (t === "support") { mbkSessStart(); mbksForm(); mbksRenderCodes(); mbksRenderResults(); } } catch (e) { console.warn(e); }
+        try { if (t === "launch") { mbkSessStart(); mbklRender(); mbkSessRender(); } } catch (e) { console.warn(e); }
         return r;
     };
     window.mbkHubUpdate = function (tabName) {
@@ -5602,7 +5593,7 @@ function mbkApplyRoleUI() {
     const P = role === "principal", O = role === "owner";
     show("nav-btn-challenge", !P); show("nav-btn-bank", !P); show("nav-btn-students", !P);
     show("nav-btn-reports", !P); show("nav-btn-library", true);
-    show("nav-btn-members", O || P); show("nav-btn-support", O);
+    show("nav-btn-members", O || P); show("nav-btn-px", O);
     document.body.classList.toggle("mbk-ro", P);
     if (P) {
         const rp = mbk$("current-role-prefix"); if (rp) rp.textContent = "🏫 مدير المدرسة (مراقب):";
@@ -5630,7 +5621,7 @@ function mbkSessStart() {
     const fx = window.fbx;
     const col = fx.collection(fx.db, "mbk_exam_codes");
     const q = mbkWide() ? col : fx.query(col, fx.where("createdBy", "==", appSettings.currentMemberId || "none"));
-    MBKS.codesUn = fx.onSnapshot(q, snap => { const c = {}; snap.forEach(d => { c[d.id] = d.data(); }); MBKS.codes = c; mbkSessRender(); mbksRenderCodes(); }, e => console.warn("codes", e));
+    MBKS.codesUn = fx.onSnapshot(q, snap => { const c = {}; snap.forEach(d => { c[d.id] = d.data(); }); MBKS.codes = c; mbkSessRender(); }, e => console.warn("codes", e));
     MBKS.presUn = fx.onSnapshot(fx.collection(fx.db, "mbk_exam_presence"), snap => { const c = {}; snap.forEach(d => { c[d.id] = d.data(); }); MBKS.pres = c; mbkSessRender(); }, e => console.warn("presence", e));
 }
 async function mbkSessSet(code, patch) {
@@ -5824,63 +5815,6 @@ async function mbkWaitCancel() {
     mbk$("gateStudentStep2")?.classList.remove("hidden");
 }
 
-/* ---- support sessions (owner only) ---- */
-function mbksForm() {
-    const box = mbk$("mbks-form"); if (!box || appSettings.currentRole !== "owner") return;
-    const models = (savedMockExamModels || []).map(m => '<option value="' + mbkEsc(m.modelNumber) + '">' + mbkEsc(m.title || ("نموذج " + m.modelNumber)) + '</option>').join("");
-    const tree = Object.keys(classesData).map(cls => '<details class="bg-[#0b1120] border border-slate-800 rounded-xl p-2.5"><summary class="cursor-pointer font-black text-amber-300 text-xs flex items-center gap-2"><input type="checkbox" onclick="event.stopPropagation()" onchange="mbksTogClass(this)" data-cls="' + mbkEsc(cls) + '"> ' + mbkEsc(cls) + ' <span class="text-slate-500">(' + toArabicDigits((classesData[cls] || []).length) + ')</span></summary><div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2 text-xs">' +
-        (classesData[cls] || []).map(n => '<label class="flex items-center gap-2 text-slate-100"><input type="checkbox" class="mbks-chk" data-cls="' + mbkEsc(cls) + '" value="' + mbkEsc(n + " — " + cls) + '"> ' + mbkEsc(n) + '</label>').join("") + '</div></details>').join("");
-    box.innerHTML = '<div><div class="mbkl-lbl">١. الامتحان</div><select id="mbks-model" class="mbkl-sel">' + models + '</select></div><div><div class="mbkl-lbl">٢. الطلاب (من أي شعبة)</div><div class="space-y-1.5">' + (tree || '<span class="text-slate-500 text-xs">لا توجد شعب</span>') + '</div></div><button onclick="mbksCreate()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow">🔑 إنشاء رمز حصة الدعم</button>';
-}
-function mbksTogClass(el) { document.querySelectorAll('.mbks-chk[data-cls="' + el.dataset.cls.replace(/"/g, '\\"') + '"]').forEach(c => c.checked = el.checked); }
-async function mbksCreate() {
-    if (appSettings.currentRole !== "owner") return;
-    const sel = Array.from(document.querySelectorAll(".mbks-chk")).filter(c => c.checked).map(c => c.value);
-    const num = Number(mbk$("mbks-model")?.value);
-    const m = (savedMockExamModels || []).find(x => Number(x.modelNumber) === num);
-    if (!m) { showToast("⚠️ اختر الامتحان", "warning"); return; }
-    if (!sel.length) { showToast("⚠️ اختر طالبًا واحدًا على الأقل", "warning"); return; }
-    try {
-        if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
-        const model = { modelNumber: Number(m.modelNumber), title: m.title || "", questions: JSON.parse(JSON.stringify(m.questions || [])) };
-        const code = await mbkMakeCode({ type: "support", mode: "free", className: "حصة دعم", students: sel, model, active: true, allowed: null,
-            teacherName: appSettings.currentUserName || "", createdBy: appSettings.currentMemberId || "", createdAt: Date.now(), updatedAt: Date.now() });
-        if (!code) { showToast("❌ تعذر توليد رمز فريد", "error"); return; }
-        try { mbkLog("support", "إنشاء حصة دعم " + code); } catch (e) {}
-        showToast("✅ رمز حصة الدعم: " + code, "success");
-    } catch (e) { showToast("❌ تعذر الإنشاء: " + (e.code || e.message), "error"); }
-}
-function mbksRenderCodes() {
-    const box = mbk$("mbks-codes"); if (!box) return;
-    const rows = Object.values(MBKS.codes).filter(c => c && c.type === "support").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    box.innerHTML = rows.length === 0 ? '<div class="text-[11px] text-slate-500">لا توجد رموز بعد</div>' : rows.map(c => '<div class="flex flex-wrap items-center justify-between gap-2 bg-[#0b1120] border border-slate-800 rounded-xl px-3 py-2 text-xs"><div><span class="font-mono text-lg font-black tracking-widest text-amber-300">' + mbkEsc(c.code) + '</span> <span class="text-slate-400 mx-2">نموذج ' + mbkEsc(c.model && c.model.modelNumber) + ' • ' + toArabicDigits((c.students || []).length) + ' طالب</span><span class="font-black">' + (c.active ? "🟢 مفتوح" : "🔴 مغلق") + '</span></div><div class="flex gap-1.5">' +
-        '<button onclick="mbkCopy(\'' + mbkEsc(c.code) + '\')" class="bg-slate-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">📋 نسخ</button>' +
-        (c.active ? '<button onclick="mbkSessClose(\'' + c.code + '\')" class="bg-amber-600 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">⏸ إغلاق</button>' : '<button onclick="mbkSessOpen(\'' + c.code + '\',false)" class="bg-emerald-600 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">▶ فتح</button>') +
-        '<button onclick="mbkSessDelete(\'' + c.code + '\')" class="bg-rose-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">🗑 حذف</button></div></div>').join("");
-}
-function mbksRenderResults() {
-    const box = mbk$("mbks-results"); if (!box || appSettings.currentRole !== "owner") return;
-    const rows = (MBKS.subs || []).slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
-    box.innerHTML = rows.length === 0 ? '<div class="text-[11px] text-slate-500">لا توجد نتائج بعد</div>' : '<table class="w-full text-xs text-right"><thead><tr class="text-slate-400 border-b border-slate-700"><th class="p-2">الطالب</th><th class="p-2">النموذج</th><th class="p-2">الدرجة</th><th class="p-2">الوقت</th><th class="p-2">إجراءات</th></tr></thead><tbody>' +
-        rows.map(d => '<tr class="border-b border-slate-800"><td class="p-2 font-black text-white">' + mbkEsc(d.studentName) + '</td><td class="p-2 text-slate-300">' + mbkEsc(d.modelNumber) + '</td><td class="p-2 font-black text-emerald-400">' + toArabicDigits(d.score) + ' / ' + toArabicDigits(d.maxScore) + '</td><td class="p-2 text-slate-400">' + mbkEsc(new Date(d.ts || 0).toLocaleString("ar-OM")) + '</td><td class="p-2"><button onclick="mbksPrint(\'' + mbkEsc(examSubmissionId(d.code, d.studentName)).replace(/'/g, "") + '\')" class="bg-amber-400 text-slate-950 font-black px-2.5 py-1 rounded-lg text-[11px]">🖨 طباعة</button> <button onclick="mbksDelete(\'' + mbkEsc(d.code) + '\',this.dataset.n)" data-n="' + mbkEsc(d.studentName) + '" class="bg-rose-700 text-white font-black px-2.5 py-1 rounded-lg text-[11px]">🗑 حذف</button></td></tr>').join("") + '</tbody></table>';
-}
-function mbksPrint(sid) {
-    const d = (MBKS.subs || []).find(x => examSubmissionId(x.code, x.studentName) === sid || mbkEsc(examSubmissionId(x.code, x.studentName)) === sid);
-    if (!d) return;
-    const r = d.record || {};
-    const rowsH = (r.details || []).map((q, i) => '<tr><td>' + (i + 1) + '</td><td>' + mbkEsc(q.question) + '</td><td>' + mbkEsc(q.studentAnswer) + '</td><td>' + mbkEsc(q.correctAnswer) + '</td><td>' + (q.isCorrect ? "✔" : "✘") + '</td><td>' + mbkEsc(q.mark) + ' / ' + mbkEsc(q.maxMark) + '</td></tr>').join("");
-    mbkPrintHtml("تقرير حصة دعم", '<h2>تقرير حصة دعم — ' + mbkEsc(d.studentName) + '</h2><p>الدرجة: <b>' + mbkEsc(d.score) + ' / ' + mbkEsc(d.maxScore) + '</b> — النموذج ' + mbkEsc(d.modelNumber) + '</p><table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:12px"><tr><th>#</th><th>السؤال</th><th>إجابة الطالب</th><th>الإجابة الصحيحة</th><th>النتيجة</th><th>الدرجة</th></tr>' + rowsH + '</table>');
-}
-async function mbksDelete(code, name) {
-    if (appSettings.currentRole !== "owner") return;
-    if (!(await mbkConfirmWithPin("حذف نتيجة حصة الدعم", "ستُحذف نتيجة (" + name + ") نهائيًا."))) return;
-    try {
-        await window.fbx.deleteDoc(window.fbx.doc(window.fbx.db, "mbk_exam_submissions", examSubmissionId(code, name)));
-        MBKS.subs = MBKS.subs.filter(d => !(d.code === code && d.studentName === name));
-        if (window.__lastSubDocs) window.__lastSubDocs = window.__lastSubDocs.filter(d => !(d.code === code && d.studentName === name));
-        mbksRenderResults(); showToast("🗑 تم الحذف", "success");
-    } catch (e) { showToast("❌ تعذر الحذف", "error"); }
-}
 </script>
 <style>
 #mbk-exit-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#052e16;border-top:2px solid #34d399;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;color:#d1fae5;font-weight:800;font-size:14px}
@@ -5902,16 +5836,7 @@ var MBK_EXIT = { t: null, left: 0, ok: false };
     };
     const pl = window.printLatestAttempt;
     window.printLatestAttempt = function () { if (window.__studentMode) mbkExitPause(); return pl.apply(this, arguments); };
-    const rr = window.renderOfficialReportToDom;
-    window.renderOfficialReportToDom = function (rec) { if (rec && rec.support) rec = mbkSupportRec(rec); return rr.call(this, rec); };
 })();
-function mbkSupportRec(rec) {
-    const full = String(rec.studentName || ""), i = full.lastIndexOf(" — ");
-    const o = Object.assign({}, rec);
-    if (i > 0) { o.studentName = full.slice(0, i); o.className = full.slice(i + 3); }
-    o.activityTitle = "حصة دعم - نموذج (" + toArabicDigits(rec.modelNumber) + ")";
-    return o;
-}
 function mbkExitBar() {
     let b = document.getElementById("mbk-exit-bar");
     if (!b) { b = document.createElement("div"); b.id = "mbk-exit-bar"; b.className = "no-print"; document.body.appendChild(b); }
@@ -5938,13 +5863,6 @@ function mbkExitNow() {
     mbkExitPause(true);
     try { logoutCurrentUser(); } catch (e) { location.reload(); }
 }
-/* ---- support report: same green official template ---- */
-window.mbksPrint = function (sid) {
-    const d = (MBKS.subs || []).find(x => examSubmissionId(x.code, x.studentName) === sid || mbkEsc(examSubmissionId(x.code, x.studentName)) === sid);
-    if (!d || !d.record) return;
-    renderOfficialReportToDom(Object.assign({}, d.record, { support: true }));
-    triggerPrintArea("official-print-area");
-};
 </script>
 <style>
 .mbk-bigcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;letter-spacing:.12em;color:#fcd34d;font-size:clamp(34px,9vw,60px);line-height:1.1;text-shadow:0 0 18px rgba(252,211,77,.25)}
@@ -6358,10 +6276,6 @@ window.mbkSessRender = function () {
     const rows = Object.values(MBKS.codes).filter(c => c && c.type !== "support" && (wide || c.createdBy === me)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     mbkSessCards(rows, "mbkl-sess");
 };
-window.mbksRenderCodes = function () {
-    const rows = Object.values(MBKS.codes).filter(c => c && c.type === "support").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    mbkSessCards(rows, "mbks-codes");
-};
 function mbkCodeFull(code) {
     const c = MBKS.codes[code]; let ov = mbk$("mbk-codefull"); if (ov) ov.remove();
     ov = document.createElement("div"); ov.id = "mbk-codefull"; ov.className = "no-print";
@@ -6627,8 +6541,6 @@ function mbkSemChanged() {
 </script>
 <script>
 
-/* ===== v14 — حصة الدعم بنظام «التحدي» ===== */
-var MBKX = { kind: "test", src: "bank", pick: "", sel: {} };
 window.mbkbGoNew = function (kind, backTo) { MBKB.back = true; MBKB.backTo = backTo || "launch"; window.__mbkFromLaunch = false; switchMainTab("bank"); mbkbNew(kind); };
 window.mbkbClose = function () {
     const c = MBKB.cur, sid = c && c.id, kind = c && c.kind;
@@ -6636,64 +6548,11 @@ window.mbkbClose = function () {
     mbk$("mbkb-editor")?.classList.add("hidden"); mbk$("mbkb-root")?.classList.remove("hidden");
     if (MBKB.back) {
         MBKB.back = false; const to = MBKB.backTo || "launch";
-        if (sid) { if (to === "support") { MBKX.kind = kind; MBKX.src = "bank"; MBKX.pick = "B:" + sid; } else { MBKL.kind = kind; MBKL.src = "bank"; MBKL.pick = "B:" + sid; } }
+        if (sid) { { MBKL.kind = kind; MBKL.src = "bank"; MBKL.pick = "B:" + sid; } }
         switchMainTab(to); return;
     }
     mbkBankRender();
 };
-function mbksSet(k, v) { MBKX[k] = v; if (k === "kind") { MBKX.src = "bank"; MBKX.pick = ""; } if (k === "src") MBKX.pick = ""; mbksForm(); }
-function mbksSelected() { return Array.from(document.querySelectorAll(".mbks-chk")).filter(c => c.checked).map(c => c.value); }
-window.mbksForm = function () {
-    const box = mbk$("mbks-form"); if (!box || appSettings.currentRole !== "owner") return;
-    const keep = mbksSelected(); if (document.querySelector(".mbks-chk")) { MBKX.sel = {}; keep.forEach(v => MBKX.sel[v] = 1); }
-    const open = Array.from(document.querySelectorAll("#mbks-form details")).filter(d => d.open).map(d => d.dataset.cls);
-    const S = MBKX;
-    const chip = (on, fn, t) => '<button onclick="' + fn + '" class="hub-btn px-4 py-2 rounded-xl border text-xs sm:text-sm font-black transition ' + (on ? "active" : "") + '">' + t + '</button>';
-    const sel = (id, fn, opts, val) => '<select id="' + id + '" onchange="' + fn + '" class="mbkl-sel">' + opts.map(o => '<option value="' + mbkEsc(o[0]) + '"' + (o[0] === val ? " selected" : "") + '>' + mbkEsc(o[1]) + '</option>').join("") + '</select>';
-    let n = 1; const L = () => toArabicDigits(n++) + ". ";
-    let h = '<div><div class="mbkl-lbl">' + L() + 'نوع المحتوى</div><div class="flex flex-wrap gap-2">' + [["test", "📝 اختبار"], ["activity", "🎯 نشاط"], ["remedial", "🩹 خطة علاجية"], ["enrich", "🚀 خطة إثرائية"]].map(k => chip(S.kind === k[0], "mbksSet('kind','" + k[0] + "')", k[1])).join("") + '</div></div>';
-    const items = mbkBankList(S.kind);
-    h += '<div><div class="mbkl-lbl">' + L() + 'المحتوى</div><div class="flex flex-wrap items-center gap-2">' + chip(S.src === "bank", "mbksSet('src','bank')", "🏦 من البنك") + (S.kind === "test" ? chip(S.src === "random", "mbksSet('src','random')", "🎲 نموذج عشوائي جديد") + chip(S.src === "old", "mbksSet('src','old')", "🗂 النماذج التجريبية القديمة") : "") +
-        '<button onclick="mbkbGoNew(\'' + S.kind + '\',\'support\')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-black px-4 py-2 rounded-xl text-xs">➕ إنشاء ' + MBK_KIND_LABEL[S.kind] + ' جديد</button></div>';
-    if (S.src === "bank") {
-        if (items.length) { const opts = items.map(it => ["B:" + it.id, mbkDispName(it.name) + " (" + toArabicDigits((it.questions || []).length) + " سؤال) — " + mbkSemName(mbkItemSem(it))]); if (!opts.some(o => o[0] === S.pick)) S.pick = opts[0][0]; h += '<div class="mt-2">' + sel("mbks-pick", "MBKX.pick=this.value", opts, S.pick) + '</div>'; }
-        else h += '<div class="text-[11px] text-amber-300 mt-2">لا يوجد في البنك ' + MBK_KIND_LABEL[S.kind] + ' للفصل المختار — أنشئ واحدًا أو بدّل الفصل</div>';
-    } else if (S.src === "old") {
-        const opts = (savedMockExamModels || []).filter(m => !m.bankTemp).map(m => [String(m.modelNumber), m.title || ("نموذج " + m.modelNumber)]);
-        if (!opts.some(o => o[0] === S.pick)) S.pick = opts.length ? opts[0][0] : "";
-        h += '<div class="mt-2">' + (opts.length ? sel("mbks-pick", "MBKX.pick=this.value", opts, S.pick) : '<span class="text-[11px] text-slate-400">لا توجد نماذج قديمة</span>') + '</div>';
-    } else h += '<div class="text-[11px] text-slate-400 mt-2">سيُنشأ نموذج جديد بأسئلة عشوائية من دروس الفصل الأول</div>';
-    h += '</div>';
-    const tree = Object.keys(classesData).map(cls => '<details data-cls="' + mbkEsc(cls) + '"' + (open.indexOf(cls) >= 0 ? " open" : "") + ' class="bg-[#0b1120] border border-slate-800 rounded-xl p-2.5"><summary class="cursor-pointer font-black text-amber-300 text-xs flex items-center gap-2"><input type="checkbox" onclick="event.stopPropagation()" onchange="mbksTogClass(this)" data-cls="' + mbkEsc(cls) + '"> ' + mbkEsc(cls) + ' <span class="text-slate-500">(' + toArabicDigits((classesData[cls] || []).length) + ')</span></summary><div class="grid grid-cols-1 sm:grid-cols-2 gap-1 mt-2 text-xs">' +
-        (classesData[cls] || []).map(nm => { const v = nm + " — " + cls; return '<label class="flex items-center gap-2 text-slate-100"><input type="checkbox" class="mbks-chk" data-cls="' + mbkEsc(cls) + '" value="' + mbkEsc(v) + '"' + (S.sel[v] ? " checked" : "") + '> ' + mbkEsc(nm) + '</label>'; }).join("") + '</div></details>').join("");
-    h += '<div><div class="mbkl-lbl">' + L() + 'الطلاب (من أي شعبة)</div><div class="space-y-1.5">' + (tree || '<span class="text-slate-500 text-xs">لا توجد شعب</span>') + '</div></div>';
-    h += '<button onclick="mbksCreate()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-5 py-3 rounded-xl text-sm shadow">🔑 إنشاء رمز حصة الدعم</button>';
-    box.innerHTML = h;
-};
-window.mbksCreate = async function () {
-    if (appSettings.currentRole !== "owner") return;
-    const S = MBKX, sel = mbksSelected();
-    if (!sel.length) { showToast("⚠️ اختر طالبًا واحدًا على الأقل", "warning"); return; }
-    try {
-        if (!(await mbkWaitCloud())) { showToast("❌ تعذر الاتصال بالخدمة", "error"); return; }
-        let model;
-        if (S.src === "bank") { const it = MBKB.items[(S.pick || "").slice(2)]; if (!it) { showToast("⚠️ اختر المحتوى من البنك", "warning"); return; } model = mbkBankToModel(it); }
-        else if (S.src === "old") { const m = (savedMockExamModels || []).find(x => String(x.modelNumber) === String(S.pick)); if (!m) { showToast("⚠️ اختر النموذج", "warning"); return; } model = { modelNumber: Number(m.modelNumber), sem: Number(m.sem) || 1, title: m.title || "", questions: JSON.parse(JSON.stringify(m.questions || [])) }; }
-        else {
-            if (mbkSem() === 2) { showToast("ℹ️ النموذج العشوائي للفصل الأول فقط. اختر محتوى من البنك للفصل الثاني.", "warning"); return; }
-            generateMockExamModel(true, false); syncAllToCloud(); model = currentExamModelSnapshot(); model.sem = 1;
-        }
-        if (JSON.stringify(model).length > 900000) { showToast("⚠️ حجم المحتوى كبير (الصور)", "error"); return; }
-        const code = await mbkMakeCode({ type: "support", kind: S.kind, sem: model.sem || mbkSem(), mode: "free", className: "حصة دعم", students: sel, model, active: true, allowed: null,
-            teacherName: appSettings.currentUserName || "", createdBy: appSettings.currentMemberId || "", createdByName: appSettings.currentUserName || "", createdAt: Date.now(), updatedAt: Date.now() });
-        if (!code) { showToast("❌ تعذر توليد رمز فريد", "error"); return; }
-        MBKL.lastCode = code;
-        try { mbkLog("support", "إنشاء حصة دعم " + code); } catch (e) {}
-        showToast("✅ رمز حصة الدعم: " + code, "success");
-        mbksRenderCodes();
-    } catch (e) { showToast("❌ تعذر الإنشاء: " + (e.code || e.message), "error"); }
-};
-
 /* ===== v14 — إحصاء أعمال المعلمين ===== */
 var MBKMON = { period: "all" };
 function mbkRecKind(r) {
@@ -6754,7 +6613,7 @@ function mbkWorksHtml(id, forPrint) {
     const sw = window.switchMainTab;
     window.switchMainTab = function (t) {
         const r = sw.apply(this, arguments);
-        try { if (t === "support") { mbksForm(); mbksRenderCodes(); } if (t === "members") mbkRenderMonitor(); } catch (e) {}
+        try { if (t === "members") mbkRenderMonitor(); } catch (e) {}
         return r;
     };
 })();
@@ -7627,7 +7486,7 @@ async function mbkSetReview(code, mode) {
     if (!(appSettings.currentRole === "owner" || c.createdBy === appSettings.currentMemberId)) { showToast("⛔ هذه الجلسة ليست لك", "error"); return; }
     await mbkSessSet(code, { review: mode });
     c.review = mode;
-    try { mbkSessRender(); } catch (e) {} try { mbksRenderCodes(); } catch (e) {}
+    try { mbkSessRender(); } catch (e) {}
     showToast("✅ إتاحة التصحيح للطلاب: " + (MBK_REV.find(x => x[0] === mode) || [0, mode])[1], "success");
 }
 (function () {
@@ -8416,7 +8275,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٣٦";
+const MBK_APP_VER = "٣٧";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -8846,7 +8705,7 @@ window.mbkIsClosed = function (c) {
     if (c.mode !== "permit") return true;
     return !!c.closedAt || (Date.now() - (c.createdAt || 0) > 86400000);
 };
-window.mbkToggleClosed = function (boxId) { MBK_SHOWCLOSED[boxId] = !MBK_SHOWCLOSED[boxId]; try { mbkSessRender(); mbksRenderCodes(); } catch (e) {} };
+window.mbkToggleClosed = function (boxId) { MBK_SHOWCLOSED[boxId] = !MBK_SHOWCLOSED[boxId]; try { mbkSessRender(); } catch (e) {} };
 (function () {
     const card = window.mbkSessCardHtml;
     window.mbkSessCardHtml = function (c, opt) {
@@ -9223,5 +9082,192 @@ window.mbkbPreviewCur = function () {
     catch (e) { showToast("⚠️ تعذرت المعاينة: " + e.message, "error"); }
 };
 </script>
+<script>
+/* ===== v37 ===== */
+const PXC = n => "mbk_px_" + n;
+var PXS = { cfg: {}, n: 0, st: null };
+/* إطار اختبار بملء الشاشة أو مخفي */
+function pxFrame(html, cfg, host) {
+    const id = "f" + (++PXS.n); PXS.cfg[id] = cfg;
+    const fr = document.createElement("iframe"); fr.setAttribute("title", "الاختبار");
+    fr.style.cssText = host ? "width:100%;height:100%;border:0;display:block" : "position:fixed;left:-3000px;top:0;width:900px;height:900px;border:0;visibility:hidden";
+    if (!host) { fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1; }
+    return new Promise((res, rej) => {
+        const to = setTimeout(() => rej(new Error("timeout")), 20000);
+        cfg.cb = Object.assign({ ready: w => { clearTimeout(to); res(w); } }, cfg.cb || {});
+        cfg.cb.ready = w => { clearTimeout(to); delete PXS.cfg[id]; res(w); };
+        fr.srcdoc = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><script>window.PX=parent.PXS.cfg["' + id + '"]</' + 'script>');
+        (host || document.body).appendChild(fr);
+    });
+}
+function pxOver() {
+    let o = mbk$("px-over"); if (o) o.remove();
+    o = document.createElement("div"); o.id = "px-over"; o.className = "no-print";
+    o.style.cssText = "position:fixed;inset:0;z-index:9000;background:#0e1c37";
+    document.body.appendChild(o); document.body.style.overflow = "hidden"; return o;
+}
+function pxOverClose() { const o = mbk$("px-over"); if (o) o.remove(); document.body.style.overflow = ""; }
+function pxWait(p, ms) { return Promise.race([p, new Promise((r, j) => setTimeout(() => j(new Error("timeout")), ms || 15000))]); }
+async function pxGet(c, id) { const fx = window.fbx, s = await pxWait(fx.getDoc(fx.doc(fx.db, PXC(c), id))); return s.exists() ? s.data() : null; }
+function pxMsgs(msgs, reps, mine, other) {
+    return (msgs || []).map(m => [m, mine, "var(--tint)"]).concat((reps || []).map(m => [m, other, "var(--okt)"])).sort((a, b) => a[0].ts - b[0].ts)
+        .map(x => '<div style="background:' + x[2] + ';border-radius:10px;padding:10px 14px;margin-bottom:8px"><b>' + x[1] + '</b><p style="margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere">' + mbkEsc(x[0].t) + '</p></div>').join("");
+}
+
+/* ---- الطالب ---- */
+(function () {
+    const lk = window.gateStudentLookup;
+    let pend = null;
+    const box = () => mbk$("gateStudentStepC");
+    window.gateStudentLookup = async function () {
+        const el = box(); if (el) el.classList.add("hidden"); pend = null;
+        const code = mbkNormExamCode((mbk$("gateExamCodeInput") || {}).value || "");
+        if (/^SM\d{6}$/.test(code) && mbkLockLeft("exam") <= 0) {
+            const btn = mbk$("gateStudentLookupBtn"); if (btn) btn.disabled = true;
+            try {
+                if (await mbkWaitCloud()) {
+                    const s = await pxGet("s", code);
+                    if (s) {
+                        mbkClearFail("exam"); pend = { sm: code, s }; pendingExam = null;
+                        mbk$("gateStudentStep2")?.classList.add("hidden");
+                        mbk$("gateStepCName").textContent = s.title; mbk$("gateStepCInput").value = "";
+                        el.classList.remove("hidden"); mbk$("gateStepCInput").focus(); return;
+                    }
+                }
+            } catch (e) { console.warn(e && e.code); } finally { if (btn) btn.disabled = false; }
+        }
+        return lk.apply(this, arguments);
+    };
+    window.pxEnter = async function () {
+        if (!pend) return;
+        const code = mbkNormDigits(mbk$("gateStepCInput").value || "").replace(/\s+/g, "");
+        if (!/^\d{6}$/.test(code)) { showToast("⚠️ اكتب رمزك الشخصي (٦ أرقام)", "warning"); return; }
+        const left = mbkLockLeft("exam"); if (left > 0) { showToast("⛔ محاولات كثيرة، انتظر " + left + " ثانية", "error"); return; }
+        const btn = mbk$("gateStepCBtn"); btn.disabled = true;
+        try {
+            const tid = pend.sm + "_" + code, t = await pxGet("t", tid);
+            if (!t || t.off) { mbkNoteFail("exam"); showToast("❌ الرمز الشخصي غير صحيح", "error"); return; }
+            mbkClearFail("exam");
+            const ks = Array.from({ length: t.open }, (_, i) => i + 1);
+            const subs = await Promise.all(ks.map(k => pxGet("a", tid + "_" + k)));
+            if (!subs[0] && !pend.s.active) { showToast("⛔ الجلسة مغلقة، راجع معلمك", "error"); return; }
+            const q = await pxGet("q", t.exam); if (!q) throw new Error("no exam");
+            PXS.st = { tid, t, subs, html: q.html, f: { n: t.name, c: t.cls, s: "مدرسة أدم للبنين (٥ - ١٠)" } };
+            if (!subs[0]) await take(1); else await view(1);
+        } catch (e) { pxOverClose(); showToast("❌ تعذر الدخول، تحقق من الإنترنت ثم أعد المحاولة", "error"); console.warn(e && (e.code || e.message)); }
+        finally { btn.disabled = false; }
+    };
+    async function take(k) {
+        stopIdle();
+        const S = PXS.st, dk = "mbk_px_d_" + S.tid + "_" + k;
+        await pxFrame(S.html, { mode: "take", stu: 1, f: S.f, only: (S.t.only || {})[k] || null, auto: k > 1, draft: dk, cb: {
+            submit: async (ans, dur) => {
+                const fx = window.fbx, ref = fx.doc(fx.db, PXC("a"), S.tid + "_" + k);
+                const rec = { tid: S.tid, k, ans: JSON.stringify(ans), dur, ts: Date.now() };
+                try { await pxWait(fx.setDoc(ref, rec)); S.subs[k - 1] = rec; }
+                catch (e) {
+                    let old = null; try { old = await pxGet("a", S.tid + "_" + k); } catch (x) {}
+                    if (!old) return { ok: false, msg: "تعذر الإرسال. إجاباتك محفوظة على هذا الجهاز، تحقق من الإنترنت ثم اضغط «تسليم» مرة أخرى." };
+                    S.subs[k - 1] = old;
+                }
+                try { localStorage.removeItem(dk); } catch (e) {}
+                try { await view(k); } catch (e) { exit("✅ وصلت إجاباتك. ادخل من جديد لرؤية نتيجتك"); }
+                return { ok: true };
+            }
+        } }, pxOver());
+    }
+    async function view(k) {
+        const S = PXS.st;
+        if (!S.key) S.key = (await pxGet("k", S.tid)).key;
+        if (S.msgs === undefined) { const m = await pxGet("m", S.tid); S.msgs = (m && m.msgs) || []; }
+        const b = (cb, x, t, go) => '<button class="' + (go ? "go" : "alt") + '" data-cb="' + cb + '" data-x="' + x + '"' + (go ? ' style="background:#ffd23e;color:#16222c;margin-top:18px"' : "") + '>' + t + '</button>';
+        const done = S.subs.filter(Boolean).length;
+        let acts = "";
+        if (done > 1) acts += S.subs.map((s, i) => s && i + 1 !== k ? b("tab", i + 1, i ? "الإعادة " + toArabicDigits(i) : "النتيجة الأساسية") : "").join("");
+        if (done < S.t.open) acts += b("again", S.t.open, "ابدأ إعادة الأسئلة الخاطئة", 1);
+        acts += b("exit", "", "خروج");
+        const box = () => '<div class="q"><h2 style="margin-bottom:12px">رسالة إلى المعلم</h2><div id="pxl">' + pxMsgs(S.msgs, S.t.rep, "أنت", "المعلم") + '</div><textarea id="pxm" maxlength="1500" aria-label="رسالة إلى المعلم" placeholder="اكتب ملاحظة أو طلبًا"></textarea><div class="step" style="justify-content:flex-start;padding-top:12px"><button class="go" data-cb="send">إرسال</button><span id="pxs" role="status"></span></div></div>';
+        const w = await pxFrame(S.html, { mode: "view", stu: 1, f: S.f, key: S.key, a: JSON.parse(S.subs[k - 1].ans), g: (S.t.marks || {})[k] || {}, only: (S.t.only || {})[k] || null,
+            head: k > 1 ? "نتيجة الإعادة " + toArabicDigits(k - 1) : "النتيجة", acts, msg: box(), cb: {
+                tab: x => view(+x), again: x => take(+x).catch(() => showToast("❌ تعذر الفتح", "error")), exit: () => exit(),
+                send: async () => {
+                    const d = w.document, t = d.getElementById("pxm"), s = d.getElementById("pxs"), v = t.value.trim(); if (!v) { t.focus(); return; }
+                    s.textContent = "جارٍ الإرسال…";
+                    const next = S.msgs.concat([{ t: v, ts: Date.now() }]);
+                    try { const fx = window.fbx; await pxWait(fx.setDoc(fx.doc(fx.db, PXC("m"), S.tid), { msgs: next })); S.msgs = next; t.value = ""; s.textContent = "وصلت رسالتك"; d.getElementById("pxl").innerHTML = pxMsgs(S.msgs, S.t.rep, "أنت", "المعلم"); }
+                    catch (e) { s.textContent = "تعذر الإرسال، أعد المحاولة"; }
+                }
+            } }, pxOver());
+        startIdle(w);
+    }
+    /* قفل صفحة النتيجة بعد ٥ دقائق دون استخدام */
+    let idle = null, last = 0;
+    function stopIdle() { if (idle) clearInterval(idle); idle = null; }
+    function startIdle(w) {
+        stopIdle(); last = Date.now(); const hit = () => { if (Date.now() - last < PXS.idle) last = Date.now(); };
+        ["pointerdown", "pointermove", "keydown", "scroll", "touchstart", "wheel"].forEach(e => w.addEventListener(e, hit, { passive: true, capture: true }));
+        const chk = () => { if (idle && Date.now() - last >= PXS.idle) exit("🔒 أُقفلت الصفحة لعدم الاستخدام. ادخل ببياناتك للعودة إليها"); };
+        idle = setInterval(chk, 1000); w.document.addEventListener("visibilitychange", chk);
+    }
+    PXS.idle = 5 * 60000;
+    function exit(msg) {
+        stopIdle(); pxOverClose(); PXS.st = null; pend = null;
+        box()?.classList.add("hidden"); ["gateExamCodeInput", "gateStepCInput"].forEach(i => { const e = mbk$(i); if (e) e.value = ""; });
+        if (msg) showToast(msg, "info");
+    }
+})();
+
+/* ---- تبويب المدير ---- */
+var PXA = { ctx: null, busy: false, user: null };
+(function () {
+    const msg = h => { const b = mbk$("view-px"); if (b) b.innerHTML = '<div class="bg-[#111827] border border-slate-700 rounded-2xl p-6 max-w-xl mx-auto text-center space-y-4 text-slate-200 text-sm leading-loose">' + h + '</div>'; };
+    const B = (fn, t) => '<button onclick="' + fn + '" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-3 rounded-xl text-sm">' + t + '</button>';
+    const own = () => appSettings.currentRole === "owner";
+    async function auth() {
+        if (PXA.auth) return PXA.auth;
+        if (!(await mbkWaitCloud())) throw new Error("offline");
+        const M = window.__fbM, app = M.appM.initializeApp(window.__fbC, "px");
+        PXA.auth = M.authM.getAuth(app); PXA.db = M.fsM.getFirestore(app); await PXA.auth.authStateReady(); return PXA.auth;
+    }
+    window.pxTab = async function (show) {
+        if (!own() || PXA.busy) return; PXA.busy = true;
+        try {
+            const a = await auth(); PXA.user = a.currentUser;
+            if (!a.currentUser) { msg('<p>يلزم تسجيل الدخول بحساب Google مرة واحدة على هذا الجهاز.</p>' + B("pxSign()", "الدخول بحساب Google")); return; }
+            if (PXA.ctx) return;
+            if (show) msg("<p>جارٍ التحميل…</p>");
+            const F = window.__fbM.fsM, s = await pxWait(F.getDoc(F.doc(PXA.db, PXC("app"), "ui")));
+            if (!s.exists()) { msg('<p>اختر ملف التجهيز لتفعيل هذا التبويب.</p><input type="file" accept=".json,application/json" aria-label="ملف التجهيز" onchange="pxInstall(this.files[0])" class="block mx-auto text-xs"><div id="px-inst" role="status"></div>'); return; }
+            PXA.ctx = { db: PXA.db, fx: window.__fbM.fsM, box: mbk$("view-px"), ver: s.data().ver };
+            new Function("PXX", s.data().js)(PXA.ctx);
+        } catch (e) {
+            PXA.ctx = null; const c = e && (e.code || e.message);
+            msg(c === "permission-denied" ? '<p>هذا الحساب غير مصرّح له: <b dir="ltr">' + mbkEsc((PXA.user && PXA.user.email) || "") + '</b></p>' + B("pxOut()", "الدخول بحساب آخر") : '<p>تعذر الاتصال، تحقق من الإنترنت.</p>' + B("pxTab(true)", "إعادة المحاولة") + '<p class="text-xs text-slate-500" dir="ltr">' + mbkEsc(c) + '</p>');
+        } finally { PXA.busy = false; }
+    };
+    window.pxSign = async function () {
+        const A = window.__fbM.authM;
+        try { await A.signInWithPopup(PXA.auth, new A.GoogleAuthProvider()); pxTab(true); }
+        catch (e) { if (!/popup-closed|cancelled-popup/.test(e.code || "")) showToast("❌ تعذر الدخول: " + (e.code || e.message), "error"); }
+    };
+    window.pxOut = async function () { try { await window.__fbM.authM.signOut(PXA.auth); } catch (e) {} PXA.ctx = null; pxTab(true); };
+    window.pxInstall = async function (file) {
+        const st = t => { const e = mbk$("px-inst"); if (e) e.textContent = t; };
+        if (!file) return;
+        let d; try { d = JSON.parse(await file.text()); if (d.kind !== "mbk-px" || !d.ui || !d.exams.length) throw 0; } catch (e) { st("هذا ليس ملف التجهيز الصحيح."); return; }
+        const F = window.__fbM.fsM, put = (c, id, v) => pxWait(F.setDoc(F.doc(PXA.db, PXC(c), id), v), 40000);
+        try {
+            let i = 0;
+            for (const x of d.exams) { st("جارٍ الحفظ: " + toArabicDigits(++i) + " من " + toArabicDigits(d.exams.length)); const m = Object.assign({}, x); delete m.html; await put("q", x.id, { html: x.html }); await put("app", "x_" + x.id, m); }
+            await put("app", "ui", { js: d.ui, ver: d.ver });
+            PXA.ctx = null; showToast("✅ اكتمل التجهيز", "success"); pxTab(true);
+        } catch (e) { st("تعذر الحفظ: " + (e.code || e.message) + ". أعد اختيار الملف."); }
+    };
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) { const r = sw.apply(this, arguments); if (t === "px" && own()) pxTab(true); return r; };
+    const ui = window.mbkApplyRoleUI;
+    window.mbkApplyRoleUI = function () { const r = ui.apply(this, arguments); if (own()) setTimeout(() => pxTab(false), 1500); return r; };
+})();
+</script>
 </body>
-</html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="4dcb23c3-0178-43bf-bc5a-88b72e1b571a" data-app-host="app.netlify.com"></script>
+</html>
