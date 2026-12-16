@@ -234,7 +234,7 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٧</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٨</small></div>
         </div>
     </div>
 
@@ -1084,7 +1084,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٧</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٨</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -8275,7 +8275,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٣٧";
+const MBK_APP_VER = "٣٨";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -9083,7 +9083,7 @@ window.mbkbPreviewCur = function () {
 };
 </script>
 <script>
-/* ===== v37 ===== */
+/* ===== v38 ===== */
 const PXC = n => "mbk_px_" + n;
 var PXS = { cfg: {}, n: 0, st: null };
 /* إطار اختبار بملء الشاشة أو مخفي */
@@ -9099,6 +9099,11 @@ function pxFrame(html, cfg, host) {
         fr.srcdoc = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><script>window.PX=parent.PXS.cfg["' + id + '"]</' + 'script>');
         (host || document.body).appendChild(fr);
     });
+}
+/* أزرار صفحة النتيجة ثابتة أسفل الشاشة */
+function pxBar(w) {
+    const a = w.document.getElementById("acts"); a.style.cssText = "position:fixed;bottom:0;left:0;right:0;z-index:9;margin:0;padding:10px 16px;background:#0e1c37;border-top:1px solid #8fabe4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center";
+    a.querySelectorAll("button").forEach(b => { b.style.marginTop = "0"; }); w.document.body.style.paddingBottom = (a.offsetHeight + 16) + "px";
 }
 function pxOver() {
     let o = mbk$("px-over"); if (o) o.remove();
@@ -9158,7 +9163,7 @@ function pxMsgs(msgs, reps, mine, other) {
         finally { btn.disabled = false; }
     };
     async function take(k) {
-        stopIdle();
+        stopIdle(); unfollow();
         const S = PXS.st, dk = "mbk_px_d_" + S.tid + "_" + k;
         await pxFrame(S.html, { mode: "take", stu: 1, f: S.f, only: (S.t.only || {})[k] || null, auto: k > 1, draft: dk, cb: {
             submit: async (ans, dur) => {
@@ -9180,15 +9185,15 @@ function pxMsgs(msgs, reps, mine, other) {
         const S = PXS.st;
         if (!S.key) S.key = (await pxGet("k", S.tid)).key;
         if (S.msgs === undefined) { const m = await pxGet("m", S.tid); S.msgs = (m && m.msgs) || []; }
-        const b = (cb, x, t, go) => '<button class="' + (go ? "go" : "alt") + '" data-cb="' + cb + '" data-x="' + x + '"' + (go ? ' style="background:#ffd23e;color:#16222c;margin-top:18px"' : "") + '>' + t + '</button>';
+        const b = (cb, x, t, go) => '<button class="' + (go ? "go" : "alt") + '" data-cb="' + cb + '" data-x="' + x + '"' + (go ? ' style="background:#ffd23e;color:#16222c"' : "") + '>' + t + '</button>';
         const done = S.subs.filter(Boolean).length;
-        let acts = "";
+        const actsOf = () => { let acts = "";
         if (done > 1) acts += S.subs.map((s, i) => s && i + 1 !== k ? b("tab", i + 1, i ? "الإعادة " + toArabicDigits(i) : "النتيجة الأساسية") : "").join("");
         if (done < S.t.open) acts += b("again", S.t.open, "ابدأ إعادة الأسئلة الخاطئة", 1);
-        acts += b("exit", "", "خروج");
+        return acts + b("exit", "", "خروج"); };
         const box = () => '<div class="q"><h2 style="margin-bottom:12px">رسالة إلى المعلم</h2><div id="pxl">' + pxMsgs(S.msgs, S.t.rep, "أنت", "المعلم") + '</div><textarea id="pxm" maxlength="1500" aria-label="رسالة إلى المعلم" placeholder="اكتب ملاحظة أو طلبًا"></textarea><div class="step" style="justify-content:flex-start;padding-top:12px"><button class="go" data-cb="send">إرسال</button><span id="pxs" role="status"></span></div></div>';
         const w = await pxFrame(S.html, { mode: "view", stu: 1, f: S.f, key: S.key, a: JSON.parse(S.subs[k - 1].ans), g: (S.t.marks || {})[k] || {}, only: (S.t.only || {})[k] || null,
-            head: k > 1 ? "نتيجة الإعادة " + toArabicDigits(k - 1) : "النتيجة", acts, msg: box(), cb: {
+            head: k > 1 ? "نتيجة الإعادة " + toArabicDigits(k - 1) : "النتيجة", acts: actsOf(), msg: box(), cb: {
                 tab: x => view(+x), again: x => take(+x).catch(() => showToast("❌ تعذر الفتح", "error")), exit: () => exit(),
                 send: async () => {
                     const d = w.document, t = d.getElementById("pxm"), s = d.getElementById("pxs"), v = t.value.trim(); if (!v) { t.focus(); return; }
@@ -9198,7 +9203,24 @@ function pxMsgs(msgs, reps, mine, other) {
                     catch (e) { s.textContent = "تعذر الإرسال، أعد المحاولة"; }
                 }
             } }, pxOver());
-        startIdle(w);
+        pxBar(w); startIdle(w); follow(k, w, actsOf); return w;
+    }
+    /* متابعة بطاقة الطالب: الإذن بالإعادة والرد والتقدير تظهر دون خروج */
+    let unf = null;
+    function unfollow() { if (unf) { try { unf(); } catch (e) {} } unf = null; }
+    function follow(k, w, actsOf) {
+        unfollow(); const S = PXS.st, fx = window.fbx;
+        unf = fx.onSnapshot(fx.doc(fx.db, PXC("t"), S.tid), async d => {
+            const t = d.exists() ? d.data() : null; if (!t || PXS.st !== S) return;
+            const o = S.t, J = JSON.stringify; S.t = t;
+            if (J(o.marks || {}) !== J(t.marks || {})) {
+                const y = w.scrollY, v = (w.document.getElementById("pxm") || {}).value || ""; unfollow();
+                try { const n = await view(k); n.document.getElementById("pxm").value = v; n.scrollTo(0, y); } catch (e) {}
+                return;
+            }
+            if (o.open !== t.open) { w.document.getElementById("acts").innerHTML = actsOf(); pxBar(w); }
+            if (J(o.rep || []) !== J(t.rep || [])) w.document.getElementById("pxl").innerHTML = pxMsgs(S.msgs, t.rep, "أنت", "المعلم");
+        }, e => console.warn("t", e && e.code));
     }
     /* قفل صفحة النتيجة بعد ٥ دقائق دون استخدام */
     let idle = null, last = 0;
@@ -9211,7 +9233,7 @@ function pxMsgs(msgs, reps, mine, other) {
     }
     PXS.idle = 5 * 60000;
     function exit(msg) {
-        stopIdle(); pxOverClose(); PXS.st = null; pend = null;
+        stopIdle(); unfollow(); pxOverClose(); PXS.st = null; pend = null;
         box()?.classList.add("hidden"); ["gateExamCodeInput", "gateStepCInput"].forEach(i => { const e = mbk$(i); if (e) e.value = ""; });
         if (msg) showToast(msg, "info");
     }
