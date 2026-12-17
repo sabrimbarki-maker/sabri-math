@@ -234,7 +234,7 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٨</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٩</small></div>
         </div>
     </div>
 
@@ -1084,7 +1084,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٨</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٩</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -8275,7 +8275,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٣٨";
+const MBK_APP_VER = "٣٩";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -9083,7 +9083,7 @@ window.mbkbPreviewCur = function () {
 };
 </script>
 <script>
-/* ===== v38 ===== */
+/* ===== v39 ===== */
 const PXC = n => "mbk_px_" + n;
 var PXS = { cfg: {}, n: 0, st: null };
 /* إطار اختبار بملء الشاشة أو مخفي */
@@ -9095,7 +9095,7 @@ function pxFrame(html, cfg, host) {
     return new Promise((res, rej) => {
         const to = setTimeout(() => rej(new Error("timeout")), 20000);
         cfg.cb = Object.assign({ ready: w => { clearTimeout(to); res(w); } }, cfg.cb || {});
-        cfg.cb.ready = w => { clearTimeout(to); delete PXS.cfg[id]; res(w); };
+        cfg.cb.ready = w => { clearTimeout(to); delete PXS.cfg[id]; if (host) MBKLK.watch(w); res(w); };
         fr.srcdoc = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><script>window.PX=parent.PXS.cfg["' + id + '"]</' + 'script>');
         (host || document.body).appendChild(fr);
     });
@@ -9104,6 +9104,17 @@ function pxFrame(html, cfg, host) {
 function pxBar(w) {
     const a = w.document.getElementById("acts"); a.style.cssText = "position:fixed;bottom:0;left:0;right:0;z-index:9;margin:0;padding:10px 16px;background:#0e1c37;border-top:1px solid #8fabe4;display:flex;flex-wrap:wrap;gap:8px;justify-content:center";
     a.querySelectorAll("button").forEach(b => { b.style.marginTop = "0"; }); w.document.body.style.paddingBottom = (a.offsetHeight + 16) + "px";
+}
+/* شريط أرقام الأسئلة: أصفر ينتظر التقدير، أحمر نقصت درجته */
+function pxStrip(w, stu) {
+    const d = w.document, st = d.createElement("style"), nv = d.createElement("nav"), arts = [...d.querySelectorAll("#rev article")];
+    st.textContent = "#qs{position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1.5px solid var(--line)}#qs>div{max-width:860px;margin:auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:5px}#qs button{flex:0 0 42px;min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:6px;padding:0;font-size:15px}#qs .no{background:var(--redt);border-color:var(--red);color:var(--red);font-weight:700}#qs .wait{background:var(--yel);border-color:#8a6a00;color:#16222c;font-weight:700}@media(max-width:700px){#qs>div{flex-wrap:nowrap;overflow-x:auto}}";
+    d.head.appendChild(st); nv.id = "qs"; nv.setAttribute("aria-label", "أرقام الأسئلة");
+    nv.innerHTML = "<div>" + arts.map(a => '<button type="button" data-q="' + a.id.slice(1) + '">' + toArabicDigits(a.id.slice(1)) + '</button>').join("") + "</div>";
+    d.getElementById("msg").before(nv);
+    nv.onclick = e => { const b = e.target.closest("[data-q]"); if (b) { const a = d.getElementById("c" + b.dataset.q); w.scrollTo(0, a.getBoundingClientRect().top + w.scrollY - nv.offsetHeight); } };
+    const up = () => nv.querySelectorAll("button").forEach(b => { const m = d.querySelector("#c" + b.dataset.q + " .mk"), c = m ? (m.matches(".wait") ? "wait" : m.matches(".no") ? "no" : "") : ""; b.className = c; b.setAttribute("aria-label", "السؤال " + toArabicDigits(b.dataset.q) + (c === "wait" ? (stu ? "، بانتظار تقدير المعلم" : "، ينتظر تقديرك") : c ? "، نقصت درجته" : "")); });
+    up(); const f = nv.querySelector(".wait"); if (f) { f.scrollIntoView({ block: "nearest", inline: "center" }); w.scrollTo(0, 0); } return up;
 }
 function pxOver() {
     let o = mbk$("px-over"); if (o) o.remove();
@@ -9203,7 +9214,7 @@ function pxMsgs(msgs, reps, mine, other) {
                     catch (e) { s.textContent = "تعذر الإرسال، أعد المحاولة"; }
                 }
             } }, pxOver());
-        pxBar(w); startIdle(w); follow(k, w, actsOf); return w;
+        pxBar(w); pxStrip(w, 1); startIdle(w); follow(k, w, actsOf); return w;
     }
     /* متابعة بطاقة الطالب: الإذن بالإعادة والرد والتقدير تظهر دون خروج */
     let unf = null;
@@ -9252,7 +9263,7 @@ var PXA = { ctx: null, busy: false, user: null };
         PXA.auth = M.authM.getAuth(app); PXA.db = M.fsM.getFirestore(app); await PXA.auth.authStateReady(); return PXA.auth;
     }
     window.pxTab = async function (show) {
-        if (!own() || PXA.busy) return; PXA.busy = true;
+        if (!own() || PXA.busy || MBKLK.open !== "px") return; PXA.busy = true;
         try {
             const a = await auth(); PXA.user = a.currentUser;
             if (!a.currentUser) { msg('<p>يلزم تسجيل الدخول بحساب Google مرة واحدة على هذا الجهاز.</p>' + B("pxSign()", "الدخول بحساب Google")); return; }
@@ -9260,10 +9271,11 @@ var PXA = { ctx: null, busy: false, user: null };
             if (show) msg("<p>جارٍ التحميل…</p>");
             const F = window.__fbM.fsM, s = await pxWait(F.getDoc(F.doc(PXA.db, PXC("app"), "ui")));
             if (!s.exists()) { msg('<p>اختر ملف التجهيز لتفعيل هذا التبويب.</p><input type="file" accept=".json,application/json" aria-label="ملف التجهيز" onchange="pxInstall(this.files[0])" class="block mx-auto text-xs"><div id="px-inst" role="status"></div>'); return; }
+            if (MBKLK.open !== "px") return;
             PXA.ctx = { db: PXA.db, fx: window.__fbM.fsM, box: mbk$("view-px"), ver: s.data().ver };
             new Function("PXX", s.data().js)(PXA.ctx);
         } catch (e) {
-            PXA.ctx = null; const c = e && (e.code || e.message);
+            PXA.ctx = null; if (MBKLK.open !== "px") return; const c = e && (e.code || e.message);
             msg(c === "permission-denied" ? '<p>هذا الحساب غير مصرّح له: <b dir="ltr">' + mbkEsc((PXA.user && PXA.user.email) || "") + '</b></p>' + B("pxOut()", "الدخول بحساب آخر") : '<p>تعذر الاتصال، تحقق من الإنترنت.</p>' + B("pxTab(true)", "إعادة المحاولة") + '<p class="text-xs text-slate-500" dir="ltr">' + mbkEsc(c) + '</p>');
         } finally { PXA.busy = false; }
     };
@@ -9288,7 +9300,225 @@ var PXA = { ctx: null, busy: false, user: null };
     const sw = window.switchMainTab;
     window.switchMainTab = function (t) { const r = sw.apply(this, arguments); if (t === "px" && own()) pxTab(true); return r; };
     const ui = window.mbkApplyRoleUI;
-    window.mbkApplyRoleUI = function () { const r = ui.apply(this, arguments); if (own()) setTimeout(() => pxTab(false), 1500); return r; };
+    window.mbkApplyRoleUI = function () { const r = ui.apply(this, arguments); return r; };
+})();
+
+/* ===== v39 — اختبارات جاهزة في البنك (نسخ كاملة تُشغَّل كما هي) ===== */
+var MBKREL = { items: {}, un: null, cb: null };
+(function () { try { MBK_QT.rel = "سؤال تفاعلي"; } catch (e) {} })();
+/* نص عادي من سؤال فيه رموز رياضية */
+function relPlain(h) {
+    const d = document.createElement("div"); d.innerHTML = String(h == null ? "" : h).replace(/<br\s*\/?>/g, "؛ ");
+    d.querySelectorAll(".fr").forEach(f => { const c = f.children; f.replaceWith(" " + (c[0] ? c[0].textContent : "") + "/" + (c[1] ? c[1].textContent : "") + " "); });
+    d.querySelectorAll(".rd").forEach(x => { const i = x.querySelector(":scope>sup"), s = x.querySelector(":scope>span"); x.replaceWith((i ? "الجذر التكعيبي(" : "√(") + (s ? s.textContent : "") + ")"); });
+    d.querySelectorAll("sup").forEach(x => { const t = x.textContent; x.replaceWith(({ "٢": "²", "٣": "³" })[t] || "^" + t); });
+    d.querySelectorAll("svg").forEach(x => { const t = x.querySelector("text"), l = x.getAttribute("aria-label"); x.replaceWith(l || (t ? "√" + t.textContent : "[شكل]")); });
+    d.querySelectorAll("p,div").forEach(x => x.append(" ")); return d.textContent.replace(/\s+/g, " ").trim();
+}
+async function relGet(c, id) { const fx = window.fbx, s = await pxWait(fx.getDoc(fx.doc(fx.db, c, id)), 20000); if (!s.exists()) throw new Error("not-found"); return s.data(); }
+const REL_C = {};
+function relHtml(id) { return REL_C["h" + id] || (REL_C["h" + id] = relGet("mbk_rel_h", id).then(d => d.html).catch(e => { delete REL_C["h" + id]; throw e; })); }
+function relKey(id) { return REL_C["k" + id] || (REL_C["k" + id] = relGet("mbk_rel_k", id).then(d => d.key).catch(e => { delete REL_C["k" + id]; throw e; })); }
+const REL_E = {};
+function relEng(id) { return REL_E[id] || (REL_E[id] = Promise.all([relHtml(id), relKey(id)]).then(x => pxFrame(x[0], { mode: "calc", key: x[1] })).catch(e => { delete REL_E[id]; throw e; })); }
+function relItem(x) { return { id: "R_" + x.id, rel: x.id, num: 0, kind: "test", sem: x.sem || 1, name: x.name, questions: x.questions || [], skill: "", grade: x.grade, year: x.year, updatedAt: 0 }; }
+function relFind(id) { const x = /^R_/.test(id || "") ? MBKREL.items[id.slice(2)] : null; return x && x.on ? relItem(x) : null; }
+const relWait = r => (r.details || []).filter(d => d.wait && !d.manual);
+const relBtn = (cb, t, go) => '<button class="' + (go ? "go" : "alt") + '" data-cb="' + cb + '"' + (go ? ' style="background:#ffd23e;color:#16222c"' : "") + '>' + t + '</button>';
+
+/* ---- البنك والتنفيذ ---- */
+(function () {
+    const st = window.mbkBankStart;
+    window.mbkBankStart = function () {
+        st.apply(this, arguments);
+        if (MBKREL.un || !window.fbx || !mbkIsStaff() || appSettings.currentRole === "principal") return;
+        const fx = window.fbx;
+        MBKREL.un = fx.onSnapshot(fx.collection(fx.db, "mbk_rel"), q => { const o = {}; q.forEach(d => { o[d.id] = d.data(); }); MBKREL.items = o; try { mbkBankRender(); mbklRender(); } catch (e) {} if (MBKREL.cb) try { MBKREL.cb(); } catch (e) {} }, e => console.warn("rel", e));
+    };
+    const lo = window.logoutCurrentUser;
+    window.logoutCurrentUser = function () { try { if (MBKREL.un) MBKREL.un(); } catch (e) {} MBKREL.un = null; MBKREL.items = {}; return lo.apply(this, arguments); };
+    const ls = window.mbkBankList; let own = false;
+    const rels = () => Object.values(MBKREL.items).filter(x => x && x.on && (MBKB.allSem || (x.sem || 1) === mbkSem())).map(relItem).sort((a, b) => a.grade - b.grade || String(b.year).localeCompare(String(a.year)) || a.name.localeCompare(b.name, "ar"));
+    window.mbkBankList = function (kind) { const l = ls.apply(this, arguments); return kind === "test" && !own ? l.concat(rels()) : l; };
+    const pk = window.mbklPickedItem; window.mbklPickedItem = function () { return relFind((MBKL.pick || "").slice(2)) || pk.apply(this, arguments); };
+    const tm = window.mbkBankToModel;
+    window.mbkBankToModel = function (it) { if (!it || !it.rel) return tm.apply(this, arguments); return { modelNumber: mbkNewNum(), sem: it.sem, title: it.name, bankId: it.id, bankName: it.name, bankKind: "test", bankSkill: "", rel: it.rel, questions: JSON.parse(JSON.stringify(it.questions)) }; };
+    const rn = window.mbkbRun;
+    window.mbkbRun = function (id) { if (!/^R_/.test(id)) return rn.apply(this, arguments); if (!relFind(id)) return; MBKL.kind = "test"; MBKL.src = "bank"; MBKL.pick = "B:" + id; MBKL.mode = ""; MBKL.deliv = "code"; switchMainTab("launch"); };
+    const br = window.mbkBankRender;
+    window.mbkBankRender = function () {
+        own = true; try { br.apply(this, arguments); } finally { own = false; }
+        const root = mbk$("mbkb-root"), L = rels(); if (!root || MBKB.cur || MBKB.kind !== "test" || !L.length) return;
+        const b = (fn, t, cl) => '<button onclick="' + fn + '" class="' + cl + ' text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">' + t + '</button>';
+        root.insertAdjacentHTML("beforeend", '<div id="mbk-rels" class="grid grid-cols-1 xl:grid-cols-2 gap-3 mt-3">' + L.map(it => '<div class="bg-[#0b1120] border border-sky-900 rounded-xl p-3 space-y-2"><div><div class="font-black text-white text-sm">' + mbkEsc(it.name) + '</div><div class="text-[11px] text-slate-400">الصف ' + MBK_ORD[it.grade] + ' • ' + mbkEsc(it.year) + ' • ' + toArabicDigits(it.questions.length) + ' سؤالًا • ' + toArabicDigits(mbkItemTotal(it)) + ' درجة • ' + mbkSemName(it.sem) + '</div></div><div class="flex flex-wrap gap-1.5">' +
+            b("mbkbRun('" + it.id + "')", "▶ تنفيذ", "bg-emerald-600 hover:bg-emerald-700") + b("relPreview('" + it.rel + "')", "👁 معاينة", "bg-sky-600 hover:bg-sky-700") + '</div></div>').join("") + '</div>');
+    };
+    const rs = window.mbklRunScreen;
+    window.mbklRunScreen = async function () {
+        const S = MBKL, it = S.src === "bank" ? window.mbklPickedItem() : null; if (!it || !it.rel) return rs.apply(this, arguments);
+        if (!S.cls || !S.stu) { showToast("⚠️ اختر الفصل والطالب", "warning"); return; }
+        const m = window.mbkBankToModel(it); m.bankTemp = true; savedMockExamModels = (savedMockExamModels || []).filter(x => !(x.bankTemp && x.rel)); savedMockExamModels.push(m);
+        try { await relTake(m, S.cls, S.stu, "mbk_rel_d_scr_" + it.rel + "_" + S.cls + "_" + S.stu, async rec => { resultsData.unshift(rec); latestSavedAttempt = rec; syncAllToCloud(); renderReportsTable(); pxOverClose(); showToast("✅ حُفظت النتيجة: " + toArabicDigits(rec.score) + " / " + toArabicDigits(rec.maxScore), "success"); return { ok: true }; }, true); }
+        catch (e) { pxOverClose(); showToast("❌ تعذر فتح الاختبار، تحقق من الإنترنت", "error"); }
+    };
+})();
+async function relPreview(id) {
+    const o = pxOver(), x = MBKREL.items[id];
+    try {
+        const w = await pxFrame(await relHtml(id), { mode: "view", f: {}, key: await relKey(id), a: {}, g: {}, head: x.name, acts: relBtn("exit", "رجوع"), cb: { exit: pxOverClose } }, o);
+        w.document.querySelectorAll("#score,#pend,#who,.mk,.give").forEach(e => e.remove()); pxBar(w); pxStrip(w);
+    } catch (e) { pxOverClose(); showToast("❌ تعذر الفتح، تحقق من الإنترنت", "error"); }
+}
+
+/* ---- الحل والتصحيح الآلي ---- */
+function relRecord(m, cls, stu, ans, g) {
+    const rec = { id: "MOCK_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8), refId: "MBK-" + Math.floor(100000 + Math.random() * 900000), type: "mockexam", modelNumber: m.modelNumber, lessonId: "", activityTitle: "",
+        studentName: stu, className: cls, teacherName: classOwnersData[cls] || SUPERVISOR_NAME, score: g.s, maxScore: g.m, date: new Date().toLocaleDateString("ar-OM"), rel: m.rel, ans: JSON.stringify(ans), g: {},
+        details: g.per.map((q, i) => { const mq = m.questions[i] || {}; const d = { lesson: "", question: mq.text || toArabicDigits(q.n), studentAnswer: relPlain(q.a), correctAnswer: relPlain(q.c), isCorrect: q.s >= q.p, mark: q.s, maxMark: q.p, outcomes: [], level: mq.level || "", diff: mq.diff || "" }; if (q.w) { d.wait = true; d.auto = q.s; } return d; }) };
+    mbkRecPost(rec); return rec;
+}
+async function relTake(m, cls, stu, draft, done, exit) {
+    const o = pxOver();
+    const w = await pxFrame(await relHtml(m.rel), { mode: "take", stu: 1, f: { n: stu, c: cls, s: "مدرسة أدم للبنين (٥ - ١٠)" }, draft, cb: {
+        submit: async ans => {
+            const fail = { ok: false, msg: "تعذر الإرسال. إجاباتك محفوظة على هذا الجهاز، تحقق من الإنترنت ثم اضغط «تسليم» مرة أخرى." };
+            try { const e = await relEng(m.rel), g = JSON.parse(JSON.stringify(e.px.rep({ a: ans }))), r = await done(relRecord(m, cls, stu, ans, g)); if (!r.ok) return fail; }
+            catch (e) { console.warn("rel submit", e); return fail; }
+            try { localStorage.removeItem(draft); } catch (e) {} return { ok: true };
+        }, exit: pxOverClose
+    } }, o);
+    if (exit) { const b = w.document.createElement("button"); b.className = "alt"; b.dataset.cb = "exit"; b.textContent = "رجوع"; b.style.marginInlineStart = "10px"; w.document.getElementById("start").after(b); }
+}
+(function () {
+    const ens = window.enterStudentMode;
+    window.enterStudentMode = function (code, data, name, existing) {
+        const r = ens.apply(this, arguments), m = data && data.model;
+        if (m && m.rel) try { const h = document.querySelector("#view-mockexam h2"), w = h.parentElement.parentElement; h.textContent = m.bankName; w.querySelectorAll("span,p").forEach(e => e.classList.add("hidden")); } catch (e) {}
+        if (m && m.rel && !existing) relTake(m, data.className, name, "mbk_rel_d_" + code + "_" + name, async rec => {
+            const x = await pxWait(window.__mbkRawSubmit.call(window.examBridge, rec), 25000); if (!x || !(x.ok || x.exists)) return { ok: false };
+            const fin = x.exists ? x.record : rec; resultsData = [fin]; latestSavedAttempt = fin; pxOverClose(); checkStudentMockExamLockStatus(); const bx = mbk$("mbk-stu-result"); if (bx) bx.scrollIntoView({ block: "start" });
+            showToast("✅ وصل عملك إلى معلمك", "success"); try { mbkExitStart(30); } catch (e) {} return { ok: true };
+        }).catch(e => { console.warn("rel", e); pxOverClose(); showToast("❌ تعذر فتح الاختبار، تحقق من الإنترنت ثم أعد الدخول", "error"); setTimeout(() => location.reload(), 2500); });
+        return r;
+    };
+    /* بطاقة الطالب: التصحيح حسب مفتاح الجلسة */
+    const rv = window.mbkStuReviewHtml;
+    window.mbkStuReviewHtml = function (sub) {
+        if (!sub || !sub.rel) return rv.apply(this, arguments);
+        const n = relWait(sub).length, md = appSettings.examReview || "off";
+        const p = n ? '<div class="text-xs font-black text-amber-300 bg-[#0b1120] border border-amber-500/40 rounded-xl p-3">أسئلة بانتظار تقدير معلمك: ' + toArabicDigits(n) + '، وقد تزيد درجتك بعدها.</div>' : "";
+        if (md === "off") return p + rv.apply(this, arguments);
+        if (md === "wrong" && !sub.details.some(d => !d.isCorrect)) return p + rv.apply(this, arguments);
+        return p + '<div class="text-center"><button onclick="relReview()" class="bg-sky-600 hover:bg-sky-700 text-white font-black px-5 py-2.5 rounded-xl text-sm">' + (md === "all" ? "عرض تصحيح الاختبار" : "عرض تصحيح أخطائي") + '</button></div>';
+    };
+    window.relReview = async function () {
+        const s = mbkStuLocked(), md = appSettings.examReview; if (!s || !(md === "all" || md === "wrong")) return; try { mbkExitPause(); } catch (e) {}
+        const only = md === "wrong" ? s.details.map((d, i) => d.isCorrect ? 0 : i + 1).filter(Boolean) : null;
+        await relOpen(s, { stu: 1, only, head: only ? "تصحيح أخطائي" : "النتيجة", acts: relBtn("exit", "رجوع"), cb: { exit: pxOverClose } });
+    };
+})();
+/* فتح عمل محفوظ */
+async function relOpen(r, cfg) {
+    const o = pxOver();
+    try {
+        const w = await pxFrame(await relHtml(r.rel), Object.assign({ mode: "view", f: { n: r.studentName, c: r.className }, key: await relKey(r.rel), a: JSON.parse(r.ans || "{}"), g: Object.assign({}, r.g) }, cfg), o), d = w.document;
+        r.details.forEach((q, i) => { if (!q.manual) return; const c = d.getElementById("c" + (i + 1)), m = c && c.querySelector(".mk"); if (!m) return; m.textContent = toArabicDigits(q.mark) + " من " + toArabicDigits(q.maxMark); m.className = "mk " + (q.isCorrect ? "ok" : "no"); const v = c.querySelector(".give"); if (v) v.remove(); });
+        if (cfg.only) { d.getElementById("score").remove(); d.getElementById("pend").remove(); } else relHead(w, r);
+        pxBar(w); w.relUp = pxStrip(w, cfg.stu); return w;
+    } catch (e) { console.warn(e); pxOverClose(); showToast("❌ تعذر الفتح، تحقق من الإنترنت", "error"); }
+}
+function relHead(w, r) { const n = relWait(r).length; w.document.getElementById("score").innerHTML = toArabicDigits(r.score) + " <small>من " + toArabicDigits(r.maxScore) + "</small>"; w.document.getElementById("pend").textContent = n ? "أسئلة بانتظار تقدير المعلم: " + toArabicDigits(n) : "اكتمل التصحيح."; }
+
+/* ---- معلم الجلسة: عرض العمل والتقدير ---- */
+(function () {
+    const sv = window.mbkCorrSave;
+    window.mbkCorrSave = async function (r) {
+        await sv.apply(this, arguments);
+        if (r && r.rel && r.code) { const fx = window.fbx; await fx.setDoc(fx.doc(fx.db, "mbk_exam_submissions", examSubmissionId(r.code, r.studentName)), { record: r, score: r.score }, { merge: true }); }
+    };
+    const op = window.mbkCorrOpen;
+    window.mbkCorrOpen = async function (id, keep) {
+        const r = resultsData.find(x => x.id === id);
+        if (!r || !r.rel || keep || !mbkCorrCan(r)) return op.apply(this, arguments);
+        const w = await relOpen(r, { head: r.bankName || "النتيجة", acts: relBtn("exit", "رجوع") + relBtn("hand", "تصحيح يدوي"), cb: {
+            exit: () => { pxOverClose(); try { mbkSessRender(); } catch (e) {} }, hand: () => { pxOverClose(); op.call(window, id); },
+            mark: async (n, v) => {
+                const t = resultsData.find(x => x.id === id), d = t && t.details[n - 1]; if (!d) return;
+                t.g = Object.assign({}, t.g, { [n]: v }); d.mark = (Number(d.auto) || 0) + v; d.isCorrect = d.mark >= d.maxMark; delete d.wait;
+                setTimeout(() => { relHead(w, t); w.relUp && w.relUp(); }, 0);
+                try { await mbkCorrSave(t); } catch (e) { showToast("❌ تعذر حفظ التقدير، أعد المحاولة", "error"); }
+            } } });
+    };
+    const row = window.mbkRSecRow;
+    window.mbkRSecRow = function (r) {
+        const h = row.apply(this, arguments), n = r && r.rel ? relWait(r).length : 0;
+        return n ? h.replace(' / ' + toArabicDigits(Number(r.maxScore) || 40) + '</td>', ' / ' + toArabicDigits(Number(r.maxScore) || 40) + '<div class="text-[11px] text-amber-300">تنتظر تقديرك: ' + toArabicDigits(n) + '</div></td>') : h;
+    };
+    const cd = window.mbkSessCardHtml;
+    window.mbkSessCardHtml = function (c) {
+        const h = cd.apply(this, arguments); if (!c || !c.model || !c.model.rel) return h;
+        const n = (resultsData || []).filter(r => r && r.code === c.code && r.rel && relWait(r).length).length; if (!n) return h;
+        return h.replace('<div class="flex flex-wrap justify-center gap-1.5">', '<div class="text-xs font-black text-amber-300 text-center">أعمال تنتظر تقديرك: ' + toArabicDigits(n) + ' (من «النتائج والتقارير»، زر «تصحيح»)</div><div class="flex flex-wrap justify-center gap-1.5">');
+    };
+})();
+
+/* ===== v39 — قفل التبويبات الخاصة بمدير المنصة برمزه السري ===== */
+var MBKLK = { open: "", last: 0, idle: 5 * 60000, t: null, frag: null };
+(function () {
+    const T = { members: "view-members", px: "view-px" }, own = () => appSettings.currentRole === "owner";
+    const card = t => '<form id="mbk-lk-' + t + '" onsubmit="mbkLkOpen(event,\'' + t + '\')" class="bg-[#111827] border border-slate-700 rounded-2xl p-6 max-w-sm mx-auto text-center space-y-4"><div class="text-4xl">🔒</div><label class="block text-sm font-black text-slate-200">هذا التبويب مقفل. اكتب رمزك السري لفتحه.<input type="password" name="mbk-lk" autocomplete="new-password" class="mt-3 w-full bg-[#1e293b] border border-slate-600 text-white font-mono text-center text-base rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400"></label><button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black px-5 py-3 rounded-xl text-sm">فتح</button></form>';
+    function shutMembers() {
+        const v = mbk$("view-members"); if (!v || MBKLK.frag) return;
+        ["memberCreatedCard", "invite-created-card", "mbk-mon-detail"].forEach(i => { const e = mbk$(i); if (e) { e.innerHTML = ""; e.classList.add("hidden"); } });
+        v.querySelectorAll("input").forEach(i => { if (i.type !== "checkbox") i.value = ""; });
+        MBKLK.frag = document.createDocumentFragment(); while (v.firstChild) MBKLK.frag.appendChild(v.firstChild);
+        v.innerHTML = card("members");
+    }
+    function backMembers() { const v = mbk$("view-members"); if (!v || !MBKLK.frag) return; v.innerHTML = ""; v.appendChild(MBKLK.frag); MBKLK.frag = null; }
+    function shutPx() {
+        try { if (PXA.ctx && PXA.ctx.stop) PXA.ctx.stop(); } catch (e) {} PXA.ctx = null;
+        const v = mbk$("view-px"); if (v) { v.onclick = v.onchange = v.onsubmit = v.onkeydown = null; v.innerHTML = card("px"); }
+        mbk$("px-print")?.remove(); const a = mbk$("nav-px-t"), b = mbk$("nav-px-ic"); if (a) a.textContent = "خاص"; if (b) b.textContent = "🔒";
+    }
+    function shut(t) { if (t === "members") shutMembers(); else if (t === "px") shutPx(); }
+    window.mbkLkShut = function (msg) {
+        const t = MBKLK.open; MBKLK.open = ""; clearInterval(MBKLK.t); if (!t) return;
+        pxOverClose(); mbk$("mbk-ask-cancel")?.click(); ["mbk-bans-ov", "mbk-ban-ov", "mbk-entry-ov"].forEach(i => mbk$(i)?.remove());
+        shut(t); if (msg) showToast("🔒 قُفل التبويب لعدم الاستخدام", "info");
+    };
+    window.mbkLkOpen = async function (ev, t) {
+        ev.preventDefault(); const f = ev.target, i = f.querySelector("input"), b = f.querySelector("button"), v = i.value; if (!v || !own()) return;
+        const left = mbkLockLeft("tablock"); if (left > 0) { i.value = ""; showToast("⛔ محاولات كثيرة، انتظر " + toArabicDigits(left) + " ثانية", "error"); return; }
+        b.disabled = true;
+        try {
+            if (!(await mbkWaitCloud())) throw new Error("offline");
+            const me = appSettings.currentMemberId, m = await pxWait(mbkGetMember(me)), h = await mbkHash(me, mbkNormPin(v));
+            if (!f.isConnected) return;
+            if (!m || m.pinHash !== h) { mbkNoteFail("tablock"); i.value = ""; i.focus(); showToast("❌ الرمز السري غير صحيح", "error"); return; }
+            mbkClearFail("tablock"); MBKLK.open = t; MBKLK.last = Date.now(); clearInterval(MBKLK.t); MBKLK.t = setInterval(chk, 1000);
+            if (t === "members") backMembers(); else mbk$("view-px").innerHTML = "";
+            switchMainTab(t);
+        } catch (e) { showToast("❌ تعذر التحقق، تحقق من الإنترنت", "error"); } finally { b.disabled = false; }
+    };
+    const chk = () => { if (MBKLK.open && Date.now() - MBKLK.last >= MBKLK.idle) mbkLkShut(true); };
+    const hit = () => { if (MBKLK.open && Date.now() - MBKLK.last < MBKLK.idle) MBKLK.last = Date.now(); };
+    MBKLK.watch = w => ["pointerdown", "pointermove", "keydown", "scroll", "touchstart", "wheel"].forEach(e => w.addEventListener(e, hit, { passive: true, capture: true }));
+    MBKLK.watch(window); document.addEventListener("visibilitychange", chk);
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) {
+        if (own()) { if (MBKLK.open && MBKLK.open !== t) mbkLkShut(); if (T[t] && MBKLK.open !== t) shut(t); }
+        const r = sw.apply(this, arguments);
+        if (own() && T[t] && MBKLK.open !== t) { const i = document.querySelector("#mbk-lk-" + t + " input"); if (i) i.focus(); }
+        return r;
+    };
+    const ui = window.mbkApplyRoleUI;
+    window.mbkApplyRoleUI = function () { const r = ui.apply(this, arguments); if (own()) { if (MBKLK.open !== "members") shutMembers(); if (MBKLK.open !== "px") shutPx(); } else backMembers(); return r; };
+    const lo = window.logoutCurrentUser; window.logoutCurrentUser = function () { mbkLkShut(); return lo.apply(this, arguments); };
+})();
+/* طباعة الطالب: بطاقة النتيجة فقط ما لم تُتح كل الإجابات */
+(function () {
+    const pl = window.printLatestAttempt;
+    window.printLatestAttempt = function () { if (window.__studentMode && mbkStuLocked() && appSettings.examReview !== "all") { try { mbkExitPause(); } catch (e) {} mbkStuPrint(); return; } return pl.apply(this, arguments); };
 })();
 </script>
 </body>
