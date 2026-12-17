@@ -122,6 +122,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>body.mbk-mt #mandatory-login-gate .mbk-gh ~ *:not(#gate-maint):not(.mbk-foot),body.mbk-mt .mbk-gh-sub{display:none!important}body.mbk-mt.mbk-mts:not(.mbk-mto) #mandatory-login-gate .mbk-gh ~ div#gate-pane-student.space-y-3,body.mbk-mt.mbk-mto #mandatory-login-gate .mbk-gh ~ div#gate-pane-staff.space-y-3{display:block!important}body.mbk-in #mbk-pwa-pill{display:none!important}body:has(#gateStudentStep2:not(.hidden)) #mbk-pwa-pill,body:has(#gateStudentStep3:not(.hidden)) #mbk-pwa-pill,body:has(#gateStudentStepC:not(.hidden)) #mbk-pwa-pill{display:none!important}</style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b1120] text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
 
@@ -153,6 +154,7 @@
                 </div>
             </div>
 
+            <div id="gate-maint" class="hidden bg-[#0b1120] border border-amber-500/50 rounded-2xl p-6 text-center space-y-4"><div class="text-5xl">🛠️</div><p role="status" class="text-base sm:text-lg font-black text-amber-300 leading-loose">المنصة في وضع الصيانة والتحديث. عد بعد قليل.</p><button onclick="mbkMaintOwner()" class="text-xs text-slate-400 hover:text-slate-200 underline py-1">دخول مدير المنصة</button></div>
             <div class="grid grid-cols-3 gap-2">
                 <button id="gate-tab-staff" onclick="gateSwitchTab('staff')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">👨‍🏫 المعلمون والإدارة</button>
                 <button id="gate-tab-student" onclick="gateSwitchTab('student')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">🎓 الطالب</button>
@@ -163,6 +165,7 @@
 
             <!-- تبويب المعلمين والإدارة -->
             <div id="gate-pane-staff" class="space-y-3">
+                <p id="gate-fixed" role="status" class="hidden text-sm font-black text-amber-200 text-center leading-loose bg-amber-950/40 border border-amber-500/50 rounded-2xl p-4"></p>
                 <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3">
                     <label class="block text-xs font-black text-amber-300">🔑 دخول المعلمين والإدارة بمعرّف الدخول والرمز السري:</label>
                     <input type="text" id="gateStaffIdInput" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter') document.getElementById('gateStaffPinInput').focus()" placeholder="معرّف الدخول (٦ أرقام)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
@@ -203,6 +206,7 @@
                         <select id="gateStudentNameSelect" class="w-full bg-[#1e293b] border border-slate-700 text-white font-bold text-xs rounded-xl px-3 py-2.5 outline-none">
                             <option value="">-- اختر اسمك --</option>
                         </select>
+                        <p id="gateStudentNameText" class="hidden text-lg font-black text-emerald-300 text-center py-1"></p>
                         <p id="gateDevNote" class="hidden text-[11px] text-sky-200 leading-relaxed bg-sky-950/40 border border-sky-500/30 rounded-lg p-2"></p>
                         <p class="text-[11px] text-rose-300 leading-relaxed">⚠️ الدخول باسم زميلك مخالفة تُسجَّل في المنصة، وقد يؤدي إلى إيقاف دخولك إليها وحرمانك من التدريبات والدعم المجاني.</p>
                         <label class="flex items-start gap-2 text-[11px] text-amber-200 leading-relaxed"><input type="checkbox" id="gateStudentPledge" onchange="mbkPledgeSync()" class="mt-0.5"><span>أتعهد بأنني صاحب هذا الاسم.</span></label>
@@ -221,7 +225,7 @@
                         <button id="gateWaitStartBtn" onclick="mbkWaitStart()" class="hidden w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black py-2.5 rounded-xl text-xs sm:text-sm shadow-lg transition">▶ بدء الامتحان</button>
                         <button onclick="mbkWaitCancel()" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-black py-2 rounded-xl text-xs transition">↩ رجوع</button>
                     </div>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">أدخل الرمز أولًا، ثم تظهر لك أسماء شعبتك فقط.</p>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">أدخل رمز الامتحان أولًا، ثم أكمل ما يُطلب منك.</p>
                     <p class="text-[11px] text-slate-400 leading-relaxed">🔒 تُستخدم أسماء الطلاب ونتائجهم داخل المدرسة لأغراض التعليم فقط.</p>
                 </div>
             </div>
@@ -234,7 +238,7 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٩</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٠</small></div>
         </div>
     </div>
 
@@ -803,6 +807,7 @@
                     <div class="lg:col-span-7 bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <h3 class="text-sm font-black text-white">قائمة طلاب: <span id="manage-current-class-label" class="text-amber-300"></span></h3>
+                            <button id="pc-print" onclick="pcPrint()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white font-black px-3 py-2 rounded-xl text-xs">🖨️ طباعة بطاقات الرموز</button>
                         </div>
                         <div class="overflow-x-auto max-h-[420px]">
                             <table class="w-full text-right text-xs">
@@ -810,7 +815,8 @@
                                     <tr>
                                         <th class="py-2.5 px-4 w-12">م</th>
                                         <th class="py-2.5 px-4">اسم الطالب</th>
-                                        <th class="py-2.5 px-4 text-center w-24">إجراء</th>
+                                        <th id="pc-th" class="hidden py-2.5 px-4 text-center">الرمز الشخصي</th>
+                                        <th class="py-2.5 px-4 text-center whitespace-nowrap">إجراء</th>
                                     </tr>
                                 </thead>
                                 <tbody id="students-management-tbody" class="divide-y divide-slate-800"></tbody>
@@ -1019,6 +1025,7 @@
         </div>
         <!-- تبويب إدارة الأعضاء (لمدير المنصة فقط) -->
         <div id="view-members" class="main-view hidden space-y-6">
+            <div id="mbk-maint-card" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-3"><h2 class="text-lg font-black text-amber-300">🛠️ وضع الصيانة</h2><span id="mbk-maint-st" role="status"></span></div><button id="mbk-maint-btn" onclick="mbkMaintToggle()"></button></div>
             <div id="mbk-monitor-card" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-lg font-black text-emerald-300 flex items-center gap-2"><span>📡</span> المتابعة النشطة للمعلمين</h2>
@@ -1084,7 +1091,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٣٩</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٠</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -3876,7 +3883,7 @@
                     showToast("❌ معرّف الدخول أو الرمز غير صحيح", "error");
                     return;
                 }
-                if (m.status === "suspended") { showToast("⛔ حسابك موقوف مؤقتاً، راجع مدير المنصة", "error"); return; }
+                if (m.status === "suspended") { mbkGateFixed(MBK_SUS_MSG); return; }
                 if (m.status === "pending") { showToast("🟠 حسابك بانتظار موافقة مدير المنصة", "warning"); return; }
                 if (m.status !== "active") { showToast("🚫 هذا الحساب غير مفعّل", "error"); return; }
                 mbkClearFail("staff");
@@ -3896,6 +3903,7 @@
             try {
                 const m = await mbkGetMember(s.id);
                 if (!m || m.status !== "active" || m.pinHash !== s.proof) {
+                    if (m && m.status === "suspended") mbkGateFixed(MBK_SUS_MSG);
                     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
                     return false;
                 }
@@ -6345,6 +6353,7 @@ window.mbklRender = function () {
     if (S.src !== "legacy") h += '<div><div class="mbkl-lbl">' + L() + 'طريقة التنفيذ</div><div class="flex flex-wrap gap-2">' + chip(S.deliv === "code", "mbklSet('deliv','code')", "🔑 برمز (على أجهزة الطلاب)") + chip(S.deliv === "screen", "mbklSet('deliv','screen')", "🖥 على الشاشة (لطالب واحد)") + '</div></div>';
     if (S.deliv === "code" && S.src !== "legacy") {
         h += '<div><div class="mbkl-lbl">' + L() + 'طريقة الدخول</div><div class="flex flex-wrap gap-2">' + chip(S.mode === "permit", "mbklSet('mode','permit')", "🔐 بإذن") + chip(S.mode === "free", "mbklSet('mode','free')", "🔓 حر") + '</div><p class="text-[11px] text-slate-400 mt-1.5">' + (S.mode === "permit" ? "يبقى الرمز مغلقًا حتى تفتحه أنت، ويرى الطالب اسمه فقط في الانتظار." : S.mode === "free" ? "يدخل الطالب متى شاء ما دام الرمز مفتوحًا." : "اختر الطريقة أولًا.") + '</p></div>';
+        h += pcFormHtml(S, L(), chip);
         h += '<div><label class="flex items-start gap-2 text-xs text-slate-100 bg-[#0b1120] border border-slate-700 rounded-xl p-2.5 cursor-pointer"><input type="checkbox" ' + (S.shared ? "checked" : "") + ' onchange="mbklSet(\'shared\',this.checked)" class="mt-0.5"><span><b>🖥 تُنفَّذ على أجهزة مشتركة</b> (معمل المدرسة أو جهازك الخاص)<br><span class="text-slate-400">لا يُسجَّل الجهاز باسم طالب، ولا تظهر رسالة «هل أنت فعلًا…؟»، ولا يُطبَّق الإيقاف بالجهاز. يبقى التعهد والإيقاف بالاسم.</span></span></label></div>';
         if (S.kind !== "test") {
             const cur = S.sel || stus;
@@ -8275,7 +8284,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٣٩";
+const MBK_APP_VER = "٤٠";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -9120,9 +9129,9 @@ function pxOver() {
     let o = mbk$("px-over"); if (o) o.remove();
     o = document.createElement("div"); o.id = "px-over"; o.className = "no-print";
     o.style.cssText = "position:fixed;inset:0;z-index:9000;background:#0e1c37";
-    document.body.appendChild(o); document.body.style.overflow = "hidden"; return o;
+    document.body.appendChild(o); document.body.style.overflow = "hidden"; document.body.classList.add("mbk-in"); return o;
 }
-function pxOverClose() { const o = mbk$("px-over"); if (o) o.remove(); document.body.style.overflow = ""; }
+function pxOverClose() { const o = mbk$("px-over"); if (o) o.remove(); document.body.style.overflow = ""; document.body.classList.toggle("mbk-in", !!mbk$("mandatory-login-gate")?.classList.contains("hidden")); }
 function pxWait(p, ms) { return Promise.race([p, new Promise((r, j) => setTimeout(() => j(new Error("timeout")), ms || 15000))]); }
 async function pxGet(c, id) { const fx = window.fbx, s = await pxWait(fx.getDoc(fx.doc(fx.db, PXC(c), id))); return s.exists() ? s.data() : null; }
 function pxMsgs(msgs, reps, mine, other) {
@@ -9161,7 +9170,8 @@ function pxMsgs(msgs, reps, mine, other) {
         const left = mbkLockLeft("exam"); if (left > 0) { showToast("⛔ محاولات كثيرة، انتظر " + left + " ثانية", "error"); return; }
         const btn = mbk$("gateStepCBtn"); btn.disabled = true;
         try {
-            const tid = pend.sm + "_" + code, t = await pxGet("t", tid);
+            let tid = pend.sm + "_" + code, t = await pxGet("t", tid);
+            if (t && t.mv) t = null; else if (t && t.alias) { tid = t.alias; t = await pxGet("t", tid); }
             if (!t || t.off) { mbkNoteFail("exam"); showToast("❌ الرمز الشخصي غير صحيح", "error"); return; }
             mbkClearFail("exam");
             const ks = Array.from({ length: t.open }, (_, i) => i + 1);
@@ -9175,6 +9185,7 @@ function pxMsgs(msgs, reps, mine, other) {
     };
     async function take(k) {
         stopIdle(); unfollow();
+        mbkRunSet(PXS.st.tid.split("_")[0]);
         const S = PXS.st, dk = "mbk_px_d_" + S.tid + "_" + k;
         await pxFrame(S.html, { mode: "take", stu: 1, f: S.f, only: (S.t.only || {})[k] || null, auto: k > 1, draft: dk, cb: {
             submit: async (ans, dur) => {
@@ -9186,7 +9197,7 @@ function pxMsgs(msgs, reps, mine, other) {
                     if (!old) return { ok: false, msg: "تعذر الإرسال. إجاباتك محفوظة على هذا الجهاز، تحقق من الإنترنت ثم اضغط «تسليم» مرة أخرى." };
                     S.subs[k - 1] = old;
                 }
-                try { localStorage.removeItem(dk); } catch (e) {}
+                try { localStorage.removeItem(dk); } catch (e) {} mbkRunSet("");
                 try { await view(k); } catch (e) { exit("✅ وصلت إجاباتك. ادخل من جديد لرؤية نتيجتك"); }
                 return { ok: true };
             }
@@ -9294,7 +9305,7 @@ var PXA = { ctx: null, busy: false, user: null };
             let i = 0;
             for (const x of d.exams) { st("جارٍ الحفظ: " + toArabicDigits(++i) + " من " + toArabicDigits(d.exams.length)); const m = Object.assign({}, x); delete m.html; await put("q", x.id, { html: x.html }); await put("app", "x_" + x.id, m); }
             await put("app", "ui", { js: d.ui, ver: d.ver });
-            PXA.ctx = null; showToast("✅ اكتمل التجهيز", "success"); pxTab(true);
+            try { if (PXA.ctx && PXA.ctx.stop) PXA.ctx.stop(); } catch (e) {} PXA.ctx = null; showToast("✅ اكتمل التجهيز", "success"); pxTab(true);
         } catch (e) { st("تعذر الحفظ: " + (e.code || e.message) + ". أعد اختيار الملف."); }
     };
     const sw = window.switchMainTab;
@@ -9519,6 +9530,218 @@ var MBKLK = { open: "", last: 0, idle: 5 * 60000, t: null, frag: null };
 (function () {
     const pl = window.printLatestAttempt;
     window.printLatestAttempt = function () { if (window.__studentMode && mbkStuLocked() && appSettings.examReview !== "all") { try { mbkExitPause(); } catch (e) {} mbkStuPrint(); return; } return pl.apply(this, arguments); };
+})();
+
+/* ===== v40 — الرمز الشخصي للطلاب ===== */
+var PCS = { m: {}, un: {}, open: {}, busy: {}, cls: "" };
+const pcRef = id => window.fbx.doc(window.fbx.db, "mbk_pc", id);
+const pcNum = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(100000 + a[0] % 900000); };
+async function pcRows(f, v) { const fx = window.fbx, q = await pxWait(fx.getDocs(fx.query(fx.collection(fx.db, "mbk_pc"), fx.where(f, "==", v)))), o = []; q.forEach(d => o.push(d.data())); return o; }
+/* الأقدم هو المعتمد إن تكرر الرمز */
+function pcMap(rows) { const o = {}; rows.forEach(r => { const x = o[r.name]; if (!x || r.ts < x.ts || (r.ts === x.ts && r.code < x.code)) o[r.name] = r; }); return o; }
+async function pcPut(cls, name, code) {
+    const fx = window.fbx;
+    for (let i = 0; i < 25; i++) {
+        const c = code || pcNum(), rec = { code: c, name, cls, ts: Date.now() };
+        try { await pxWait(fx.runTransaction(fx.db, async tx => { const s = await tx.get(pcRef(c)); if (s.exists()) throw new Error("exists"); tx.set(pcRef(c), rec); })); return rec; }
+        catch (e) { if (!e || e.message !== "exists") throw e; if (code) return null; }
+    }
+    throw new Error("code");
+}
+async function pcFill(cls) {
+    if (!mbkECanClass(cls)) throw new Error("no");
+    if (!(await mbkWaitCloud())) throw new Error("offline");
+    const m = pcMap(await pcRows("cls", cls)), miss = [...new Set(classesData[cls] || [])].filter(n => !m[n]);
+    const one = async n => {
+        /* طالب انتقل من شعبة أخرى يبقى رمزه معه */
+        const old = (await pcRows("name", n)).filter(r => r.cls !== cls && (classesData[r.cls] || []).indexOf(n) < 0)[0];
+        if (old) { m[n] = Object.assign({}, old, { cls }); await pxWait(window.fbx.setDoc(pcRef(old.code), m[n])); } else m[n] = await pcPut(cls, n);
+    };
+    for (let i = 0; i < miss.length; i += 8) await Promise.all(miss.slice(i, i + 8).map(one));
+    PCS.m[cls] = m; return m;
+}
+function pcEnsure(cls) { return PCS.busy[cls] || (PCS.busy[cls] = pcFill(cls).finally(() => { delete PCS.busy[cls]; })); }
+async function pcNew(cls, name) {
+    const old = (await pcRows("cls", cls)).filter(r => r.name === name), n = await pcPut(cls, name);
+    for (const r of old) await pxWait(window.fbx.deleteDoc(pcRef(r.code)));
+    (PCS.m[cls] = PCS.m[cls] || {})[name] = n; return n;
+}
+function pcWatch(cls) {
+    if (!cls || PCS.un[cls] || !window.fbx || !mbkECanClass(cls)) return;
+    const fx = window.fbx;
+    PCS.un[cls] = fx.onSnapshot(fx.query(fx.collection(fx.db, "mbk_pc"), fx.where("cls", "==", cls)), q => { const a = []; q.forEach(d => a.push(d.data())); PCS.m[cls] = pcMap(a); pcDraw(cls); }, e => console.warn("pc", e && e.code));
+}
+const pcTabOn = () => { const v = mbk$("view-students"); return !!(v && v.offsetParent); };
+function pcDraw(cls) {
+    if (pcTabOn() && (mbk$("manageClassSelect") || {}).value === cls) renderStudentsManagementTable();
+    if (Object.values(MBKS.codes).some(c => c && c.entry === "code" && c.className === cls)) { try { mbkSessRender(); } catch (e) {} }
+}
+const pcCode = (cls, n) => ((PCS.m[cls] || {})[n] || {}).code || "";
+/* ---- إدارة الشعب ---- */
+(function () {
+    const f = window.renderStudentsManagementTable;
+    window.renderStudentsManagementTable = function () {
+        const r = f.apply(this, arguments), cls = (mbk$("manageClassSelect") || {}).value || "", l = classesData[cls] || [], can = !!cls && l.length > 0 && mbkECanClass(cls);
+        mbk$("pc-th")?.classList.toggle("hidden", !can); mbk$("pc-print")?.classList.toggle("hidden", !can);
+        if (!can) return r;
+        mbk$("students-management-tbody").querySelectorAll("tr").forEach((tr, i) => {
+            const c = pcCode(cls, l[i]), td = document.createElement("td"), b = document.createElement("button");
+            td.className = "py-2 px-4 text-center font-mono font-black text-amber-300 text-sm tracking-wider"; td.dir = "ltr"; td.textContent = c || "…";
+            tr.lastElementChild.before(td);
+            b.className = "text-sky-300 hover:text-sky-200 font-bold text-xs me-3"; b.textContent = "رمز جديد"; b.disabled = !c; b.onclick = () => pcRegen(cls, l[i]); tr.lastElementChild.prepend(b);
+        });
+        if (pcTabOn()) {
+            pcWatch(cls);
+            if (PCS.m[cls] && l.some(n => !pcCode(cls, n)) && !PCS.busy[cls]) pcEnsure(cls).then(() => pcDraw(cls)).catch(e => { console.warn(e); showToast("❌ تعذر توليد الرموز، تحقق من الإنترنت", "error"); });
+        }
+        return r;
+    };
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) { const r = sw.apply(this, arguments); if (t === "students") { try { renderStudentsManagementTable(); } catch (e) {} } return r; };
+    const pg = window.mbkPurgeClasses;
+    window.mbkPurgeClasses = async function (cs) { const r = await pg.apply(this, arguments); for (const c of cs) { try { await mbkDeleteWhere("mbk_pc", "cls", c); } catch (e) {} } return r; };
+})();
+async function pcRegen(cls, name) {
+    if (!mbkECanClass(cls)) return;
+    if (!(await mbkAsk({ title: "رمز جديد", text: "سيحصل " + name + " على رمز جديد، ويتوقف رمزه الحالي.", okText: "رمز جديد" }))) return;
+    try { const n = await pcNew(cls, name); showToast("✅ رمز " + name + " الجديد: " + n.code, "success"); pcDraw(cls); } catch (e) { showToast("❌ تعذر توليد الرمز، تحقق من الإنترنت", "error"); }
+}
+async function pcPrint() {
+    const cls = (mbk$("manageClassSelect") || {}).value || ""; if (!cls || !mbkECanClass(cls)) return;
+    let m; try { m = await pcEnsure(cls); } catch (e) { showToast("❌ تعذر تجهيز البطاقات، تحقق من الإنترنت", "error"); return; }
+    const E = mbkEsc, l = [...new Set(classesData[cls] || [])];
+    mbkPrintHtml("بطاقات الرموز الشخصية - " + cls, '<style>@page{size:A4;margin:10mm}body{margin:0}.g{display:grid;grid-template-columns:repeat(3,1fr)}.c{box-sizing:border-box;height:27.4mm;border:1px dashed #777;padding:2mm;text-align:center;break-inside:avoid;display:flex;flex-direction:column;justify-content:center;gap:1mm;overflow:hidden}.c small{font-size:9px;color:#444}.c b{font-size:12px;line-height:1.3}.c strong{font-size:21px;letter-spacing:3px;direction:ltr;font-family:Consolas,monospace}</style><div class="g">' +
+        l.map(n => '<div class="c"><small>منصة مباركي التفاعلية للرياضيات</small><b>' + E(n) + '</b><small>الشعبة: ' + E(cls) + ' • الرمز الشخصي</small><strong>' + E(m[n].code) + '</strong></div>').join("") + '</div>');
+}
+/* ---- إنشاء الجلسة ---- */
+function pcFormHtml(S, lbl, chip) {
+    return '<div><div class="mbkl-lbl">' + lbl + 'كيف يعرّف الطالب بنفسه</div><div class="flex flex-wrap gap-2">' + chip(S.entry === "code", "mbklSet('entry','code')", "🔑 بالرمز الشخصي") + chip(S.entry === "name", "mbklSet('entry','name')", "📋 باختيار الاسم") + '</div></div>';
+}
+(function () {
+    const mk = window.mbkMakeCode;
+    window.mbkMakeCode = function (doc) { if (PCS.making && doc && doc.type === "exam") doc.entry = "code"; return mk.apply(this, arguments); };
+    const cr = window.mbklCreateSession;
+    window.mbklCreateSession = async function () {
+        const S = MBKL; if (!S.cls || !S.mode) return cr.apply(this, arguments);
+        if (S.entry !== "code" && S.entry !== "name") { showToast("⚠️ اختر: بالرمز الشخصي أو باختيار الاسم", "warning"); return; }
+        if (S.entry === "name") return cr.apply(this, arguments);
+        if (PCS.making) return;
+        if (!mbkECanClass(S.cls)) { showToast("⛔ رموز هذه الشعبة لمعلمها فقط", "error"); return; }
+        PCS.making = true;
+        try { try { await pcEnsure(S.cls); } catch (e) { showToast("❌ تعذر تجهيز رموز الطلاب، تحقق من الإنترنت", "error"); return; } return await cr.apply(this, arguments); }
+        finally { PCS.making = false; }
+    };
+    const card = window.mbkSessCardHtml;
+    window.mbkSessCardHtml = function (c) {
+        let h = card.apply(this, arguments); if (!c || c.entry !== "code") return h;
+        h = h.replace('<div class="flex flex-wrap justify-center gap-1.5">', '<div class="text-[11px] text-amber-300 text-center font-bold">🔑 الدخول بالرمز الشخصي</div><div class="flex flex-wrap justify-center gap-1.5">');
+        if (!mbkECanClass(c.className)) return h;
+        pcWatch(c.className);
+        const b = '<details class="bg-[#070d1a] border border-slate-800 rounded-lg p-2.5 text-xs"' + (PCS.open[c.code] ? " open" : "") + ' ontoggle="PCS.open[\'' + c.code + '\']=this.open"><summary class="cursor-pointer font-black text-amber-300">رموز الطلاب</summary><div class="grid sm:grid-cols-2 gap-x-6 mt-2">' +
+            (c.students || []).map(n => '<div class="flex justify-between gap-3 py-1 border-b border-slate-800 text-slate-100"><span>' + mbkEsc(n) + '</span><b class="font-mono text-amber-300 tracking-wider" dir="ltr">' + (pcCode(c.className, n) || "—") + '</b></div>').join("") + '</div></details>';
+        return h.replace(/<\/div>\s*$/, b + '</div>');
+    };
+})();
+/* ---- دخول الطالب ---- */
+(function () {
+    const lk = window.gateStudentLookup, en = window.pxEnter, ask = window.mbkAsk, st = window.gateStudentStart; let on = false, own = false;
+    const sel = () => mbk$("gateStudentNameSelect"), nm = t => { const e = mbk$("gateStudentNameText"); e.textContent = t; e.classList.toggle("hidden", !t); sel().classList.toggle("hidden", !!t); };
+    window.gateStudentLookup = async function () {
+        on = own = false; nm(""); const c0 = mbk$("gateStepCInput"); if (c0) c0.value = "";
+        if (document.body.classList.contains("mbk-mt") && mbkNormExamCode((mbk$("gateExamCodeInput") || {}).value || "") !== mbkRunCode()) { showToast(MBK_MT_MSG, "warning"); return; }
+        const r = await lk.apply(this, arguments);
+        if (pendingExam && pendingExam.data.entry === "code") {
+            const d = pendingExam.data, m = d.model || {}; on = true;
+            mbk$("gateStudentStep2")?.classList.add("hidden"); mbk$("gateDevNote")?.classList.add("hidden"); sel().innerHTML = "";
+            mbk$("gateStepCName").textContent = m.bankName || m.title || MBK_KIND_LABEL[d.kind] || "اختبار";
+            mbk$("gateStudentStepC").classList.remove("hidden"); mbk$("gateStepCInput").focus();
+        }
+        return r;
+    };
+    window.pxEnter = async function () {
+        if (!on || !pendingExam) return en.apply(this, arguments);
+        const code = mbkNormDigits(mbk$("gateStepCInput").value || "").replace(/\s+/g, "");
+        if (!/^\d{6}$/.test(code)) { showToast("⚠️ اكتب رمزك الشخصي (٦ أرقام)", "warning"); return; }
+        const left = mbkLockLeft("exam"); if (left > 0) { showToast("⛔ محاولات كثيرة، انتظر " + left + " ثانية", "error"); return; }
+        const btn = mbk$("gateStepCBtn"), P = pendingExam; btn.disabled = true;
+        try {
+            const s = await pxWait(window.fbx.getDoc(pcRef(code))), d = s.exists() ? s.data() : null;
+            if (pendingExam !== P) return;
+            if (!d || d.cls !== P.data.className || P.data.students.indexOf(d.name) < 0) { mbkNoteFail("exam"); showToast("❌ الرمز الشخصي غير صحيح", "error"); return; }
+            mbkClearFail("exam"); on = false; own = true;
+            sel().innerHTML = '<option value="' + mbkEsc(d.name) + '" selected>' + mbkEsc(d.name) + '</option>'; nm(d.name);
+            mbk$("gateStepCInput").value = ""; mbk$("gateStudentStepC").classList.add("hidden"); mbk$("gateStudentStep2").classList.remove("hidden");
+        } catch (e) { showToast("❌ تعذر الدخول، تحقق من الإنترنت ثم أعد المحاولة", "error"); console.warn(e && (e.code || e.message)); }
+        finally { btn.disabled = false; }
+    };
+    /* الرمز يثبت الاسم، فلا يُعرض اسم زميل سبق أن استخدم الجهاز */
+    window.mbkAsk = function (o) { return own && o && o.title === "تأكيد الاسم" ? Promise.resolve(true) : ask.apply(this, arguments); };
+})();
+
+/* ===== v40 — إيقاف المعلم ===== */
+const MBK_SUS_MSG = "الدخول بحسابك متوقف مؤقتًا. للاستفسار تواصل مع مدير المنصة.";
+function mbkGateFixed(t) { const e = mbk$("gate-fixed"); if (e) { e.textContent = t || ""; e.classList.toggle("hidden", !t); } if (t) { try { localStorage.setItem("mbk_gate_msg", t); } catch (x) {} } else { try { localStorage.removeItem("mbk_gate_msg"); } catch (x) {} } }
+(function () {
+    let un = null;
+    const cl = window.completeStaffLogin;
+    window.completeStaffLogin = function (id) {
+        mbkGateFixed(""); const r = cl.apply(this, arguments);
+        if (un) un(); const fx = window.fbx;
+        un = fx.onSnapshot(fx.doc(fx.db, "mbk_members", id), s => {
+            const m = s.exists() ? s.data() : null; if (!m || !m.status || m.status === "active" || appSettings.currentMemberId !== id) return;
+            un(); un = null; mbkGateFixed(m.status === "suspended" ? MBK_SUS_MSG : "🚫 هذا الحساب غير مفعّل");
+            const go = () => { try { localStorage.removeItem(SESSION_KEY); } catch (e) {} location.reload(); }; setTimeout(go, 4000); window.onbeforeunload = null;
+            try { Promise.resolve(logoutCurrentUser()).catch(go); } catch (e) { go(); }
+        }, e => console.warn("me", e && e.code));
+        return r;
+    };
+    let t = ""; try { t = localStorage.getItem("mbk_gate_msg") || ""; } catch (e) {} if (t) mbkGateFixed(t);
+})();
+
+/* ===== v40 — وضع الصيانة ===== */
+const MBK_MT_MSG = "المنصة في وضع الصيانة والتحديث. عد بعد قليل.";
+function mbkRunSet(code) { try { if (code) localStorage.setItem("mbk_run", JSON.stringify({ code, ts: Date.now() })); else localStorage.removeItem("mbk_run"); } catch (e) {} }
+function mbkRunCode() { try { const r = JSON.parse(localStorage.getItem("mbk_run") || "null"); return r && Date.now() - r.ts < 4 * 3600000 ? r.code : ""; } catch (e) { return ""; } }
+(function () {
+    const M = { on: false, t: null }, B = document.body.classList;
+    const gate = () => !mbk$("mandatory-login-gate").classList.contains("hidden");
+    /* اختبار مفتوح أمام طالب لا يُقطع */
+    const busy = () => {
+        if (window.__studentMode || mbk$("px-over")) return true;
+        const v = mbk$("view-mockexam"); if (!v || !v.offsetParent) return false;
+        const c = (mbk$("mockExamClassSelect") || {}).value, n = (mbk$("mockExamStudentSelect") || {}).value;
+        try { return !!(window.__mbkRunner && c && n && !getStudentMockSubmission(c, n, activeMockExamModelNumber)); } catch (e) { return false; }
+    };
+    function paint() {
+        const on = M.on, own = appSettings.currentRole === "owner" && !gate();
+        B.toggle("mbk-mt", on); B.toggle("mbk-mts", on && !!mbkRunCode()); if (!on) B.remove("mbk-mto");
+        mbk$("gate-maint").classList.toggle("hidden", !on);
+        if (on && gate()) { try { libClosePublic(); } catch (e) {} if (mbkRunCode() && !B.contains("mbk-mto")) mbk$("gate-pane-student").classList.remove("hidden"); }
+        let o = mbk$("mbk-mt-ov"); const need = on && !gate() && !own && !busy();
+        if (!need) { if (o) o.remove(); return; }
+        if (o) return;
+        o = document.createElement("div"); o.id = "mbk-mt-ov"; o.className = "no-print"; o.setAttribute("role", "alertdialog"); o.setAttribute("aria-label", MBK_MT_MSG);
+        o.style.cssText = "position:fixed;inset:0;z-index:8000;background:#050b14;display:flex;align-items:center;justify-content:center;padding:20px";
+        o.innerHTML = '<div class="max-w-md w-full bg-[#111827] border border-slate-700 rounded-3xl p-8 text-center space-y-5"><div class="text-5xl">🛠️</div><p class="text-lg font-black text-amber-300 leading-loose">' + MBK_MT_MSG + '</p><button onclick="logoutCurrentUser()" class="bg-slate-700 hover:bg-slate-600 text-white font-black px-5 py-2.5 rounded-xl text-xs">تسجيل الخروج</button></div>';
+        document.body.appendChild(o); document.activeElement && document.activeElement.blur(); o.querySelector("button").focus();
+    }
+    window.mbkMaintOwner = function () { B.toggle("mbk-mto"); if (B.contains("mbk-mto")) { gateSwitchTab("staff"); mbk$("gateStaffIdInput").focus(); } paint(); };
+    function sw() { const f = MBKLK.frag, q = i => mbk$(i) || (f && f.querySelector("#" + i)), s = q("mbk-maint-st"), b = q("mbk-maint-btn"); if (!s || !b) return;
+        s.textContent = M.on ? "🟠 مفعّل الآن" : "⚪ متوقف"; s.className = "font-black text-sm " + (M.on ? "text-amber-300" : "text-slate-400"); b.textContent = M.on ? "إيقاف وضع الصيانة" : "تشغيل وضع الصيانة"; b.className = "text-white font-black px-5 py-2.5 rounded-xl text-xs " + (M.on ? "bg-emerald-600 hover:bg-emerald-700" : "bg-amber-600 hover:bg-amber-700"); }
+    window.mbkMaintToggle = async function () {
+        if (appSettings.currentRole !== "owner") return; const to = !M.on;
+        if (to && !(await mbkAsk({ title: "تشغيل وضع الصيانة", text: "سيرى المعلمون والطلاب: «" + MBK_MT_MSG + "». من بدأ اختبارًا يكمله ويسلّمه.", okText: "تشغيل" }))) return;
+        try { if (!(await mbkWaitCloud())) throw new Error("offline"); await pxWait(window.fbx.setDoc(window.fbx.doc(window.fbx.db, "mbk_flags", "maint"), { on: to, ts: Date.now() })); showToast(to ? "🛠️ شُغّل وضع الصيانة" : "✅ أُوقف وضع الصيانة", "success"); }
+        catch (e) { showToast("❌ تعذر الحفظ، تحقق من الإنترنت", "error"); }
+    };
+    const upd = () => { paint(); sw(); clearInterval(M.t); M.t = M.on ? setInterval(paint, 1500) : null; };
+    const wr = n => { const f = window[n]; window[n] = function () { const r = f.apply(this, arguments); try { if (M.on) paint(); sw(); } catch (e) {} return r; }; };
+    const ul = window.unlockPlatformUI; window.unlockPlatformUI = function () { B.add("mbk-in"); return ul.apply(this, arguments); };
+    wr("unlockPlatformUI"); wr("switchMainTab");
+    const ens = window.enterStudentMode;
+    window.enterStudentMode = function (code, d, n, ex) { if (!ex) mbkRunSet(code); else if (mbkRunCode() === code) mbkRunSet(""); return ens.apply(this, arguments); };
+    ["examBridge"].forEach(k => { const s = window[k].submit; window[k].submit = async function () { const r = await s.apply(this, arguments); if (r && (r.ok || r.exists)) mbkRunSet(""); return r; }; });
+    (async () => { if (!(await mbkWaitCloud(60000))) return; const fx = window.fbx; fx.onSnapshot(fx.doc(fx.db, "mbk_flags", "maint"), s => { M.on = !!(s.exists() && s.data().on); upd(); }, e => console.warn("maint", e && e.code)); })();
 })();
 </script>
 </body>
