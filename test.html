@@ -151,19 +151,73 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>body.mbk-mt #mandatory-login-gate .mbk-gh ~ *:not(#gate-maint):not(.mbk-foot),body.mbk-mt .mbk-gh-sub{display:none!important}body.mbk-mt.mbk-mts:not(.mbk-mto) #mandatory-login-gate .mbk-gh ~ div#gate-pane-student.space-y-3,body.mbk-mt.mbk-mto #mandatory-login-gate .mbk-gh ~ div#gate-pane-staff.space-y-3{display:block!important}body.mbk-in #mbk-pwa-pill{display:none!important}body:has(#gateStudentStep2:not(.hidden)) #mbk-pwa-pill,body:has(#gateStudentStep3:not(.hidden)) #mbk-pwa-pill,body:has(#gateStudentStepC:not(.hidden)) #mbk-pwa-pill{display:none!important}</style>
 <style>
-.gate-now{margin-top:6px;font-size:12px;font-weight:700;color:#94a3b8}
+/* ===== v43 — صفحة الدخول: هوية داكنة على اليسار ونموذج أبيض على اليمين ===== */
+#mandatory-login-gate>div{--gp:36px;max-width:1120px;margin:auto;background:#fff;border:0;overflow:hidden;padding:var(--gp);color:#0f172a}
+#mandatory-login-gate .mbk-gh{background:#111827;border:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px 24px;margin:calc(var(--gp)*-1) calc(var(--gp)*-1) 0}
+#mandatory-login-gate .mbk-gh-title{font-size:32px}
+#mandatory-login-gate .mbk-gh-title span{white-space:nowrap}
+.gate-now{margin-top:22px;padding-top:20px;position:relative;font-weight:800;color:#e2e8f0;font-size:17px;line-height:1.6}
+.gate-now::before{content:"";position:absolute;top:0;left:50%;width:56px;height:3px;margin-left:-28px;border-radius:2px;background:#34d399}
+.gate-now b{display:block;font-size:29px;font-weight:900;color:#34d399;white-space:nowrap}
+#gate-tabs{gap:10px}
+#gate-tabs:not(.grid-cols-3){grid-template-columns:1.6fr 1fr 1fr 1fr!important}
+#mandatory-login-gate .gate-tab{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:6px 4px;font-size:15px;line-height:1.5;white-space:nowrap;background:#fff;color:#1e293b;border-color:#cbd5e1}
+#mandatory-login-gate .gate-tab.hidden{display:none}
+#mandatory-login-gate .gate-tab:hover{background:#f1f5f9}
+#mandatory-login-gate .gate-tab.bg-emerald-600{background:#04785a;color:#fff;border-color:#04785a}
+.gate-h{font-size:20px;font-weight:900;color:#000;text-align:center}
+.gate-hint{font-size:12px;line-height:1.8;text-align:center;margin-top:6px}
+#gate-lib{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;padding:8px 14px;font-size:16px;font-weight:800;color:#075985;text-decoration:underline;text-underline-offset:6px}
+#gate-lib:hover{color:#0c4a6e}
+#mandatory-login-gate :is(button,input,select):focus-visible{outline:3px solid #0284c7;outline-offset:2px}
+#mandatory-login-gate>div>.mbk-foot{margin-top:14px;color:#526072;white-space:normal}
+#mandatory-login-gate>div>.mbk-foot :is(b,small){color:#526072}
+#mandatory-login-gate :is(#gate-maint,[id^="gate-pane-"]>*){background:#fff;border-color:#e2e8f0}
+#mandatory-login-gate [id^="gate-pane-"]>:is(.text-center:not([class*="border"])){background:transparent}
+#mandatory-login-gate #gate-fixed,#mandatory-login-gate [id^="gate-pane-"] [class*="-950/"]{background:#fff8e8;border-color:#e6bd6a}
+#mandatory-login-gate [id^="gate-pane-"] [class*="bg-emerald-950/"]{background:#eefbf5;border-color:#a9dfcc}
+#mandatory-login-gate [id^="gate-pane-"] #gateDevNote{background:#eff8ff;border-color:#b9dcf3}
+#mandatory-login-gate [id^="gate-pane-"] :is(input:not([type="checkbox"]),select){background:#fff;border-color:#94a3b8;color:#0f172a;min-height:48px;min-width:0}
+#mandatory-login-gate [id^="gate-pane-"] input::placeholder{color:#5b6779;opacity:1;font-family:'Cairo','Tajawal',sans-serif;letter-spacing:0}
+#mandatory-login-gate [id^="gate-pane-"] :is(input,select):focus{border-color:#04785a}
+#mandatory-login-gate :is(#gate-maint,[id^="gate-pane-"]) :is(.text-slate-300,.text-slate-400,.text-slate-500){color:#475569}
+#mandatory-login-gate :is(#gate-maint,#gate-fixed,[id^="gate-pane-"]):is(.text-amber-200),#mandatory-login-gate :is(#gate-maint,[id^="gate-pane-"]) :is(.text-amber-200,.text-amber-300,.text-amber-400){color:#854f0b}
+#mandatory-login-gate [id^="gate-pane-"] :is(.text-emerald-300){color:#04604a}
+#mandatory-login-gate [id^="gate-pane-"] :is(.text-sky-200,.text-sky-400){color:#075985}
+#mandatory-login-gate [id^="gate-pane-"] .text-rose-300{color:#9f1239}
+#mandatory-login-gate [id^="gate-pane-"] .text-violet-300{color:#000;font-size:20px;font-weight:900}
+#mandatory-login-gate [id^="gate-pane-"] button:is(.bg-emerald-600,.bg-emerald-500,.bg-amber-500,.bg-sky-500):not([onclick^="MBKVX"]),#gate-pane-timss button{background:#04785a;color:#fff}
+#mandatory-login-gate [id^="gate-pane-"] button:is(.bg-emerald-600,.bg-emerald-500,.bg-amber-500,.bg-sky-500):not([onclick^="MBKVX"]):hover,#gate-pane-timss button:hover{background:#036048}
+#vx-pick button.bg-emerald-600{background:#04785a}#vx-pick button.bg-sky-600{background:#0369a1}
+#mandatory-login-gate [id^="gate-pane-"] button.w-full{min-height:48px;font-size:16px}
 @media screen and (min-width:1024px){
-#mandatory-login-gate>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(300px,37%) minmax(0,1fr);grid-template-rows:repeat(29,auto) 1fr;column-gap:36px;align-items:start;padding:36px}
-#mandatory-login-gate>div>*{grid-column:2;min-width:0}
-#mandatory-login-gate>div>.mbk-gh{grid-column:1;grid-row:1/span 30;align-self:stretch;display:flex;align-items:center;border-bottom:0;border-left:1px solid #1e293b;padding:0 0 0 36px}
+#mandatory-login-gate>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,39%);grid-template-rows:repeat(29,auto) 1fr;column-gap:36px;align-items:start}
+#mandatory-login-gate>div>*{grid-column:1;min-width:0}
+#mandatory-login-gate>div>.mbk-gh{grid-column:2;grid-row:1/span 30;align-self:stretch;min-height:500px;margin:calc(var(--gp)*-1) 0 calc(var(--gp)*-1) calc(var(--gp)*-1)}
 #mandatory-login-gate>div>.mbk-gh+*{margin-top:0}
-#mandatory-login-gate .mbk-gh-row{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px;width:100%;align-items:start;justify-items:center}
-#mandatory-login-gate .mbk-gh-mid{grid-column:1/-1;grid-row:1}
-#mandatory-login-gate .mbk-gh-side{width:auto}
-#mandatory-login-gate .mbk-gh-name{white-space:nowrap}
-#mandatory-login-gate .mbk-gh-title{font-size:30px}
-#mandatory-login-gate .mbk-foot{white-space:normal}
+#gate-tabs{grid-template-columns:1.35fr 1fr 1fr!important}
+#gate-tabs:not(.grid-cols-3){grid-template-columns:1.6fr 1fr 1fr 1fr!important}
 }
+@media screen and (max-width:640px){
+#mandatory-login-gate{padding:12px}
+#mandatory-login-gate>div{--gp:14px;padding-top:0}
+#mandatory-login-gate .mbk-gh{padding:18px 12px 16px;margin-top:0}
+#mandatory-login-gate .mbk-gh-title{font-size:23px}
+#mandatory-login-gate :is(.gate-px,.mbk-gh-sub){display:none}
+.gate-now{margin-top:6px;padding-top:0;font-size:14px}
+.gate-now::before{content:none}
+.gate-now b{display:inline;font-size:14px}
+.gate-now b::before{content:"• ";color:#e2e8f0}
+#gate-tabs{gap:8px;grid-template-columns:1.5fr 1fr 1fr!important}
+#gate-tabs:not(.grid-cols-3){grid-template-columns:1fr 1fr!important}
+#mandatory-login-gate .gate-tab{flex-direction:column;gap:0;min-height:58px;font-size:12.5px}
+.gate-tab span{font-size:17px;line-height:1.35}
+#mandatory-login-gate [id^="gate-pane-"] :is(input:not([type="checkbox"]),select){font-size:16px}
+#mandatory-login-gate [id^="gate-pane-"] input::placeholder{font-size:13.5px}
+#mandatory-login-gate #gateExamCodeInput{padding-left:6px;padding-right:6px}
+#mandatory-login-gate #gateExamCodeInput::placeholder{font-size:12px}
+}
+html.mbk-vx button[onclick="logoutCurrentUser()"]:not(#mbk-mt-ov *){display:none!important}
 #vx-bar{position:sticky;top:0;z-index:45;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;padding:7px 10px;background:#78350f;border-bottom:1px solid #f59e0b;color:#fef3c7;font-size:13px;font-weight:800}
 #vx-bar .vx-b{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 #vx-bar button{padding:4px 12px;border-radius:9px;border:1px solid rgba(254,243,199,.45);background:rgba(0,0,0,.25);color:#fef3c7;font-weight:800;font-size:12px}
@@ -198,45 +252,31 @@ table.mc .mc-a button{margin:2px 0 2px 10px}
     <!-- ===================================================================== -->
         <div id="mandatory-login-gate" class="fixed inset-0 z-40 bg-[#050b14] flex items-center justify-center p-4 overflow-y-auto no-print">
         <div class="max-w-2xl w-full bg-[#111827] border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
-            <div class="mbk-gh border-b border-slate-800 pb-5">
-                <div class="mbk-gh-row">
-                    <div class="mbk-gh-side">
-                        <div class="mbk-ring"><div class="mbk-ring-in"><img data-mbk="photo" alt="الأستاذ صبري مباركي"></div></div>
-                        <div class="mbk-gh-name">الأستاذ صبري مباركي</div>
-                        <div class="mbk-gh-bar"></div>
-                    </div>
-                    <div class="mbk-gh-mid">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-black mbk-pill"><span>🔒</span> بوابة الدخول الآمنة • مدرسة أدم للبنين (٥ - ١٠)</div>
-                        <h1 class="mbk-gh-title">منصة <span class="text-emerald-400">مباركي</span> <span class="text-amber-400">التفاعلية</span> للرياضيات</h1>
-                        <p class="mbk-gh-sub">اختر طريقة الدخول المناسبة لك</p>
-                        <p id="gate-now" class="gate-now"></p>
-                    </div>
-                    <div class="mbk-gh-side">
-                        <div class="mbk-logo"><img data-mbk="logo" alt="وزارة التعليم"></div>
-                        <div class="mbk-gh-name">سلطنة عُمان</div>
-                        <div class="mbk-flag"><i style="background:#dc2626"></i><i style="background:#fff"></i><i style="background:#16a34a"></i></div>
-                    </div>
+            <div class="mbk-gh">
+                <div class="mbk-gh-mid">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-black mbk-pill"><span>🔒</span><span><span class="gate-px">بوابة الدخول الآمنة • </span>مدرسة أدم للبنين (٥ - ١٠)</span></div>
+                    <h1 class="mbk-gh-title">منصة <span class="text-emerald-400">مباركي</span> <span class="text-amber-400">التفاعلية</span><br>للرياضيات</h1>
+                    <p class="mbk-gh-sub">اختر طريقة الدخول المناسبة لك</p>
+                    <p class="gate-now"><span id="gate-now"></span> <b id="gate-time"></b></p>
                 </div>
             </div>
 
             <div id="gate-maint" class="hidden bg-[#0b1120] border border-amber-500/50 rounded-2xl p-6 text-center space-y-4"><div class="text-5xl">🛠️</div><p role="status" class="text-base sm:text-lg font-black text-amber-300 leading-loose">المنصة في وضع الصيانة والتحديث. عد بعد قليل.</p><button onclick="mbkMaintOwner()" class="text-xs text-slate-400 hover:text-slate-200 underline py-1">دخول مدير المنصة</button></div>
             <div id="gate-tabs" class="grid grid-cols-3 gap-2">
-                <button id="gate-tab-staff" onclick="gateSwitchTab('staff')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">👨‍🏫 المعلمون والإدارة</button>
-                <button id="gate-tab-student" onclick="gateSwitchTab('student')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">🎓 الطالب</button>
-                <button id="gate-tab-timss" onclick="gateSwitchTab('timss')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">🌐 TIMSS</button>
-                <button id="gate-tab-visitor" onclick="gateSwitchTab('visitor')" class="gate-tab hidden py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition bg-[#0b1120] text-slate-300 border-slate-700">🪪 زائر</button>
+                <button id="gate-tab-staff" onclick="gateSwitchTab('staff')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition"><span aria-hidden="true">👨‍🏫</span>المعلمون والإدارة</button>
+                <button id="gate-tab-student" onclick="gateSwitchTab('student')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition"><span aria-hidden="true">🎓</span>الطالب</button>
+                <button id="gate-tab-timss" onclick="gateSwitchTab('timss')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition"><span aria-hidden="true">🌐</span>TIMSS</button>
+                <button id="gate-tab-visitor" onclick="gateSwitchTab('visitor')" class="gate-tab hidden py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition bg-[#0b1120] text-slate-300 border-slate-700"><span aria-hidden="true">🪪</span>زائر</button>
             </div>
-
-            <button onclick="libOpenPublic()" class="w-full py-2.5 rounded-xl border border-sky-500/50 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 text-sm font-black transition">📚 تصفح مكتبة الرياضيات — الصف السادس (بدون دخول)</button>
 
             <!-- تبويب المعلمين والإدارة -->
             <div id="gate-pane-staff" class="space-y-3">
                 <p id="gate-fixed" role="status" class="hidden text-sm font-black text-amber-200 text-center leading-loose bg-amber-950/40 border border-amber-500/50 rounded-2xl p-4"></p>
                 <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3">
-                    <label class="block text-xs font-black text-amber-300">🔑 دخول المعلمين والإدارة بمعرّف الدخول والرمز السري:</label>
-                    <input type="text" id="gateStaffIdInput" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter') document.getElementById('gateStaffPinInput').focus()" placeholder="معرّف الدخول (٦ أرقام)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
-                    <input type="password" id="gateStaffPinInput" autocomplete="off" onkeydown="if(event.key==='Enter') gateStaffLogin()" placeholder="الرمز السري" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
-                    <button id="gateStaffLoginBtn" onclick="gateStaffLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">✅ تسجيل الدخول</button>
+                    <h2 class="gate-h">تسجيل الدخول</h2>
+                    <input type="text" id="gateStaffIdInput" aria-label="معرّف الدخول" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter') document.getElementById('gateStaffPinInput').focus()" placeholder="معرّف الدخول (٦ أرقام)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <input type="password" id="gateStaffPinInput" aria-label="الرمز السري" autocomplete="off" onkeydown="if(event.key==='Enter') gateStaffLogin()" placeholder="الرمز السري" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <button id="gateStaffLoginBtn" onclick="gateStaffLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">✅ دخول</button>
                 </div>
                 <div class="text-center">
                     <button id="gate-setup-link" onclick="toggleOwnerSetup()" class="hidden text-[11px] text-slate-500 hover:text-slate-300 underline">أول تشغيل؟ إعداد حساب مدير المنصة</button>
@@ -262,9 +302,9 @@ table.mc .mc-a button{margin:2px 0 2px 10px}
             <!-- تبويب الطالب -->
             <div id="gate-pane-student" class="hidden space-y-3">
                 <div class="bg-[#0b1120] border border-amber-500/50 rounded-2xl p-4 space-y-3">
-                    <label class="block text-xs font-black text-amber-400">🎓 دخول الطالب إلى الامتحان برمز يعطيه لك معلمك:</label>
+                    <h2 class="gate-h">دخول الطالب</h2>
                     <div class="flex gap-2">
-                        <input type="text" id="gateExamCodeInput" maxlength="8" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') gateStudentLookup()" placeholder="رمز الامتحان (مثال SM123456)" class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400 uppercase">
+                        <input type="text" id="gateExamCodeInput" aria-label="رمز الامتحان" maxlength="8" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') gateStudentLookup()" placeholder="رمز الامتحان (مثال SM123456)" class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400 uppercase">
                         <button id="gateStudentLookupBtn" onclick="gateStudentLookup()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs shadow transition">متابعة</button>
                     </div>
                     <div id="gateStudentStep2" class="hidden space-y-2.5">
@@ -299,8 +339,8 @@ table.mc .mc-a button{margin:2px 0 2px 10px}
             <!-- تبويب الزائر (v42) -->
             <div id="gate-pane-visitor" class="hidden space-y-3">
                 <form id="vx-form" onsubmit="vxEnter(event)" class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3">
-                    <div class="text-xs font-black text-amber-300">🪪 دخول الزائر بدعوة من مدير المنصة:</div>
-                    <div id="vx-link-row"><input type="text" id="vx-link" autocomplete="off" dir="ltr" aria-label="رابط الدعوة" placeholder="رابط الدعوة" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400"></div>
+                    <h2 class="gate-h">دخول الزائر</h2>
+                    <div id="vx-link-row"><input type="text" id="vx-link" autocomplete="off" dir="ltr" aria-label="رابط الدعوة" placeholder="رابط الدعوة" aria-describedby="vx-link-hint" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400"><p id="vx-link-hint" class="gate-hint text-slate-400">افتح رابط الدعوة من الرسالة التي وصلتك، أو الصقه هنا.</p></div>
                     <input type="text" id="vx-name" autocomplete="off" maxlength="60" aria-label="الاسم" placeholder="الاسم" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
                     <input type="text" id="vx-title" autocomplete="off" maxlength="60" aria-label="الصفة" placeholder="الصفة (مثال: مشرف رياضيات)" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
                     <input type="text" id="vx-code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الدخول" placeholder="رمز الدخول (٦ أرقام)" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400 font-mono tracking-widest">
@@ -328,7 +368,8 @@ table.mc .mc-a button{margin:2px 0 2px 10px}
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٢</small></div>
+            <button id="gate-lib" type="button" onclick="libOpenPublic()">📚 المكتبة الرقمية</button>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٣</small></div>
         </div>
     </div>
 
@@ -1182,7 +1223,7 @@ table.mc .mc-a button{margin:2px 0 2px 10px}
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٢</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٣</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -3916,6 +3957,8 @@ table.mc .mc-a button{margin:2px 0 2px 10px}
                 input.value = "";
                 input.placeholder = opts.placeholder || "";
                 ok.textContent = opts.okText || "موافق";
+                cancel.textContent = opts.cancelText || "إلغاء";
+                ok.style.background = opts.danger ? "#be123c" : "";
                 modal.classList.remove("hidden");
                 if (opts.input) setTimeout(() => input.focus(), 30);
                 const done = (v) => {
@@ -8385,7 +8428,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٤٢";
+const MBK_APP_VER = "٤٣";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -10082,7 +10125,7 @@ async function vxEnter(ev) {
 (function () {
     /* سطر التاريخ والوقت في صفحة الدخول */
     const DD = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], MM = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
-    function tick() { const e = mbk$("gate-now"); if (!e) return; const d = new Date(), h = d.getHours(), t = DD[d.getDay()] + " " + toArabicDigits(d.getDate()) + " " + MM[d.getMonth()] + " " + toArabicDigits(d.getFullYear()) + " • " + toArabicDigits((h % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0")) + (h < 12 ? " ص" : " م"); if (e.textContent !== t) e.textContent = t; }
+    function tick() { const e = mbk$("gate-now"); if (!e) return; const d = new Date(), h = d.getHours(), t = DD[d.getDay()] + " " + toArabicDigits(d.getDate()) + " " + MM[d.getMonth()] + " " + toArabicDigits(d.getFullYear()), c = toArabicDigits((h % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0")) + (h < 12 ? " ص" : " م"), w = mbk$("gate-time"); if (e.textContent !== t) e.textContent = t; if (w && w.textContent !== c) w.textContent = c; }
     tick(); setInterval(tick, 1000);
     if (MBKVX.on) return;
     const sw = window.gateSwitchTab;
@@ -10212,7 +10255,17 @@ var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, read
     window.vxOut = async function () { try { await window.__fbM.authM.signOut(PXA.auth); } catch (e) {} PXA.ctx = null; vxCard(); };
     const act = async f => { if (!own() || !VXA.ready || VXA.acting) return; VXA.acting = true; try { await f(); await load(); paint(); } catch (e) { showToast("❌ تعذر الحفظ: " + (e.code || e.message), "error"); } finally { VXA.acting = false; } };
     const set = (c, i, v, o) => pxWait(F().setDoc(ref(c, i), v, o || {}));
-    window.vxToggle = () => act(async () => { const to = !VXA.open; await set("mbk_vx_cfg", "state", { open: to, ts: Date.now() }); showToast(to ? "🟢 فُتح دخول الزائر" : "⚪ أُغلق دخول الزائر", "success"); });
+    window.vxToggle = () => act(async () => {
+        const to = !VXA.open; let end = [];
+        if (!to) {
+            await load(); const L = VXA.inv.filter(v => !v.off && v.use && v.use.at + VX_HOURS * 36e5 > Date.now()), n = L.length, who = L.map(v => v.use.name).join("، ");
+            if (n && await mbkAsk({ title: "إغلاق دخول الزائر", text: n === 1 ? "توجد زيارة جارية (" + who + "). هل تريد إنهاءها أيضًا؟" : "توجد زيارات جارية (" + who + "). هل تريد إنهاءها أيضًا؟", okText: n === 1 ? "إغلاق وإنهاء الزيارة" : "إغلاق وإنهاء الزيارات", cancelText: "إغلاق فقط", danger: true })) end = L;
+            if (!own()) return;
+        }
+        await set("mbk_vx_cfg", "state", { open: to, ts: Date.now() });
+        for (const v of end) { await set("mbk_vx_inv", v.id, { off: true }, { merge: true }); if (VXA.cur === v.id) VXA.cur = ""; }
+        showToast(to ? "🟢 فُتح دخول الزائر" : end.length ? "⚪ أُغلق دخول الزائر وأُنهيت الزيارة" : "⚪ أُغلق دخول الزائر", "success");
+    });
     window.vxNew = () => act(async () => {
         const A = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789", r = new Uint32Array(21); crypto.getRandomValues(r);
         const id = Array.from(r).slice(0, 20).map(n => A[n % A.length]).join(""), code = String(100000 + (r[20] % 900000)), now = Date.now();
