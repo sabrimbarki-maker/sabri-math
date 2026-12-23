@@ -152,6 +152,18 @@
 <style>body.mbk-mt #mandatory-login-gate .mbk-gh ~ *:not(#gate-maint):not(.mbk-foot),body.mbk-mt .mbk-gh-sub{display:none!important}body.mbk-mt.mbk-mts:not(.mbk-mto) #mandatory-login-gate .mbk-gh ~ div#gate-pane-student.space-y-3,body.mbk-mt.mbk-mto #mandatory-login-gate .mbk-gh ~ div#gate-pane-staff.space-y-3{display:block!important}body.mbk-in #mbk-pwa-pill{display:none!important}body:has(#gateStudentStep2:not(.hidden)) #mbk-pwa-pill,body:has(#gateStudentStep3:not(.hidden)) #mbk-pwa-pill,body:has(#gateStudentStepC:not(.hidden)) #mbk-pwa-pill{display:none!important}</style>
 <style>
 .gate-now{margin-top:6px;font-size:12px;font-weight:700;color:#94a3b8}
+@media screen and (min-width:1024px){
+#mandatory-login-gate>div{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(300px,37%) minmax(0,1fr);grid-template-rows:repeat(29,auto) 1fr;column-gap:36px;align-items:start;padding:36px}
+#mandatory-login-gate>div>*{grid-column:2;min-width:0}
+#mandatory-login-gate>div>.mbk-gh{grid-column:1;grid-row:1/span 30;align-self:stretch;display:flex;align-items:center;border-bottom:0;border-left:1px solid #1e293b;padding:0 0 0 36px}
+#mandatory-login-gate>div>.mbk-gh+*{margin-top:0}
+#mandatory-login-gate .mbk-gh-row{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px;width:100%;align-items:start;justify-items:center}
+#mandatory-login-gate .mbk-gh-mid{grid-column:1/-1;grid-row:1}
+#mandatory-login-gate .mbk-gh-side{width:auto}
+#mandatory-login-gate .mbk-gh-name{white-space:nowrap}
+#mandatory-login-gate .mbk-gh-title{font-size:30px}
+#mandatory-login-gate .mbk-foot{white-space:normal}
+}
 #vx-bar{position:sticky;top:0;z-index:45;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;padding:7px 10px;background:#78350f;border-bottom:1px solid #f59e0b;color:#fef3c7;font-size:13px;font-weight:800}
 #vx-bar .vx-b{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 #vx-bar button{padding:4px 12px;border-radius:9px;border:1px solid rgba(254,243,199,.45);background:rgba(0,0,0,.25);color:#fef3c7;font-weight:800;font-size:12px}
@@ -159,6 +171,20 @@
 #vx-bar button[aria-current]{background:#fde68a;color:#451a03;border-color:#fde68a}
 #vx-bar .vx-x{background:#9f1239;border-color:#fb7185;color:#fff}
 html.mbk-vx #mbk-pwa-pill,html.mbk-vx #cloud-sync-badge{display:none!important}
+@media screen and (max-width:640px){
+table.mc,table.mc tbody{display:block!important;width:100%!important;min-width:0!important;border:0!important}
+table.mc thead,table.mc tr.mc-h,table.mc .mc-n{display:none!important}
+table.mc tr:not(.mc-h){display:flex!important;flex-wrap:wrap;gap:6px 16px;border:1px solid #334155!important;border-radius:14px;padding:12px!important;margin:0 0 10px;background:#0b1120}
+table.mc td{display:block!important;width:auto!important;padding:0!important;border:0!important;white-space:normal!important;text-align:right!important}
+table.mc .mc-t,table.mc .mc-w{flex:0 0 100%;font-weight:800;font-size:14px}
+table.mc .mc-t{order:-1}
+table.mc .mc-c::before{content:attr(data-l) ": ";color:#94a3b8;font-weight:600}
+table.mc .mc-a{flex:0 0 100%}
+table.mc .mc-a button{margin:2px 0 2px 10px}
+.mc-long{max-height:75vh;overflow-y:auto!important}
+#mbk-an-doc table.mc tr:not(.mc-h){background:#fff;border-color:#cbd5e1!important}
+#mbk-an-doc table.mc .mc-c::before{color:#475569}
+}
 @media (max-width:640px){#vx-bar{font-size:12px;padding:6px}#vx-bar button{padding:4px 8px;font-size:11px}}
 </style>
 </head>
@@ -290,6 +316,7 @@ html.mbk-vx #mbk-pwa-pill,html.mbk-vx #cloud-sync-badge{display:none!important}
                         <button type="button" onclick="MBKVX.enter('principal')" class="bg-violet-600 hover:bg-violet-700 text-white font-black py-4 rounded-xl text-sm">🏫 صفحة مدير المدرسة</button>
                     </div>
                     <p class="text-[11px] text-slate-400 leading-relaxed">كل ما ستراه بيانات تجريبية بأسماء وهمية، ولا يُحفظ أي تغيير.</p>
+                    <p class="text-xs text-amber-200 leading-relaxed">إذا خرجت، فافتح الرابط نفسه في هذا المتصفح للعودة خلال ساعتين.</p>
                 </div>
             </div>
 
@@ -6662,7 +6689,7 @@ function mbkWorks(id, period) {
     });
     const list = Object.values(tasks).sort((a, b) => b.ts - a.ts);
     const cnt = { test: 0, activity: 0, remedial: 0, enrich: 0 }; list.forEach(t => { cnt[t.kind] = (cnt[t.kind] || 0) + 1; });
-    const subs = new Set((MBKS.subs || []).map(d => d.code));
+    const subs = new Set((window.__lastSubDocs || []).concat(MBKS.subs || [], resultsData || []).map(d => d && d.code).filter(Boolean));
     const empty = Object.values(MBKS.codes || {}).filter(c => c && c.type !== "support" && c.createdBy === id && !subs.has(c.code) && (!lim || (c.createdAt || 0) >= lim)).length;
     return { list, cnt, empty, total: list.length };
 }
@@ -8358,7 +8385,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٤١";
+const MBK_APP_VER = "٤٢";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -10036,7 +10063,7 @@ async function vxEnter(ev) {
         if (!st || !st.open) { vxMsg("دخول الزائر مغلق الآن. تواصل مع مدير المنصة."); return; }
         const inv = await get("mbk_vx_inv", id);
         if (!inv || inv.off) { vxMsg("هذه الدعوة غير صالحة. اطلب دعوة جديدة من مدير المنصة."); return; }
-        const go = exp => { mbkClearFail("visit"); MBKVX.savePass({ id, name, title, exp }); vxPaint(); };
+        const go = exp => { mbkClearFail("visit"); MBKVX.savePass({ id, name, title, exp, gen: inv.gen || 0 }); vxPaint(); };
         const mine = async () => { try { const u = await get("mbk_vx_use", id); return u && u.uid === uid && u.ts && u.ts.toMillis ? u.ts.toMillis() + VX_HOURS * 36e5 : 0; } catch (e) { return 0; } };
         const old = await mine();
         if (old) { if (old > Date.now()) go(old); else vxMsg("انتهت مدة هذه الزيارة. اطلب دعوة جديدة من مدير المنصة."); return; }
@@ -10050,6 +10077,8 @@ async function vxEnter(ev) {
     } catch (e) { console.warn("visit", e && (e.code || e.message)); vxMsg("تعذر الاتصال، تحقق من الإنترنت ثم أعد المحاولة."); }
     finally { b.disabled = false; }
 }
+/* بعد إعادة التحميل: لا تبقى خطوات رجوع قديمة من صفحة سابقة */
+{ const h = window.history.state; if (h && h.vx > 0) window.history.go(-h.vx); }
 (function () {
     /* سطر التاريخ والوقت في صفحة الدخول */
     const DD = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], MM = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
@@ -10070,7 +10099,7 @@ async function vxEnter(ev) {
     /* من فتح رابط دعوة يرى صفحة الزائر، ولو كان على الجهاز دخول محفوظ لمعلم */
     const rs = window.tryResumeStaffSession;
     window.tryResumeStaffSession = function () { return MBKVX.fresh ? Promise.resolve(false) : rs.apply(this, arguments); };
-    window.addEventListener("DOMContentLoaded", () => setTimeout(() => { vxPaint(); if (MBKVX.fresh || note) { if (MBKVX.fresh || MBKVX.readPass()) { gateSwitchTab("visitor"); mbk$("gate-pane-visitor").scrollIntoView({ block: "center" }); } if (note) showToast(note, "info"); } }, 0));
+    window.addEventListener("DOMContentLoaded", () => setTimeout(() => { vxPaint(); if (MBKVX.fresh || note) { if (MBKVX.fresh || MBKVX.readPass() || VXG.id) { gateSwitchTab("visitor"); mbk$("gate-pane-visitor").scrollIntoView({ block: "center" }); } if (note) showToast(note, "info"); } }, 0));
     (async () => {
         if (!(await mbkWaitCloud(60000))) return; const fx = window.fbx;
         fx.onSnapshot(fx.doc(fx.db, "mbk_vx_cfg", "state"), s => { VXG.open = !!(s.exists() && s.data().open); vxPaint(); }, () => {});
@@ -10085,6 +10114,21 @@ async function vxEnter(ev) {
     window.mbkConfirmWithPin = (title, text) => mbkAsk({ title, text: text + " (بيانات تجريبية: لا يتأثر أي شيء حقيقي)", okText: "تأكيد" }).then(v => !!v);
     window.vxGo = r => { if (r === MBKVX.role) { switchMainTab(r === "principal" ? "members" : "launch"); return; } try { sessionStorage.setItem("mbk_vx_run", r); } catch (e) {} window.onbeforeunload = null; location.reload(); };
     window.vxExit = go;
+    /* زر الرجوع في الهاتف: خطوة داخل صفحات الزائر، وسؤال قبل الخروج */
+    let at = 0, cur = "", pop = false;
+    const H = window.history, st = () => ({ vx: at, tab: cur }), OV = '[id$="-ov"], #mbk-codefull', top = () => [...document.querySelectorAll(OV)].filter(e => e.getClientRects().length).pop();
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) { const r = sw.apply(this, arguments); if (t !== cur) { cur = t; if (!pop && at > 0) { at++; H.pushState(st(), ""); } } return r; };
+    document.addEventListener("click", () => { if (at === 0) { H.replaceState({ vx: 0, tab: cur }, ""); at = 1; H.pushState(st(), ""); } }, true);
+    window.addEventListener("popstate", async ev => {
+        const s = ev.state || { vx: 0, tab: "" }; if (at === 0) return;
+        const o = top(), ask = mbk$("mbk-ask-modal"), m = mbk$("supervisor-auth-modal");
+        if (ask && !ask.classList.contains("hidden")) { mbk$("mbk-ask-cancel").click(); if (s.vx > 0 || at > 1) { H.pushState(st(), ""); return; } }
+        if (o || (m && !m.classList.contains("hidden"))) { if (o) o.remove(); else closeTeacherRoleModal(); H.pushState(st(), ""); return; }
+        if (s.vx > 0) { at = s.vx; pop = true; try { switchMainTab(s.tab); } finally { pop = false; } return; }
+        at = 0;
+        if (await mbkAsk({ title: "إنهاء المعاينة", text: "هل تريد إنهاء المعاينة؟ يمكنك العودة بالرابط نفسه خلال مدة الزيارة.", okText: "إنهاء" })) go();
+    });
     const bar = document.createElement("div"); bar.id = "vx-bar"; bar.className = "no-print"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "وضع الزائر");
     bar.innerHTML = '<span class="vx-t">👁 وضع الزائر – بيانات تجريبية</span><span class="vx-b">' + Object.keys(VX_ROLES).map(r => '<button type="button" onclick="vxGo(\'' + r + '\')"' + (r === MBKVX.role ? ' aria-current="page"' : "") + '>' + VX_ROLES[r][0] + " " + VX_ROLES[r][1] + '</button>').join("") + '<button type="button" class="vx-x" onclick="vxExit()">خروج</button></span>';
     document.body.insertBefore(bar, document.body.firstChild);
@@ -10092,6 +10136,7 @@ async function vxEnter(ev) {
     const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), T = []; while (w.nextNode()) if (/راشد المحروقي/.test(w.currentNode.nodeValue) && !/SCRIPT|STYLE/.test(w.currentNode.parentNode.nodeName)) T.push(w.currentNode);
     T.forEach(n => { n.nodeValue = n.nodeValue.replace(/(أ\.|الأستاذ) راشد المحروقي/g, "أ. سعيد النموذجي"); });
     const ti = mbk$("templateTeacherInput"); if (ti) ti.value = "أ. سعيد النموذجي";
+    if (MBKVX.role === "principal") [400, 1200, 2500].forEach(t => setTimeout(() => { try { mbkRenderMonitor(); } catch (e) {} }, t));
     const pin = mbk$("acctOldPin"); if (pin) pin.parentNode.classList.add("hidden");
     /* نهاية المدة أو إلغاء الدعوة: خروج تلقائي */
     const end = m => MBKVX.leave(m), P = MBKVX.pass;
@@ -10099,7 +10144,7 @@ async function vxEnter(ev) {
     window.vxWatch = async function (cfg, load) {
         try {
             const M = await load(), app = M.appM.initializeApp(cfg, "vx"), db = M.fsM.getFirestore(app); await M.authM.signInAnonymously(M.authM.getAuth(app));
-            M.fsM.onSnapshot(M.fsM.doc(db, "mbk_vx_inv", P.id), s => { if (s.metadata && s.metadata.fromCache) return; if (!s.exists() || s.data().off) { MBKVX.dropPass(); try { sessionStorage.removeItem("mbk_vx_id"); } catch (e) {} end("أُنهيت هذه الزيارة من مدير المنصة."); } }, () => {});
+            M.fsM.onSnapshot(M.fsM.doc(db, "mbk_vx_inv", P.id), s => { if (s.metadata && s.metadata.fromCache) return; const again = s.exists() && !s.data().off && (s.data().gen || 0) !== (P.gen || 0); if (!s.exists() || s.data().off || again) { MBKVX.dropPass(); if (!again) try { sessionStorage.removeItem("mbk_vx_id"); } catch (e) {} end(again ? "سُمح بالدخول من جديد. أدخل الرمز للعودة." : "أُنهيت هذه الزيارة من مدير المنصة."); } }, () => {});
         } catch (e) { console.warn("visit watch", e && (e.code || e.message)); }
     };
 })();
@@ -10112,7 +10157,7 @@ var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, read
     const btn = (fn, t, cl) => '<button type="button" onclick="' + fn + '" class="' + cl + ' text-white font-black px-4 py-2 rounded-xl text-xs">' + t + '</button>';
     const F = () => window.__fbM.fsM, ref = (c, i) => F().doc(PXA.db, c, i), when = t => { const d = new Date(t); return toArabicDigits(d.getDate() + "/" + (d.getMonth() + 1)) + " " + mbkTimeStr(t); };
     async function auth() {
-        if (PXA.auth) return PXA.auth;
+        if (PXA.auth) { await PXA.auth.authStateReady(); return PXA.auth; } /* قد يكون التبويب الخاص بدأ الاتصال ولم يكتمل تحميل الحساب */
         if (!(await mbkWaitCloud())) throw new Error("offline");
         const M = window.__fbM, app = M.appM.initializeApp(window.__fbC, "px"); const a = M.authM.getAuth(app); await a.authStateReady(); PXA.db = M.fsM.getFirestore(app); PXA.auth = a; return a;
     }
@@ -10122,7 +10167,7 @@ var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, read
         const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#000"; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) x.fillRect((j + m) * s, (i + m) * s, s, s);
         return c;
     }
-    const stOf = v => (v.off ? ["🚫 ملغاة", "text-rose-300"] : v.use ? (v.use.at + VX_HOURS * 36e5 > Date.now() ? ["🟢 زيارة جارية", "text-emerald-300"] : ["✔️ انتهت الزيارة", "text-slate-300"]) : v.exp < Date.now() ? ["⌛ انتهت دون استعمال", "text-slate-400"] : ["🟠 لم تُستعمل بعد", "text-amber-300"]);
+    const stOf = v => (v.off ? ["🚫 ملغاة", "text-rose-300"] : v.use ? (v.use.at + VX_HOURS * 36e5 > Date.now() ? ["🟢 زيارة جارية", "text-emerald-300"] : ["✔️ انتهت الزيارة", "text-slate-300"]) : v.exp < Date.now() ? ["⌛ انتهت دون استعمال", "text-slate-400"] : v.log.length ? ["🟠 بانتظار عودته", "text-amber-300"] : ["🟠 لم تُستعمل بعد", "text-amber-300"]);
     function paint() {
         const b = box(); if (!b) return;
         const head = '<div class="flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-3"><h2 class="text-lg font-black text-amber-300">🪪 دخول الزائر</h2>' + (VXA.ready ? '<span role="status" class="font-black text-sm ' + (VXA.open ? "text-emerald-300" : "text-slate-400") + '">' + (VXA.open ? "🟢 مفتوح" : "⚪ مغلق") + '</span>' : "") + '</div>' +
@@ -10132,11 +10177,11 @@ var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, read
         else if (!VXA.ready) h = '<p class="text-xs text-slate-400">جارٍ التحميل…</p>';
         else {
             const v = VXA.inv.find(x => x.id === VXA.cur);
-            if (v) h += '<div class="grid sm:grid-cols-[auto_1fr] gap-4 items-center bg-[#0b1120] border border-emerald-500/40 rounded-2xl p-4"><div id="vx-qr" class="mx-auto"></div><div class="space-y-3 text-center sm:text-right"><div class="text-xs text-slate-300">رمز الدخول (أرسله منفصلًا عن الباركود)</div><div class="font-mono text-3xl font-black tracking-widest text-amber-300" dir="ltr">' + mbkEsc(v.code) + '</div><div class="text-[11px] text-slate-400">صالحة حتى ' + when(v.exp) + '، لجهاز واحد ولمدة ساعتين من الدخول.</div><div class="flex flex-wrap gap-2 justify-center sm:justify-start">' +
+            if (v) h += '<div class="grid sm:grid-cols-[auto_1fr] gap-4 items-center bg-[#0b1120] border border-emerald-500/40 rounded-2xl p-4"><div id="vx-qr" class="mx-auto"></div><div class="space-y-3 text-center sm:text-right"><div class="text-xs text-slate-300">رمز الدخول (أرسله منفصلًا عن الباركود)</div><div class="font-mono text-3xl font-black tracking-widest text-amber-300" dir="ltr">' + mbkEsc(v.code) + '</div><div class="text-[11px] text-slate-400">' + (v.use ? "الزيارة حتى " + when(v.use.at + VX_HOURS * 36e5) + "، على جهاز واحد." : "صالحة حتى " + when(v.exp) + "، لجهاز واحد ولمدة ساعتين من الدخول.") + '</div><div class="flex flex-wrap gap-2 justify-center sm:justify-start">' +
                 btn("vxCopy('link')", "🔗 نسخ الرابط", "bg-slate-700 hover:bg-slate-600") + btn("vxCopy('code')", "📋 نسخ الرمز", "bg-slate-700 hover:bg-slate-600") + btn("vxCopy('img')", "🖼 نسخ الباركود", "bg-slate-700 hover:bg-slate-600") + btn("vxCopy('save')", "📥 حفظ صورة الباركود", "bg-slate-700 hover:bg-slate-600") + '</div></div></div>';
             h += '<div class="overflow-x-auto bg-[#0b1120] border border-slate-800 rounded-2xl"><table class="w-full text-right text-xs"><thead class="bg-[#151e32] text-slate-300"><tr>' + ["الدعوة", "الحالة", "الاسم", "الصفة", "وقت الدخول", "إجراءات"].map(t => '<th class="px-3 py-2.5 font-black">' + t + '</th>').join("") + '</tr></thead><tbody class="divide-y divide-slate-800/80">' +
-                (VXA.inv.length ? VXA.inv.map(x => { const s = stOf(x), live = !x.off && (x.use ? x.use.at + VX_HOURS * 36e5 > Date.now() : x.exp > Date.now()); return '<tr><td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">' + when(x.ts) + '</td><td class="px-3 py-2.5 font-black whitespace-nowrap ' + s[1] + '">' + s[0] + '</td><td class="px-3 py-2.5 text-white font-black">' + mbkEsc(x.use ? x.use.name : "—") + '</td><td class="px-3 py-2.5 text-slate-300">' + mbkEsc(x.use ? x.use.title : "—") + '</td><td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">' + (x.use ? when(x.use.at) : "—") + '</td><td class="px-3 py-2.5"><div class="flex gap-1.5">' +
-                    (live && !x.use ? btn("vxShow('" + x.id + "')", "عرض", "bg-sky-700 hover:bg-sky-800") : "") + (live ? btn("vxOff('" + x.id + "')", x.use ? "إنهاء الزيارة" : "إلغاء", "bg-amber-600 hover:bg-amber-700") : btn("vxDel('" + x.id + "')", "🗑 حذف", "bg-rose-700 hover:bg-rose-800")) + '</div></td></tr>'; }).join("") : '<tr><td colspan="6" class="px-3 py-5 text-center text-slate-500">لا توجد دعوات بعد</td></tr>') + '</tbody></table></div>';
+                (VXA.inv.length ? VXA.inv.map(x => { const s = stOf(x), who = x.use || x.log[x.log.length - 1], live = !x.off && (x.use ? x.use.at + VX_HOURS * 36e5 > Date.now() : x.exp > Date.now()); return '<tr><td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">' + when(x.ts) + '</td><td class="px-3 py-2.5 font-black whitespace-nowrap ' + s[1] + '">' + s[0] + '</td><td class="px-3 py-2.5 text-white font-black">' + mbkEsc(who ? who.name : "—") + '</td><td class="px-3 py-2.5 text-slate-300">' + mbkEsc(who ? who.title : "—") + '</td><td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">' + (who ? when(who.at) : "—") + '</td><td class="px-3 py-2.5"><div class="flex flex-wrap gap-1.5">' +
+                    (live ? btn("vxShow('" + x.id + "')", VXA.cur === x.id ? "إخفاء" : "عرض", "bg-sky-700 hover:bg-sky-800") : "") + (x.use && !x.off ? btn("vxAgain('" + x.id + "')", "🔁 السماح بالدخول مجددًا", "bg-emerald-600 hover:bg-emerald-700") : "") + (live ? btn("vxOff('" + x.id + "')", x.use ? "إنهاء الزيارة" : "إلغاء", "bg-amber-600 hover:bg-amber-700") : btn("vxDel('" + x.id + "')", "🗑 حذف", "bg-rose-700 hover:bg-rose-800")) + '</div></td></tr>'; }).join("") : '<tr><td colspan="6" class="px-3 py-5 text-center text-slate-500">لا توجد دعوات بعد</td></tr>') + '</tbody></table></div>';
         }
         b.innerHTML = head + h;
         const q = mbk$("vx-qr"), v = VXA.inv.find(x => x.id === VXA.cur); if (q && v) { const c = qrCanvas(linkOf(v.id), 200); c.style.cssText = "width:200px;height:200px;border-radius:12px"; c.setAttribute("role", "img"); c.setAttribute("aria-label", "باركود دعوة الزائر"); q.appendChild(c); }
@@ -10145,8 +10190,8 @@ var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, read
         const f = F(), all = async c => { const o = {}; (await pxWait(f.getDocs(f.collection(PXA.db, c)))).forEach(d => { o[d.id] = d.data(); }); return o; };
         const st = await pxWait(f.getDoc(ref("mbk_vx_cfg", "state"))), [i, k, u] = await Promise.all(["mbk_vx_inv", "mbk_vx_key", "mbk_vx_use"].map(all));
         VXA.open = !!(st.exists() && st.data().open);
-        VXA.inv = Object.keys(i).map(id => ({ id, ts: i[id].ts || 0, exp: i[id].exp || 0, off: !!i[id].off, code: (k[id] || {}).code || "", use: u[id] ? { name: u[id].name, title: u[id].title, at: u[id].ts && u[id].ts.toMillis ? u[id].ts.toMillis() : 0 } : null })).sort((a, b) => b.ts - a.ts);
-        const c = VXA.inv.find(x => x.id === VXA.cur); if (c && (c.off || c.use)) VXA.cur = "";
+        VXA.inv = Object.keys(i).map(id => ({ id, ts: i[id].ts || 0, exp: i[id].exp || 0, off: !!i[id].off, code: (k[id] || {}).code || "", gen: i[id].gen || 0, log: (k[id] || {}).log || [], use: u[id] ? { name: u[id].name, title: u[id].title, at: u[id].ts && u[id].ts.toMillis ? u[id].ts.toMillis() : 0 } : null })).sort((a, b) => b.ts - a.ts);
+        const c = VXA.inv.find(x => x.id === VXA.cur); if (c && c.off) VXA.cur = "";
     }
     /* الرموز يجب ألا يقرأها إلا مدير المنصة: يُمنع الاستعمال قبل وضع القواعد الجديدة */
     async function safe() { try { await pxWait(window.fbx.getDoc(window.fbx.doc(window.fbx.db, "mbk_vx_key", "check"))); return false; } catch (e) { if (e && e.code === "permission-denied") return true; throw e; } }
@@ -10173,7 +10218,12 @@ var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, read
         const id = Array.from(r).slice(0, 20).map(n => A[n % A.length]).join(""), code = String(100000 + (r[20] % 900000)), now = Date.now();
         await set("mbk_vx_key", id, { code }); await set("mbk_vx_inv", id, { ts: now, exp: now + 24 * 36e5, off: false }); VXA.cur = id;
     });
-    window.vxShow = id => { VXA.cur = id; paint(); };
+    window.vxShow = id => { VXA.cur = VXA.cur === id ? "" : id; paint(); };
+    window.vxAgain = async id => {
+        const v = VXA.inv.find(x => x.id === id); if (!v || !v.use || v.off) return;
+        if (!(await mbkAsk({ title: "السماح بالدخول مجددًا", text: "تعمل الدعوة نفسها بالرمز نفسه مرة أخرى، ويخرج الجهاز السابق إن كان داخل المنصة.", okText: "سماح" }))) return;
+        act(async () => { await set("mbk_vx_key", id, { log: v.log.concat([v.use]).slice(-10) }, { merge: true }); await pxWait(F().deleteDoc(ref("mbk_vx_use", id))); await set("mbk_vx_inv", id, { exp: Date.now() + 24 * 36e5, gen: v.gen + 1 }, { merge: true }); VXA.cur = id; showToast("✅ يمكن للزائر الدخول من جديد", "success"); });
+    };
     window.vxOff = async id => { const v = VXA.inv.find(x => x.id === id); if (!v) return; if (!(await mbkAsk({ title: v.use ? "إنهاء الزيارة" : "إلغاء الدعوة", text: v.use ? "سيخرج الزائر " + v.use.name + " من المنصة." : "لن يستطيع أحد الدخول بهذه الدعوة.", okText: "تأكيد" }))) return; act(async () => { await set("mbk_vx_inv", id, { off: true }, { merge: true }); if (VXA.cur === id) VXA.cur = ""; }); };
     window.vxDel = async id => { if (!(await mbkAsk({ title: "حذف من السجل", text: "سيُحذف سجل هذه الدعوة نهائيًا.", okText: "حذف" }))) return; act(async () => { for (const c of ["mbk_vx_use", "mbk_vx_key", "mbk_vx_inv"]) await pxWait(F().deleteDoc(ref(c, id))); }); };
     window.vxCopy = async w => {
@@ -10187,6 +10237,27 @@ var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, read
     window.switchMainTab = function (t) { const r = sw.apply(this, arguments); if (t === "members") { const b = box(); if (b) b.classList.toggle("hidden", appSettings.currentRole !== "owner"); if (own()) vxCard(); } return r; };
     /* تحديث السجل كل دقيقة ما دام التبويب مفتوحًا أمامه */
     setInterval(() => { const b = box(); if (own() && VXA.ready && !VXA.acting && b && b.offsetParent && document.visibilityState === "visible") vxCard(); }, 60000);
+})();
+
+/* ===== v42 — الجداول بطاقات في الهاتف (الحاسوب والطباعة كما هما) ===== */
+(function () {
+    const Q = window.matchMedia("(max-width: 640px)"), IN = "#view-reports table, #view-andocs table, #view-students table, #view-members table, #mbk-an-doc table, #mbk-av-ov table, #mbk-pl-ov table, #mbk-bans-ov table";
+    const NUM = /^(#|م)$/, ACT = /^(إجراء|إجراءات|الطباعة|تفاصيل|)$/;
+    function card(t) {
+        const rows = [...t.rows]; if (!rows.length) return;
+        const h = (t.tHead && t.tHead.rows[0]) || (rows[0].cells.length > 2 && [...rows[0].cells].every(c => c.nodeName === "TH") ? rows[0] : null); if (!h || h.cells.length < 3) return;
+        if (t.parentElement) t.parentElement.classList.toggle("mc-long", rows.length > 12);
+        const L = [...h.cells].map(c => c.textContent.trim()), best = L.findIndex(x => /^(المهمة|الجلسة|اسم الطالب|السؤال)$/.test(x)), first = best >= 0 ? best : L.findIndex(x => !NUM.test(x));
+        if (!t.classList.contains("mc")) t.classList.add("mc"); if (!h.classList.contains("mc-h")) h.classList.add("mc-h");
+        rows.forEach(r => {
+            if (r === h || r.closest("thead")) return; const c = [...r.cells], full = c.length === L.length;
+            c.forEach((d, i) => { const k = !full || d.colSpan > 1 ? "mc-w" : i === first ? "mc-t" : NUM.test(L[i]) ? "mc-n" : ACT.test(L[i]) || d.querySelector("button") ? "mc-a" : "mc-c"; if (!d.classList.contains(k)) { d.classList.remove("mc-w", "mc-t", "mc-n", "mc-a", "mc-c"); d.classList.add(k); } if (full && d.dataset.l !== L[i]) d.dataset.l = L[i]; });
+        });
+    }
+    let q = 0; const run = () => { q = 0; if (Q.matches) document.querySelectorAll(IN).forEach(card); };
+    const ask = () => { if (!q && Q.matches) q = requestAnimationFrame(run); };
+    new MutationObserver(ask).observe(document.body, { childList: true, subtree: true });
+    if (Q.addEventListener) Q.addEventListener("change", ask); ask();
 })();
 </script>
 </body>
