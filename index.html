@@ -4,6 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>منصة مباركي التفاعلية للرياضيات - مدرسة أدم للبنين 5-10</title>
+<script>
+/* ===== v42 — وضع الزائر: عزل كامل عن بيانات الجهاز قبل تشغيل أي شيء ===== */
+(function () {
+    var PASS = "mbk_vx_pass", RUN = "mbk_vx_run", real = null, V = { on: false, role: "", pass: null };
+    window.MBKVX = V;
+    try { real = window.localStorage; } catch (e) {}
+    V.readPass = function () { try { var p = JSON.parse(real.getItem(PASS) || "null"); if (p && p.id && p.exp > Date.now()) return p; real.removeItem(PASS); } catch (e) {} return null; };
+    V.savePass = function (p) { real.setItem(PASS, JSON.stringify(p)); };
+    V.dropPass = function () { try { real.removeItem(PASS); } catch (e) {} };
+    V.enter = function (role) { sessionStorage.setItem(RUN, role); location.reload(); };
+    V.leave = function (msg) { try { sessionStorage.removeItem(RUN); if (msg) sessionStorage.setItem("mbk_vx_msg", msg); } catch (e) {} window.onbeforeunload = null; location.reload(); };
+    var role = ""; try { role = sessionStorage.getItem(RUN) || ""; } catch (e) {}
+    if (["teacher", "supervisor", "principal"].indexOf(role) < 0) return;
+    var pass = V.readPass();
+    if (!pass) { try { sessionStorage.removeItem(RUN); sessionStorage.setItem("mbk_vx_msg", "انتهت مدة الزيارة. شكرًا لك."); } catch (e) {} return; }
+    /* تخزين وهمي في الذاكرة: لا يقرأ بيانات الجهاز ولا يكتب فيها */
+    var m = new Map(), sh = {
+        getItem: function (k) { k = String(k); return m.has(k) ? m.get(k) : null; }, setItem: function (k, v) { m.set(String(k), String(v)); },
+        removeItem: function (k) { m.delete(String(k)); }, clear: function () { m.clear(); }, key: function (i) { return Array.from(m.keys())[i] || null; }
+    };
+    Object.defineProperty(sh, "length", { get: function () { return m.size; } });
+    try { Object.defineProperty(window, "localStorage", { configurable: true, get: function () { return sh; } }); } catch (e) {}
+    if (window.localStorage !== sh) { try { sessionStorage.removeItem(RUN); sessionStorage.setItem("mbk_vx_msg", "هذا المتصفح لا يدعم وضع الزائر. افتح الرابط في Chrome."); } catch (e) {} return; }
+    V.on = true; V.role = role; V.pass = pass;
+    document.documentElement.classList.add("mbk-vx");
+})();
+</script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Cairo & Tajawal -->
@@ -123,6 +150,97 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>body.mbk-mt #mandatory-login-gate .mbk-gh ~ *:not(#gate-maint):not(.mbk-foot),body.mbk-mt .mbk-gh-sub{display:none!important}body.mbk-mt.mbk-mts:not(.mbk-mto) #mandatory-login-gate .mbk-gh ~ div#gate-pane-student.space-y-3,body.mbk-mt.mbk-mto #mandatory-login-gate .mbk-gh ~ div#gate-pane-staff.space-y-3{display:block!important}body.mbk-in #mbk-pwa-pill{display:none!important}body:has(#gateStudentStep2:not(.hidden)) #mbk-pwa-pill,body:has(#gateStudentStep3:not(.hidden)) #mbk-pwa-pill,body:has(#gateStudentStepC:not(.hidden)) #mbk-pwa-pill{display:none!important}</style>
+<style>
+/* ===== v43 — صفحة الدخول: هوية داكنة على اليسار ونموذج أبيض على اليمين ===== */
+#mandatory-login-gate>div{--gp:36px;max-width:1120px;margin:auto;background:#fff;border:0;overflow:hidden;padding:var(--gp);color:#0f172a}
+#mandatory-login-gate .mbk-gh{background:#111827;border:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px 24px;margin:calc(var(--gp)*-1) calc(var(--gp)*-1) 0}
+#mandatory-login-gate .mbk-gh-title{font-size:32px}
+#mandatory-login-gate .mbk-gh-title span{white-space:nowrap}
+.gate-now{margin-top:22px;padding-top:20px;position:relative;font-weight:800;color:#e2e8f0;font-size:17px;line-height:1.6}
+.gate-now::before{content:"";position:absolute;top:0;left:50%;width:56px;height:3px;margin-left:-28px;border-radius:2px;background:#34d399}
+.gate-now b{display:block;font-size:29px;font-weight:900;color:#34d399;white-space:nowrap}
+#gate-tabs{gap:10px}
+#gate-tabs:not(.grid-cols-3){grid-template-columns:1.6fr 1fr 1fr 1fr!important}
+#mandatory-login-gate .gate-tab{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:6px 4px;font-size:15px;line-height:1.5;white-space:nowrap;background:#fff;color:#1e293b;border-color:#cbd5e1}
+#mandatory-login-gate .gate-tab.hidden{display:none}
+#mandatory-login-gate .gate-tab:hover{background:#f1f5f9}
+#mandatory-login-gate .gate-tab.bg-emerald-600{background:#04785a;color:#fff;border-color:#04785a}
+.gate-h{font-size:20px;font-weight:900;color:#000;text-align:center}
+.gate-hint{font-size:12px;line-height:1.8;text-align:center;margin-top:6px}
+#gate-lib{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;padding:8px 14px;font-size:16px;font-weight:800;color:#075985;text-decoration:underline;text-underline-offset:6px}
+#gate-lib:hover{color:#0c4a6e}
+#mandatory-login-gate :is(button,input,select):focus-visible{outline:3px solid #0284c7;outline-offset:2px}
+#mandatory-login-gate>div>.mbk-foot{margin-top:14px;color:#526072;white-space:normal}
+#mandatory-login-gate>div>.mbk-foot :is(b,small){color:#526072}
+#mandatory-login-gate :is(#gate-maint,[id^="gate-pane-"]>*){background:#fff;border-color:#e2e8f0}
+#mandatory-login-gate [id^="gate-pane-"]>:is(.text-center:not([class*="border"])){background:transparent}
+#mandatory-login-gate #gate-fixed,#mandatory-login-gate [id^="gate-pane-"] [class*="-950/"]{background:#fff8e8;border-color:#e6bd6a}
+#mandatory-login-gate [id^="gate-pane-"] [class*="bg-emerald-950/"]{background:#eefbf5;border-color:#a9dfcc}
+#mandatory-login-gate [id^="gate-pane-"] #gateDevNote{background:#eff8ff;border-color:#b9dcf3}
+#mandatory-login-gate [id^="gate-pane-"] :is(input:not([type="checkbox"]),select){background:#fff;border-color:#94a3b8;color:#0f172a;min-height:48px;min-width:0}
+#mandatory-login-gate [id^="gate-pane-"] input::placeholder{color:#5b6779;opacity:1;font-family:'Cairo','Tajawal',sans-serif;letter-spacing:0}
+#mandatory-login-gate [id^="gate-pane-"] :is(input,select):focus{border-color:#04785a}
+#mandatory-login-gate :is(#gate-maint,[id^="gate-pane-"]) :is(.text-slate-300,.text-slate-400,.text-slate-500){color:#475569}
+#mandatory-login-gate :is(#gate-maint,#gate-fixed,[id^="gate-pane-"]):is(.text-amber-200),#mandatory-login-gate :is(#gate-maint,[id^="gate-pane-"]) :is(.text-amber-200,.text-amber-300,.text-amber-400){color:#854f0b}
+#mandatory-login-gate [id^="gate-pane-"] :is(.text-emerald-300){color:#04604a}
+#mandatory-login-gate [id^="gate-pane-"] :is(.text-sky-200,.text-sky-400){color:#075985}
+#mandatory-login-gate [id^="gate-pane-"] .text-rose-300{color:#9f1239}
+#mandatory-login-gate [id^="gate-pane-"] .text-violet-300{color:#000;font-size:20px;font-weight:900}
+#mandatory-login-gate [id^="gate-pane-"] button:is(.bg-emerald-600,.bg-emerald-500,.bg-amber-500,.bg-sky-500):not([onclick^="MBKVX"]),#gate-pane-timss button{background:#04785a;color:#fff}
+#mandatory-login-gate [id^="gate-pane-"] button:is(.bg-emerald-600,.bg-emerald-500,.bg-amber-500,.bg-sky-500):not([onclick^="MBKVX"]):hover,#gate-pane-timss button:hover{background:#036048}
+#vx-pick button.bg-emerald-600{background:#04785a}#vx-pick button.bg-sky-600{background:#0369a1}
+#mandatory-login-gate [id^="gate-pane-"] button.w-full{min-height:48px;font-size:16px}
+@media screen and (min-width:1024px){
+#mandatory-login-gate>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,39%);grid-template-rows:repeat(29,auto) 1fr;column-gap:36px;align-items:start}
+#mandatory-login-gate>div>*{grid-column:1;min-width:0}
+#mandatory-login-gate>div>.mbk-gh{grid-column:2;grid-row:1/span 30;align-self:stretch;min-height:500px;margin:calc(var(--gp)*-1) 0 calc(var(--gp)*-1) calc(var(--gp)*-1)}
+#mandatory-login-gate>div>.mbk-gh+*{margin-top:0}
+#gate-tabs{grid-template-columns:1.35fr 1fr 1fr!important}
+#gate-tabs:not(.grid-cols-3){grid-template-columns:1.6fr 1fr 1fr 1fr!important}
+}
+@media screen and (max-width:640px){
+#mandatory-login-gate{padding:12px}
+#mandatory-login-gate>div{--gp:14px;padding-top:0}
+#mandatory-login-gate .mbk-gh{padding:18px 12px 16px;margin-top:0}
+#mandatory-login-gate .mbk-gh-title{font-size:23px}
+#mandatory-login-gate :is(.gate-px,.mbk-gh-sub){display:none}
+.gate-now{margin-top:6px;padding-top:0;font-size:14px}
+.gate-now::before{content:none}
+.gate-now b{display:inline;font-size:14px}
+.gate-now b::before{content:"• ";color:#e2e8f0}
+#gate-tabs{gap:8px;grid-template-columns:1.5fr 1fr 1fr!important}
+#gate-tabs:not(.grid-cols-3){grid-template-columns:1fr 1fr!important}
+#mandatory-login-gate .gate-tab{flex-direction:column;gap:0;min-height:58px;font-size:12.5px}
+.gate-tab span{font-size:17px;line-height:1.35}
+#mandatory-login-gate [id^="gate-pane-"] :is(input:not([type="checkbox"]),select){font-size:16px}
+#mandatory-login-gate [id^="gate-pane-"] input::placeholder{font-size:13.5px}
+#mandatory-login-gate #gateExamCodeInput{padding-left:6px;padding-right:6px}
+#mandatory-login-gate #gateExamCodeInput::placeholder{font-size:12px}
+}
+html.mbk-vx button[onclick="logoutCurrentUser()"]:not(#mbk-mt-ov *){display:none!important}
+#vx-bar{position:sticky;top:0;z-index:45;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;padding:7px 10px;background:#78350f;border-bottom:1px solid #f59e0b;color:#fef3c7;font-size:13px;font-weight:800}
+#vx-bar .vx-b{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#vx-bar button{padding:4px 12px;border-radius:9px;border:1px solid rgba(254,243,199,.45);background:rgba(0,0,0,.25);color:#fef3c7;font-weight:800;font-size:12px}
+#vx-bar button:hover{background:rgba(0,0,0,.45)}
+#vx-bar button[aria-current]{background:#fde68a;color:#451a03;border-color:#fde68a}
+#vx-bar .vx-x{background:#9f1239;border-color:#fb7185;color:#fff}
+html.mbk-vx #mbk-pwa-pill,html.mbk-vx #cloud-sync-badge{display:none!important}
+@media screen and (max-width:640px){
+table.mc,table.mc tbody{display:block!important;width:100%!important;min-width:0!important;border:0!important}
+table.mc thead,table.mc tr.mc-h,table.mc .mc-n{display:none!important}
+table.mc tr:not(.mc-h){display:flex!important;flex-wrap:wrap;gap:6px 16px;border:1px solid #334155!important;border-radius:14px;padding:12px!important;margin:0 0 10px;background:#0b1120}
+table.mc td{display:block!important;width:auto!important;padding:0!important;border:0!important;white-space:normal!important;text-align:right!important}
+table.mc .mc-t,table.mc .mc-w{flex:0 0 100%;font-weight:800;font-size:14px}
+table.mc .mc-t{order:-1}
+table.mc .mc-c::before{content:attr(data-l) ": ";color:#94a3b8;font-weight:600}
+table.mc .mc-a{flex:0 0 100%}
+table.mc .mc-a button{margin:2px 0 2px 10px}
+.mc-long{max-height:75vh;overflow-y:auto!important}
+#mbk-an-doc table.mc tr:not(.mc-h){background:#fff;border-color:#cbd5e1!important}
+#mbk-an-doc table.mc .mc-c::before{color:#475569}
+}
+@media (max-width:640px){#vx-bar{font-size:12px;padding:6px}#vx-bar button{padding:4px 8px;font-size:11px}}
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b1120] text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
 
@@ -134,43 +252,31 @@
     <!-- ===================================================================== -->
         <div id="mandatory-login-gate" class="fixed inset-0 z-40 bg-[#050b14] flex items-center justify-center p-4 overflow-y-auto no-print">
         <div class="max-w-2xl w-full bg-[#111827] border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
-            <div class="mbk-gh border-b border-slate-800 pb-5">
-                <div class="mbk-gh-row">
-                    <div class="mbk-gh-side">
-                        <div class="mbk-ring"><div class="mbk-ring-in"><img data-mbk="photo" alt="الأستاذ صبري مباركي"></div></div>
-                        <div class="mbk-gh-name">الأستاذ صبري مباركي</div>
-                        <div class="mbk-gh-bar"></div>
-                    </div>
-                    <div class="mbk-gh-mid">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-black mbk-pill"><span>🔒</span> بوابة الدخول الآمنة • مدرسة أدم للبنين (٥ - ١٠)</div>
-                        <h1 class="mbk-gh-title">منصة <span class="text-emerald-400">مباركي</span> <span class="text-amber-400">التفاعلية</span> للرياضيات</h1>
-                        <p class="mbk-gh-sub">اختر طريقة الدخول المناسبة لك</p>
-                    </div>
-                    <div class="mbk-gh-side">
-                        <div class="mbk-logo"><img data-mbk="logo" alt="وزارة التعليم"></div>
-                        <div class="mbk-gh-name">سلطنة عُمان</div>
-                        <div class="mbk-flag"><i style="background:#dc2626"></i><i style="background:#fff"></i><i style="background:#16a34a"></i></div>
-                    </div>
+            <div class="mbk-gh">
+                <div class="mbk-gh-mid">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-black mbk-pill"><span>🔒</span><span><span class="gate-px">بوابة الدخول الآمنة • </span>مدرسة أدم للبنين (٥ - ١٠)</span></div>
+                    <h1 class="mbk-gh-title">منصة <span class="text-emerald-400">مباركي</span> <span class="text-amber-400">التفاعلية</span><br>للرياضيات</h1>
+                    <p class="mbk-gh-sub">اختر طريقة الدخول المناسبة لك</p>
+                    <p class="gate-now"><span id="gate-now"></span> <b id="gate-time"></b></p>
                 </div>
             </div>
 
             <div id="gate-maint" class="hidden bg-[#0b1120] border border-amber-500/50 rounded-2xl p-6 text-center space-y-4"><div class="text-5xl">🛠️</div><p role="status" class="text-base sm:text-lg font-black text-amber-300 leading-loose">المنصة في وضع الصيانة والتحديث. عد بعد قليل.</p><button onclick="mbkMaintOwner()" class="text-xs text-slate-400 hover:text-slate-200 underline py-1">دخول مدير المنصة</button></div>
-            <div class="grid grid-cols-3 gap-2">
-                <button id="gate-tab-staff" onclick="gateSwitchTab('staff')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">👨‍🏫 المعلمون والإدارة</button>
-                <button id="gate-tab-student" onclick="gateSwitchTab('student')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">🎓 الطالب</button>
-                <button id="gate-tab-timss" onclick="gateSwitchTab('timss')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition">🌐 TIMSS</button>
+            <div id="gate-tabs" class="grid grid-cols-3 gap-2">
+                <button id="gate-tab-staff" onclick="gateSwitchTab('staff')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition"><span aria-hidden="true">👨‍🏫</span>المعلمون والإدارة</button>
+                <button id="gate-tab-student" onclick="gateSwitchTab('student')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition"><span aria-hidden="true">🎓</span>الطالب</button>
+                <button id="gate-tab-timss" onclick="gateSwitchTab('timss')" class="gate-tab py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition"><span aria-hidden="true">🌐</span>TIMSS</button>
+                <button id="gate-tab-visitor" onclick="gateSwitchTab('visitor')" class="gate-tab hidden py-2.5 px-2 rounded-xl border text-xs sm:text-sm font-black transition bg-[#0b1120] text-slate-300 border-slate-700"><span aria-hidden="true">🪪</span>زائر</button>
             </div>
-
-            <button onclick="libOpenPublic()" class="w-full py-2.5 rounded-xl border border-sky-500/50 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 text-sm font-black transition">📚 تصفح مكتبة الرياضيات — الصف السادس (بدون دخول)</button>
 
             <!-- تبويب المعلمين والإدارة -->
             <div id="gate-pane-staff" class="space-y-3">
                 <p id="gate-fixed" role="status" class="hidden text-sm font-black text-amber-200 text-center leading-loose bg-amber-950/40 border border-amber-500/50 rounded-2xl p-4"></p>
                 <div class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3">
-                    <label class="block text-xs font-black text-amber-300">🔑 دخول المعلمين والإدارة بمعرّف الدخول والرمز السري:</label>
-                    <input type="text" id="gateStaffIdInput" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter') document.getElementById('gateStaffPinInput').focus()" placeholder="معرّف الدخول (٦ أرقام)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
-                    <input type="password" id="gateStaffPinInput" autocomplete="off" onkeydown="if(event.key==='Enter') gateStaffLogin()" placeholder="الرمز السري" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
-                    <button id="gateStaffLoginBtn" onclick="gateStaffLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">✅ تسجيل الدخول</button>
+                    <h2 class="gate-h">تسجيل الدخول</h2>
+                    <input type="text" id="gateStaffIdInput" aria-label="معرّف الدخول" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter') document.getElementById('gateStaffPinInput').focus()" placeholder="معرّف الدخول (٦ أرقام)" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <input type="password" id="gateStaffPinInput" aria-label="الرمز السري" autocomplete="off" onkeydown="if(event.key==='Enter') gateStaffLogin()" placeholder="الرمز السري" class="w-full bg-[#1e293b] border border-slate-700 text-white font-mono text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <button id="gateStaffLoginBtn" onclick="gateStaffLogin()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">✅ دخول</button>
                 </div>
                 <div class="text-center">
                     <button id="gate-setup-link" onclick="toggleOwnerSetup()" class="hidden text-[11px] text-slate-500 hover:text-slate-300 underline">أول تشغيل؟ إعداد حساب مدير المنصة</button>
@@ -196,9 +302,9 @@
             <!-- تبويب الطالب -->
             <div id="gate-pane-student" class="hidden space-y-3">
                 <div class="bg-[#0b1120] border border-amber-500/50 rounded-2xl p-4 space-y-3">
-                    <label class="block text-xs font-black text-amber-400">🎓 دخول الطالب إلى الامتحان برمز يعطيه لك معلمك:</label>
+                    <h2 class="gate-h">دخول الطالب</h2>
                     <div class="flex gap-2">
-                        <input type="text" id="gateExamCodeInput" maxlength="8" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') gateStudentLookup()" placeholder="رمز الامتحان (مثال SM123456)" class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400 uppercase">
+                        <input type="text" id="gateExamCodeInput" aria-label="رمز الامتحان" maxlength="8" autocomplete="off" autocapitalize="characters" onkeydown="if(event.key==='Enter') gateStudentLookup()" placeholder="رمز الامتحان (مثال SM123456)" class="flex-1 bg-[#1e293b] border border-slate-700 text-white font-mono text-center tracking-widest text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400 uppercase">
                         <button id="gateStudentLookupBtn" onclick="gateStudentLookup()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black px-5 py-2.5 rounded-xl text-xs shadow transition">متابعة</button>
                     </div>
                     <div id="gateStudentStep2" class="hidden space-y-2.5">
@@ -230,6 +336,30 @@
                 </div>
             </div>
 
+            <!-- تبويب الزائر (v42) -->
+            <div id="gate-pane-visitor" class="hidden space-y-3">
+                <form id="vx-form" onsubmit="vxEnter(event)" class="bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <h2 class="gate-h">دخول الزائر</h2>
+                    <div id="vx-link-row"><input type="text" id="vx-link" autocomplete="off" dir="ltr" aria-label="رابط الدعوة" placeholder="رابط الدعوة" aria-describedby="vx-link-hint" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400"><p id="vx-link-hint" class="gate-hint text-slate-400">افتح رابط الدعوة من الرسالة التي وصلتك، أو الصقه هنا.</p></div>
+                    <input type="text" id="vx-name" autocomplete="off" maxlength="60" aria-label="الاسم" placeholder="الاسم" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <input type="text" id="vx-title" autocomplete="off" maxlength="60" aria-label="الصفة" placeholder="الصفة (مثال: مشرف رياضيات)" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400">
+                    <input type="text" id="vx-code" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="رمز الدخول" placeholder="رمز الدخول (٦ أرقام)" class="w-full bg-[#1e293b] border border-slate-700 text-white text-center text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400 font-mono tracking-widest">
+                    <p id="vx-msg" role="alert" class="hidden text-sm font-black text-amber-200 text-center leading-loose"></p>
+                    <button id="vx-go" type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">✅ دخول</button>
+                </form>
+                <div id="vx-pick" class="hidden bg-[#0b1120] border border-slate-800 rounded-2xl p-4 space-y-3 text-center">
+                    <div id="vx-hello" class="text-base font-black text-emerald-300"></div>
+                    <div class="text-xs text-slate-300">اختر الصفحة التي تريد معاينتها:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button type="button" onclick="MBKVX.enter('teacher')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-4 rounded-xl text-sm">👨‍🏫 صفحة المعلم</button>
+                        <button type="button" onclick="MBKVX.enter('supervisor')" class="bg-sky-600 hover:bg-sky-700 text-white font-black py-4 rounded-xl text-sm">🎓 صفحة المعلم الأول</button>
+                        <button type="button" onclick="MBKVX.enter('principal')" class="bg-violet-600 hover:bg-violet-700 text-white font-black py-4 rounded-xl text-sm">🏫 صفحة مدير المدرسة</button>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">كل ما ستراه بيانات تجريبية بأسماء وهمية، ولا يُحفظ أي تغيير.</p>
+                    <p class="text-xs text-amber-200 leading-relaxed">إذا خرجت، فافتح الرابط نفسه في هذا المتصفح للعودة خلال ساعتين.</p>
+                </div>
+            </div>
+
             <!-- تبويب TIMSS -->
             <div id="gate-pane-timss" class="hidden space-y-3">
                 <div class="bg-violet-950/30 border border-violet-500/60 rounded-2xl p-5 space-y-3 text-center">
@@ -238,7 +368,8 @@
                     <button onclick="openTimssPlatform()" class="w-full bg-violet-600 hover:bg-violet-700 text-white font-black py-3 rounded-xl text-xs sm:text-sm shadow-lg transition">🚀 فتح منصة TIMSS</button>
                 </div>
             </div>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤١</small></div>
+            <button id="gate-lib" type="button" onclick="libOpenPublic()">📚 المكتبة الرقمية</button>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٣</small></div>
         </div>
     </div>
 
@@ -1026,6 +1157,7 @@
         <!-- تبويب إدارة الأعضاء (لمدير المنصة فقط) -->
         <div id="view-members" class="main-view hidden space-y-6">
             <div id="mbk-maint-card" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-3"><h2 class="text-lg font-black text-amber-300">🛠️ وضع الصيانة</h2><span id="mbk-maint-st" role="status"></span></div><button id="mbk-maint-btn" onclick="mbkMaintToggle()"></button></div>
+            <div id="vx-card" class="hidden bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4"></div>
             <div id="mbk-monitor-card" class="bg-[#111827] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="text-lg font-black text-emerald-300 flex items-center gap-2"><span>📡</span> المتابعة النشطة للمعلمين</h2>
@@ -1091,7 +1223,7 @@
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤١</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٣</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -1180,14 +1312,23 @@
         const resolveReady = (v) => { try { window.__cloudReadyResolve && window.__cloudReadyResolve(v); } catch (e) {} };
         const setBadge = (t) => { const b = document.getElementById('cloud-sync-badge'); if (b) b.textContent = t; };
         let M = null;
-        try {
+        const VX = window.MBKVX && window.MBKVX.on;
+        const loadFb = async () => {
             const base = "https://www.gstatic." + "com/firebasejs/11.6.1/";
             const [appM, authM, fsM] = await Promise.all([
                 import(base + "firebase-app.js"),
                 import(base + "firebase-auth.js"),
                 import(base + "firebase-firestore.js")
             ]);
-            M = { appM, authM, fsM }; window.__fbM = M;
+            return { appM, authM, fsM };
+        };
+        try {
+            if (VX) {
+                /* وضع الزائر: قاعدة وهمية في الذاكرة بدل قاعدة البيانات الحقيقية */
+                const V = mbkVxFirebase(), who = mbkVxSeed(V.put); M = V.M;
+                localStorage.setItem("mbk_session_v2", JSON.stringify({ id: who[window.MBKVX.role], proof: "visitor" }));
+            } else M = await loadFb();
+            window.__fbM = M;
         } catch (e) {
             console.error('Firebase load error:', e);
             setBadge('❌ تعذر تحميل خدمة الحفظ السحابي');
@@ -1298,6 +1439,7 @@
             };
 
             window.initCloudSync();
+            if (VX) window.vxWatch(window.__fbC, loadFb);
         }
     </script>
 
@@ -3815,6 +3957,8 @@
                 input.value = "";
                 input.placeholder = opts.placeholder || "";
                 ok.textContent = opts.okText || "موافق";
+                cancel.textContent = opts.cancelText || "إلغاء";
+                ok.style.background = opts.danger ? "#be123c" : "";
                 modal.classList.remove("hidden");
                 if (opts.input) setTimeout(() => input.focus(), 30);
                 const done = (v) => {
@@ -6588,7 +6732,7 @@ function mbkWorks(id, period) {
     });
     const list = Object.values(tasks).sort((a, b) => b.ts - a.ts);
     const cnt = { test: 0, activity: 0, remedial: 0, enrich: 0 }; list.forEach(t => { cnt[t.kind] = (cnt[t.kind] || 0) + 1; });
-    const subs = new Set((MBKS.subs || []).map(d => d.code));
+    const subs = new Set((window.__lastSubDocs || []).concat(MBKS.subs || [], resultsData || []).map(d => d && d.code).filter(Boolean));
     const empty = Object.values(MBKS.codes || {}).filter(c => c && c.type !== "support" && c.createdBy === id && !subs.has(c.code) && (!lim || (c.createdAt || 0) >= lim)).length;
     return { list, cnt, empty, total: list.length };
 }
@@ -8284,7 +8428,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٤١";
+const MBK_APP_VER = "٤٣";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -9817,6 +9961,356 @@ function mbkRunCode() { try { const r = JSON.parse(localStorage.getItem("mbk_run
         const b = '<button onclick="mbkCopyDlg(\'' + mbkEsc(c.code) + '\')" class="bg-sky-700 hover:bg-sky-800 text-white font-bold px-3 py-1.5 rounded-lg text-xs">📑 نسخ لفصل آخر</button>';
         const z = "🗑 حذف</button>", i = h.lastIndexOf(z); return i < 0 ? h : h.slice(0, i + z.length) + b + h.slice(i + z.length);
     };
+})();
+</script>
+<script>
+/* qrcode-generator 2.x — (c) Kazuhiko Arase — MIT */
+var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h=null,i=[],v={},_=function(a,f){r=n*4+17,t=(function(e){for(var u=new Array(e),o=0;o<e;o+=1){u[o]=new Array(e);for(var d=0;d<e;d+=1)u[o][d]=null}return u})(r),B(0,0),B(r-7,0),B(0,r-7),E(),T(),m(a,f),n>=7&&N(a),h==null&&(h=nr(n,s,i)),U(h,f)},B=function(a,f){for(var e=-1;e<=7;e+=1)if(!(a+e<=-1||r<=a+e))for(var u=-1;u<=7;u+=1)f+u<=-1||r<=f+u||(0<=e&&e<=6&&(u==0||u==6)||0<=u&&u<=6&&(e==0||e==6)||2<=e&&e<=4&&2<=u&&u<=4?t[a+e][f+u]=!0:t[a+e][f+u]=!1)},y=function(){for(var a=0,f=0,e=0;e<8;e+=1){_(!0,e);var u=k.getLostPoint(v);(e==0||a>u)&&(a=u,f=e)}return f},T=function(){for(var a=8;a<r-8;a+=1)t[a][6]==null&&(t[a][6]=a%2==0);for(var f=8;f<r-8;f+=1)t[6][f]==null&&(t[6][f]=f%2==0)},E=function(){for(var a=k.getPatternPosition(n),f=0;f<a.length;f+=1)for(var e=0;e<a.length;e+=1){var u=a[f],o=a[e];if(t[u][o]==null)for(var d=-2;d<=2;d+=1)for(var c=-2;c<=2;c+=1)d==-2||d==2||c==-2||c==2||d==0&&c==0?t[u+d][o+c]=!0:t[u+d][o+c]=!1}},N=function(a){for(var f=k.getBCHTypeNumber(n),e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[Math.floor(e/3)][e%3+r-8-3]=u}for(var e=0;e<18;e+=1){var u=!a&&(f>>e&1)==1;t[e%3+r-8-3][Math.floor(e/3)]=u}},m=function(a,f){for(var e=s<<3|f,u=k.getBCHTypeInfo(e),o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<6?t[o][8]=d:o<8?t[o+1][8]=d:t[r-15+o][8]=d}for(var o=0;o<15;o+=1){var d=!a&&(u>>o&1)==1;o<8?t[8][r-o-1]=d:o<9?t[8][15-o-1+1]=d:t[8][15-o-1]=d}t[r-8][8]=!a},U=function(a,f){for(var e=-1,u=r-1,o=7,d=0,c=k.getMaskFunction(f),p=r-1;p>0;p-=2)for(p==6&&(p-=1);;){for(var b=0;b<2;b+=1)if(t[u][p-b]==null){var C=!1;d<a.length&&(C=(a[d]>>>o&1)==1);var A=c(u,p-b);A&&(C=!C),t[u][p-b]=C,o-=1,o==-1&&(d+=1,o=7)}if(u+=e,u<0||r<=u){u-=e,e=-e;break}}},H=function(a,f){for(var e=0,u=0,o=0,d=new Array(f.length),c=new Array(f.length),p=0;p<f.length;p+=1){var b=f[p].dataCount,C=f[p].totalCount-b;u=Math.max(u,b),o=Math.max(o,C),d[p]=new Array(b);for(var A=0;A<d[p].length;A+=1)d[p][A]=255&a.getBuffer()[A+e];e+=b;var R=k.getErrorCorrectPolynomial(C),I=K(d[p],R.getLength()-1),S=I.mod(R);c[p]=new Array(R.getLength()-1);for(var A=0;A<c[p].length;A+=1){var X=A+S.getLength()-c[p].length;c[p][A]=X>=0?S.getAt(X):0}}for(var Z=0,A=0;A<f.length;A+=1)Z+=f[A].totalCount;for(var J=new Array(Z),Q=0,A=0;A<u;A+=1)for(var p=0;p<f.length;p+=1)A<d[p].length&&(J[Q]=d[p][A],Q+=1);for(var A=0;A<o;A+=1)for(var p=0;p<f.length;p+=1)A<c[p].length&&(J[Q]=c[p][A],Q+=1);return J},nr=function(a,f,e){for(var u=Y.getRSBlocks(a,f),o=G(),d=0;d<e.length;d+=1){var c=e[d];o.put(c.getMode(),4),o.put(c.getLength(),k.getLengthInBits(c.getMode(),a)),c.write(o)}for(var p=0,d=0;d<u.length;d+=1)p+=u[d].dataCount;if(o.getLengthInBits()>p*8)throw"code length overflow. ("+o.getLengthInBits()+">"+p*8+")";for(o.getLengthInBits()+4<=p*8&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=p*8||(o.put(g,8),o.getLengthInBits()>=p*8));)o.put(l,8);return H(o,u)};v.addData=function(a,f){f=f||"Byte";var e=null;switch(f){case"Numeric":e=$(a);break;case"Alphanumeric":e=W(a);break;case"Byte":e=V(a);break;case"Kanji":e=q(a);break;default:throw"mode:"+f}i.push(e),h=null},v.isDark=function(a,f){if(a<0||r<=a||f<0||r<=f)throw a+","+f;return t[a][f]},v.getModuleCount=function(){return r},v.make=function(){if(n<1){for(var a=1;a<40;a++){for(var f=Y.getRSBlocks(a,s),e=G(),u=0;u<i.length;u++){var o=i[u];e.put(o.getMode(),4),e.put(o.getLength(),k.getLengthInBits(o.getMode(),a)),o.write(e)}for(var d=0,u=0;u<f.length;u++)d+=f[u].dataCount;if(e.getLengthInBits()<=d*8)break}n=a}_(!1,y())},v.createTableTag=function(a,f){a=a||2,f=typeof f=="undefined"?a*4:f;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+f+"px;",e+='">',e+="<tbody>";for(var u=0;u<v.getModuleCount();u+=1){e+="<tr>";for(var o=0;o<v.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+a+"px;",e+=" height: "+a+"px;",e+=" background-color: ",e+=v.isDark(u,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>",e},v.createSvgTag=function(a,f,e,u){var o={};typeof arguments[0]=="object"&&(o=arguments[0],a=o.cellSize,f=o.margin,e=o.alt,u=o.title),a=a||2,f=typeof f=="undefined"?a*4:f,e=typeof e=="string"?{text:e}:e||{},e.text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,u=typeof u=="string"?{text:u}:u||{},u.text=u.text||null,u.id=u.text?u.id||"qrcode-title":null;var d=v.getModuleCount()*a+f*2,c,p,b,C,A="",R;for(R="l"+a+",0 0,"+a+" -"+a+",0 0,-"+a+"z ",A+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',A+=o.scalable?"":' width="'+d+'px" height="'+d+'px"',A+=' viewBox="0 0 '+d+" "+d+'" ',A+=' preserveAspectRatio="xMinYMin meet"',A+=u.text||e.text?' role="img" aria-labelledby="'+F([u.id,e.id].join(" ").trim())+'"':"",A+=">",A+=u.text?'<title id="'+F(u.id)+'">'+F(u.text)+"</title>":"",A+=e.text?'<description id="'+F(e.id)+'">'+F(e.text)+"</description>":"",A+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',A+='<path d="',b=0;b<v.getModuleCount();b+=1)for(C=b*a+f,c=0;c<v.getModuleCount();c+=1)v.isDark(b,c)&&(p=c*a+f,A+="M"+p+","+C+R);return A+='" stroke="transparent" fill="black"/>',A+="</svg>",A},v.createDataURL=function(a,f){a=a||2,f=typeof f=="undefined"?a*4:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f;return er(e,e,function(d,c){if(u<=d&&d<o&&u<=c&&c<o){var p=Math.floor((d-u)/a),b=Math.floor((c-u)/a);return v.isDark(b,p)?0:1}else return 1})},v.createImgTag=function(a,f,e){a=a||2,f=typeof f=="undefined"?a*4:f;var u=v.getModuleCount()*a+f*2,o="";return o+="<img",o+=' src="',o+=v.createDataURL(a,f),o+='"',o+=' width="',o+=u,o+='"',o+=' height="',o+=u,o+='"',e&&(o+=' alt="',o+=F(e),o+='"'),o+="/>",o};var F=function(a){for(var f="",e=0;e<a.length;e+=1){var u=a.charAt(e);switch(u){case"<":f+="&lt;";break;case">":f+="&gt;";break;case"&":f+="&amp;";break;case'"':f+="&quot;";break;default:f+=u;break}}return f},ar=function(a){var f=1;a=typeof a=="undefined"?f*2:a;var e=v.getModuleCount()*f+a*2,u=a,o=e-a,d,c,p,b,C,A={"\u2588\u2588":"\u2588","\u2588 ":"\u2580"," \u2588":"\u2584","  ":" "},R={"\u2588\u2588":"\u2580","\u2588 ":"\u2580"," \u2588":" ","  ":" "},I="";for(d=0;d<e;d+=2){for(p=Math.floor((d-u)/f),b=Math.floor((d+1-u)/f),c=0;c<e;c+=1)C="\u2588",u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/f))&&(C=" "),u<=c&&c<o&&u<=d+1&&d+1<o&&v.isDark(b,Math.floor((c-u)/f))?C+=" ":C+="\u2588",I+=a<1&&d+1>=o?R[C]:A[C];I+=`
+`}return e%2&&a>0?I.substring(0,I.length-e-1)+Array(e+1).join("\u2580"):I.substring(0,I.length-1)};return v.createASCII=function(a,f){if(a=a||1,a<2)return ar(f);a-=1,f=typeof f=="undefined"?a*2:f;var e=v.getModuleCount()*a+f*2,u=f,o=e-f,d,c,p,b,C=Array(a+1).join("\u2588\u2588"),A=Array(a+1).join("  "),R="",I="";for(d=0;d<e;d+=1){for(p=Math.floor((d-u)/a),I="",c=0;c<e;c+=1)b=1,u<=c&&c<o&&u<=d&&d<o&&v.isDark(p,Math.floor((c-u)/a))&&(b=0),I+=b?C:A;for(p=0;p<a;p+=1)R+=I+`
+`}return R.substring(0,R.length-1)},v.renderTo2dContext=function(a,f){f=f||2;for(var e=v.getModuleCount(),u=0;u<e;u++)for(var o=0;o<e;o++)a.fillStyle=v.isDark(u,o)?"black":"white",a.fillRect(o*f,u*f,f,f)},v};P.stringToBytesFuncs={default:function(x){for(var w=[],g=0;g<x.length;g+=1){var l=x.charCodeAt(g);w.push(l&255)}return w}},P.stringToBytes=P.stringToBytesFuncs.default,P.createStringToBytes=function(x,w){var g=(function(){for(var n=rr(x),s=function(){var T=n.read();if(T==-1)throw"eof";return T},t=0,r={};;){var h=n.read();if(h==-1)break;var i=s(),v=s(),_=s(),B=String.fromCharCode(h<<8|i),y=v<<8|_;r[B]=y,t+=1}if(t!=w)throw t+" != "+w;return r})(),l=63;return function(n){for(var s=[],t=0;t<n.length;t+=1){var r=n.charCodeAt(t);if(r<128)s.push(r);else{var h=g[n.charAt(t)];typeof h=="number"?(h&255)==h?s.push(h):(s.push(h>>>8),s.push(h&255)):s.push(l)}}return s}};var D={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},O={L:1,M:0,Q:3,H:2},L={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},k=(function(){var x=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],w=1335,g=7973,l=21522,n={},s=function(t){for(var r=0;t!=0;)r+=1,t>>>=1;return r};return n.getBCHTypeInfo=function(t){for(var r=t<<10;s(r)-s(w)>=0;)r^=w<<s(r)-s(w);return(t<<10|r)^l},n.getBCHTypeNumber=function(t){for(var r=t<<12;s(r)-s(g)>=0;)r^=g<<s(r)-s(g);return t<<12|r},n.getPatternPosition=function(t){return x[t-1]},n.getMaskFunction=function(t){switch(t){case L.PATTERN000:return function(r,h){return(r+h)%2==0};case L.PATTERN001:return function(r,h){return r%2==0};case L.PATTERN010:return function(r,h){return h%3==0};case L.PATTERN011:return function(r,h){return(r+h)%3==0};case L.PATTERN100:return function(r,h){return(Math.floor(r/2)+Math.floor(h/3))%2==0};case L.PATTERN101:return function(r,h){return r*h%2+r*h%3==0};case L.PATTERN110:return function(r,h){return(r*h%2+r*h%3)%2==0};case L.PATTERN111:return function(r,h){return(r*h%3+(r+h)%2)%2==0};default:throw"bad maskPattern:"+t}},n.getErrorCorrectPolynomial=function(t){for(var r=K([1],0),h=0;h<t;h+=1)r=r.multiply(K([1,M.gexp(h)],0));return r},n.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case D.MODE_NUMBER:return 10;case D.MODE_ALPHA_NUM:return 9;case D.MODE_8BIT_BYTE:return 8;case D.MODE_KANJI:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case D.MODE_NUMBER:return 12;case D.MODE_ALPHA_NUM:return 11;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 10;default:throw"mode:"+t}else if(r<41)switch(t){case D.MODE_NUMBER:return 14;case D.MODE_ALPHA_NUM:return 13;case D.MODE_8BIT_BYTE:return 16;case D.MODE_KANJI:return 12;default:throw"mode:"+t}else throw"type:"+r},n.getLostPoint=function(t){for(var r=t.getModuleCount(),h=0,i=0;i<r;i+=1)for(var v=0;v<r;v+=1){for(var _=0,B=t.isDark(i,v),y=-1;y<=1;y+=1)if(!(i+y<0||r<=i+y))for(var T=-1;T<=1;T+=1)v+T<0||r<=v+T||y==0&&T==0||B==t.isDark(i+y,v+T)&&(_+=1);_>5&&(h+=3+_-5)}for(var i=0;i<r-1;i+=1)for(var v=0;v<r-1;v+=1){var E=0;t.isDark(i,v)&&(E+=1),t.isDark(i+1,v)&&(E+=1),t.isDark(i,v+1)&&(E+=1),t.isDark(i+1,v+1)&&(E+=1),(E==0||E==4)&&(h+=3)}for(var i=0;i<r;i+=1)for(var v=0;v<r-6;v+=1)t.isDark(i,v)&&!t.isDark(i,v+1)&&t.isDark(i,v+2)&&t.isDark(i,v+3)&&t.isDark(i,v+4)&&!t.isDark(i,v+5)&&t.isDark(i,v+6)&&(h+=40);for(var v=0;v<r;v+=1)for(var i=0;i<r-6;i+=1)t.isDark(i,v)&&!t.isDark(i+1,v)&&t.isDark(i+2,v)&&t.isDark(i+3,v)&&t.isDark(i+4,v)&&!t.isDark(i+5,v)&&t.isDark(i+6,v)&&(h+=40);for(var N=0,v=0;v<r;v+=1)for(var i=0;i<r;i+=1)t.isDark(i,v)&&(N+=1);var m=Math.abs(100*N/r/r-50)/5;return h+=m*10,h},n})(),M=(function(){for(var x=new Array(256),w=new Array(256),g=0;g<8;g+=1)x[g]=1<<g;for(var g=8;g<256;g+=1)x[g]=x[g-4]^x[g-5]^x[g-6]^x[g-8];for(var g=0;g<255;g+=1)w[x[g]]=g;var l={};return l.glog=function(n){if(n<1)throw"glog("+n+")";return w[n]},l.gexp=function(n){for(;n<0;)n+=255;for(;n>=256;)n-=255;return x[n]},l})();function K(x,w){if(typeof x.length=="undefined")throw x.length+"/"+w;var g=(function(){for(var n=0;n<x.length&&x[n]==0;)n+=1;for(var s=new Array(x.length-n+w),t=0;t<x.length-n;t+=1)s[t]=x[t+n];return s})(),l={};return l.getAt=function(n){return g[n]},l.getLength=function(){return g.length},l.multiply=function(n){for(var s=new Array(l.getLength()+n.getLength()-1),t=0;t<l.getLength();t+=1)for(var r=0;r<n.getLength();r+=1)s[t+r]^=M.gexp(M.glog(l.getAt(t))+M.glog(n.getAt(r)));return K(s,0)},l.mod=function(n){if(l.getLength()-n.getLength()<0)return l;for(var s=M.glog(l.getAt(0))-M.glog(n.getAt(0)),t=new Array(l.getLength()),r=0;r<l.getLength();r+=1)t[r]=l.getAt(r);for(var r=0;r<n.getLength();r+=1)t[r]^=M.gexp(M.glog(n.getAt(r))+s);return K(t,0).mod(n)},l}var Y=(function(){var x=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],w=function(n,s){var t={};return t.totalCount=n,t.dataCount=s,t},g={},l=function(n,s){switch(s){case O.L:return x[(n-1)*4+0];case O.M:return x[(n-1)*4+1];case O.Q:return x[(n-1)*4+2];case O.H:return x[(n-1)*4+3];default:return}};return g.getRSBlocks=function(n,s){var t=l(n,s);if(typeof t=="undefined")throw"bad rs block @ typeNumber:"+n+"/errorCorrectionLevel:"+s;for(var r=t.length/3,h=[],i=0;i<r;i+=1)for(var v=t[i*3+0],_=t[i*3+1],B=t[i*3+2],y=0;y<v;y+=1)h.push(w(_,B));return h},g})(),G=function(){var x=[],w=0,g={};return g.getBuffer=function(){return x},g.getAt=function(l){var n=Math.floor(l/8);return(x[n]>>>7-l%8&1)==1},g.put=function(l,n){for(var s=0;s<n;s+=1)g.putBit((l>>>n-s-1&1)==1)},g.getLengthInBits=function(){return w},g.putBit=function(l){var n=Math.floor(w/8);x.length<=n&&x.push(0),l&&(x[n]|=128>>>w%8),w+=1},g},$=function(x){var w=D.MODE_NUMBER,g=x,l={};l.getMode=function(){return w},l.getLength=function(t){return g.length},l.write=function(t){for(var r=g,h=0;h+2<r.length;)t.put(n(r.substring(h,h+3)),10),h+=3;h<r.length&&(r.length-h==1?t.put(n(r.substring(h,h+1)),4):r.length-h==2&&t.put(n(r.substring(h,h+2)),7))};var n=function(t){for(var r=0,h=0;h<t.length;h+=1)r=r*10+s(t.charAt(h));return r},s=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-48;throw"illegal char :"+t};return l},W=function(x){var w=D.MODE_ALPHA_NUM,g=x,l={};l.getMode=function(){return w},l.getLength=function(s){return g.length},l.write=function(s){for(var t=g,r=0;r+1<t.length;)s.put(n(t.charAt(r))*45+n(t.charAt(r+1)),11),r+=2;r<t.length&&s.put(n(t.charAt(r)),6)};var n=function(s){if("0"<=s&&s<="9")return s.charCodeAt(0)-48;if("A"<=s&&s<="Z")return s.charCodeAt(0)-65+10;switch(s){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+s}};return l},V=function(x){var w=D.MODE_8BIT_BYTE,g=x,l=P.stringToBytes(x),n={};return n.getMode=function(){return w},n.getLength=function(s){return l.length},n.write=function(s){for(var t=0;t<l.length;t+=1)s.put(l[t],8)},n},q=function(x){var w=D.MODE_KANJI,g=x,l=P.stringToBytesFuncs.SJIS;if(!l)throw"sjis not supported.";(function(t,r){var h=l(t);if(h.length!=2||(h[0]<<8|h[1])!=r)throw"sjis not supported."})("\u53CB",38726);var n=l(x),s={};return s.getMode=function(){return w},s.getLength=function(t){return~~(n.length/2)},s.write=function(t){for(var r=n,h=0;h+1<r.length;){var i=(255&r[h])<<8|255&r[h+1];if(33088<=i&&i<=40956)i-=33088;else if(57408<=i&&i<=60351)i-=49472;else throw"illegal char at "+(h+1)+"/"+i;i=(i>>>8&255)*192+(i&255),t.put(i,13),h+=2}if(h<r.length)throw"illegal char at "+(h+1)},s},j=function(){var x=[],w={};return w.writeByte=function(g){x.push(g&255)},w.writeShort=function(g){w.writeByte(g),w.writeByte(g>>>8)},w.writeBytes=function(g,l,n){l=l||0,n=n||g.length;for(var s=0;s<n;s+=1)w.writeByte(g[s+l])},w.writeString=function(g){for(var l=0;l<g.length;l+=1)w.writeByte(g.charCodeAt(l))},w.toByteArray=function(){return x},w.toString=function(){var g="";g+="[";for(var l=0;l<x.length;l+=1)l>0&&(g+=","),g+=x[l];return g+="]",g},w},z=function(){var x=0,w=0,g=0,l="",n={},s=function(r){l+=String.fromCharCode(t(r&63))},t=function(r){if(!(r<0)){if(r<26)return 65+r;if(r<52)return 97+(r-26);if(r<62)return 48+(r-52);if(r==62)return 43;if(r==63)return 47}throw"n:"+r};return n.writeByte=function(r){for(x=x<<8|r&255,w+=8,g+=1;w>=6;)s(x>>>w-6),w-=6},n.flush=function(){if(w>0&&(s(x<<6-w),x=0,w=0),g%3!=0)for(var r=3-g%3,h=0;h<r;h+=1)l+="="},n.toString=function(){return l},n},rr=function(x){var w=x,g=0,l=0,n=0,s={};s.read=function(){for(;n<8;){if(g>=w.length){if(n==0)return-1;throw"unexpected end of file./"+n}var r=w.charAt(g);if(g+=1,r=="=")return n=0,-1;if(r.match(/^\s$/))continue;l=l<<6|t(r.charCodeAt(0)),n+=6}var h=l>>>n-8&255;return n-=8,h};var t=function(r){if(65<=r&&r<=90)return r-65;if(97<=r&&r<=122)return r-97+26;if(48<=r&&r<=57)return r-48+52;if(r==43)return 62;if(r==47)return 63;throw"c:"+r};return s},tr=function(x,w){var g=x,l=w,n=new Array(x*w),s={};s.setPixel=function(i,v,_){n[v*g+i]=_},s.write=function(i){i.writeString("GIF87a"),i.writeShort(g),i.writeShort(l),i.writeByte(128),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(0),i.writeByte(255),i.writeByte(255),i.writeByte(255),i.writeString(","),i.writeShort(0),i.writeShort(0),i.writeShort(g),i.writeShort(l),i.writeByte(0);var v=2,_=r(v);i.writeByte(v);for(var B=0;_.length-B>255;)i.writeByte(255),i.writeBytes(_,B,255),B+=255;i.writeByte(_.length-B),i.writeBytes(_,B,_.length-B),i.writeByte(0),i.writeString(";")};var t=function(i){var v=i,_=0,B=0,y={};return y.write=function(T,E){if(T>>>E)throw"length over";for(;_+E>=8;)v.writeByte(255&(T<<_|B)),E-=8-_,T>>>=8-_,B=0,_=0;B=T<<_|B,_=_+E},y.flush=function(){_>0&&v.writeByte(B)},y},r=function(i){for(var v=1<<i,_=(1<<i)+1,B=i+1,y=h(),T=0;T<v;T+=1)y.add(String.fromCharCode(T));y.add(String.fromCharCode(v)),y.add(String.fromCharCode(_));var E=j(),N=t(E);N.write(v,B);var m=0,U=String.fromCharCode(n[m]);for(m+=1;m<n.length;){var H=String.fromCharCode(n[m]);m+=1,y.contains(U+H)?U=U+H:(N.write(y.indexOf(U),B),y.size()<4095&&(y.size()==1<<B&&(B+=1),y.add(U+H)),U=H)}return N.write(y.indexOf(U),B),N.write(_,B),N.flush(),E.toByteArray()},h=function(){var i={},v=0,_={};return _.add=function(B){if(_.contains(B))throw"dup key:"+B;i[B]=v,v+=1},_.size=function(){return v},_.indexOf=function(B){return i[B]},_.contains=function(B){return typeof i[B]!="undefined"},_};return s},er=function(x,w,g){for(var l=tr(x,w),n=0;n<w;n+=1)for(var s=0;s<x;s+=1)l.setPixel(s,n,g(s,n));var t=j();l.write(t);for(var r=z(),h=t.toByteArray(),i=0;i<h.length;i+=1)r.writeByte(h[i]);return r.flush(),"data:image/gif;base64,"+r};return P})();(function(){qrcode.stringToBytesFuncs["UTF-8"]=function(P){function D(O){for(var L=[],k=0;k<O.length;k++){var M=O.charCodeAt(k);M<128?L.push(M):M<2048?L.push(192|M>>6,128|M&63):M<55296||M>=57344?L.push(224|M>>12,128|M>>6&63,128|M&63):(k++,M=65536+((M&1023)<<10|O.charCodeAt(k)&1023),L.push(240|M>>18,128|M>>12&63,128|M>>6&63,128|M&63))}return L}return D(P)}})(),(function(P){typeof define=="function"&&define.amd?define([],P):typeof exports=="object"&&(module.exports=P())})(function(){return qrcode});
+</script>
+<script>
+/* ===== v42 — قاعدة بيانات وهمية في الذاكرة لوضع الزائر (لا اتصال بالبيانات الحقيقية) ===== */
+function mbkVxFirebase() {
+    const cols = {}, subs = new Set(), copy = v => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+    const col = n => cols[n] || (cols[n] = new Map());
+    const dSnap = (r, v) => ({ id: r.id, ref: r, exists: () => v !== undefined, data: () => copy(v) });
+    const hit = (v, w) => w.every(c => { const x = c.f.split(".").reduce((a, k) => (a == null ? undefined : a[k]), v); return c.op === "==" ? x === c.v : c.op === "in" ? c.v.indexOf(x) >= 0 : c.op === "array-contains" ? Array.isArray(x) && x.indexOf(c.v) >= 0 : c.op === ">=" ? x >= c.v : c.op === "<=" ? x <= c.v : c.op === ">" ? x > c.v : c.op === "<" ? x < c.v : c.op === "!=" ? x !== undefined && x !== c.v : true; });
+    const qSnap = q => {
+        const a = []; col(q.col).forEach((v, id) => { if (hit(v, q.w)) a.push(dSnap({ t: "d", col: q.col, id }, v)); });
+        const docs = q.n ? a.slice(0, q.n) : a; return { docs, size: docs.length, empty: !docs.length, forEach: f => docs.forEach(f), docChanges: () => [] };
+    };
+    const read = r => (r.t === "d" ? dSnap(r, col(r.col).get(r.id)) : qSnap(r));
+    const ping = c => subs.forEach(s => { if (s.r.col === c && !s.wait) { s.wait = true; setTimeout(() => { s.wait = false; if (subs.has(s)) s.f(read(s.r)); }, 0); } });
+    const merge = (a, b) => { const o = Object.assign({}, a); Object.keys(b).forEach(k => { o[k] = b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && o[k] && typeof o[k] === "object" && !Array.isArray(o[k]) ? merge(o[k], b[k]) : b[k]; }); return o; };
+    const put = (r, v, o) => { const c = col(r.col), x = copy(v); c.set(r.id, o && o.merge && c.has(r.id) ? merge(c.get(r.id), x) : x); ping(r.col); };
+    const upd = (r, v) => { const c = col(r.col); if (!c.has(r.id)) throw Object.assign(new Error("not-found"), { code: "not-found" }); const o = copy(c.get(r.id)); Object.keys(v).forEach(k => { const p = k.split("."), l = p.pop(); let x = o; p.forEach(s => { x = x[s] = x[s] && typeof x[s] === "object" ? x[s] : {}; }); x[l] = copy(v[k]); }); c.set(r.id, o); ping(r.col); };
+    const del = r => { col(r.col).delete(r.id); ping(r.col); };
+    let n = 0; const db = {};
+    const fsM = {
+        getFirestore: () => db,
+        doc: (a, c, id) => (a && a.t === "q" ? { t: "d", col: a.col, id: c || "D" + Date.now().toString(36) + (++n) } : { t: "d", col: c, id: String(id) }),
+        collection: (d, c) => ({ t: "q", col: c, w: [], n: 0 }), where: (f, op, v) => ({ f, op, v }), limit: k => ({ lim: k }), orderBy: () => ({}),
+        query: (q, ...x) => ({ t: "q", col: q.col, w: q.w.concat(x.filter(c => c.f)), n: (x.find(c => c.lim) || {}).lim || q.n }),
+        getDoc: async r => read(r), getDocs: async r => read(r), setDoc: async (r, v, o) => put(r, v, o), updateDoc: async (r, v) => upd(r, v), deleteDoc: async r => del(r),
+        onSnapshot: (r, f) => { const s = { r, f, wait: true }; subs.add(s); setTimeout(() => { s.wait = false; if (subs.has(s)) f(read(r)); }, 0); return () => subs.delete(s); },
+        runTransaction: async (d, f) => { const w = []; const out = await f({ get: async r => read(r), set: (r, v, o) => { w.push(() => put(r, v, o)); }, update: (r, v) => { w.push(() => upd(r, v)); }, delete: r => { w.push(() => del(r)); } }); w.forEach(x => x()); return out; }
+    };
+    const auth = { currentUser: { uid: "visitor", isAnonymous: true }, authStateReady: async () => {} };
+    return { put: (c, id, v) => col(c).set(String(id), copy(v)), M: { fsM, appM: { initializeApp: () => ({}) }, authM: { getAuth: () => auth, signInAnonymously: async () => ({ user: auth.currentUser }), signOut: async () => {}, signInWithPopup: async () => { throw new Error("visitor"); }, GoogleAuthProvider: function () {} } } };
+}
+/* ===== v42 — بيانات العرض: معلمون وطلبة بأسماء وهمية ===== */
+function mbkVxSeed(put) {
+    const D = 864e5, now = Date.now(), R = mbkRng(4242), ri = (a, b) => a + Math.floor(R() * (b - a + 1)), ar = toArabicDigits;
+    const ago = (d, h) => { const t = new Date(now - d * D); t.setHours(h, ri(0, 55), ri(0, 55), 0); return Math.min(t.getTime(), now - 60000 * ri(5, 90)); };
+    const ds = t => new Date(t).toLocaleDateString("ar-OM");
+    const P = { T1: ["900001", "أ. خالد النموذجي", "teacher"], T2: ["900002", "أ. يوسف النموذجي", "teacher"], T3: ["900003", "أ. ماجد النموذجي", "teacher"], S: ["900010", "أ. سعيد النموذجي", "supervisor"], P: ["900020", "أ. حمد النموذجي", "principal"], O: ["900030", "مدير المنصة (تجريبي)", "owner"] };
+    const id = k => P[k][0], nm = k => P[k][1];
+    Object.keys(P).forEach(k => {
+        put("mbk_members", id(k), { name: nm(k), role: P[k][2], status: "active", pinHash: "visitor", pinChangedAt: now - 40 * D, createdAt: now - 60 * D, createdBy: "", updatedAt: now - 40 * D });
+        put("mbk_directory", id(k), { name: nm(k), role: P[k][2], status: "active" });
+    });
+    /* الشعب */
+    const F1 = ["أحمد", "سالم", "محمد", "عبدالله", "ناصر", "سيف", "علي", "حمد", "راشد", "خليفة", "يزن", "عمر", "هيثم", "بدر", "زياد", "مازن", "طارق", "وليد", "فهد", "حسام", "أيمن", "باسل", "رائد", "ماهر"], F2 = ["سالم", "أحمد", "خميس", "سعود", "حمود", "صالح", "جمعة", "مبارك"];
+    const C = { a: "6/1 (تجريبي)", b: "6/2 (تجريبي)", c: "6/3 (تجريبي)", d: "6/4 (تجريبي)", e: "6/5 (تجريبي)" }, own = { a: "T1", b: "T1", c: "S", d: "T2", e: "T3" }, classes = {}, owners = {};
+    Object.keys(C).forEach((k, i) => { classes[C[k]] = Array.from({ length: 14 }, (_, j) => F1[(j * 5 + i * 7) % F1.length] + " " + F2[(j * 3 + i * 2 + Math.floor(j / 8)) % F2.length] + " النموذجي").filter((x, j, a) => a.indexOf(x) === j); owners[C[k]] = nm(own[k]); });
+    /* البنك */
+    let bn = 0;
+    const bank = (k, kind, name, qs, days, x) => { const it = Object.assign({ id: "BVX" + (++bn), num: 700000 + bn, kind, sem: 1, name, questions: JSON.parse(JSON.stringify(qs)), skill: "", lessonId: "", outcomes: [], createdBy: id(k), teacherName: nm(k), createdAt: now - days * D, updatedAt: now - days * D }, x || {}); put("mbk_bank", it.id, it); return it; };
+    const outs = q => [...new Set([].concat(...q.map(z => z.outcomes || [])))], B = {};
+    ["T1", "T2", "T3", "S", "O"].forEach((k, i) => {
+        const e1 = mbkMockSem1(101 + i * 13), e2 = mbkMockSem1(207 + i * 17), easy = e2.filter(q => q.qtype === "mcq" || q.qtype === "short"), pl = easy.slice(6, 11), en = easy.slice(-4), L = pl[0] || {}, N = en[0] || {};
+        B[k] = {
+            exam: bank(k, "test", "امتحان تجريبي (١)", e1, 24 - i, { template: "mock1", seed: 101 + i * 13, preset: "exam", max: 40 }),
+            quiz: bank(k, "test", "اختبار قصير (١)", easy.slice(0, 5), 12 - i, { preset: "quiz", max: 10 }),
+            act: bank(k, "activity", "مراجعة سريعة", easy.slice(3, 7), 9),
+            rem: bank(k, "remedial", "دعم المهارات الأساسية", pl, 8, { skill: "دعم المهارات الأساسية", lessonId: L.lessonId || "", outcomes: outs(pl) }),
+            enr: bank(k, "enrich", "مسائل للمتميزين", en, 6, { skill: "حل المسائل", lessonId: N.lessonId || "", outcomes: outs(en) })
+        };
+    });
+    /* الجلسات والنتائج: يحلّها طلبة وهميون بمستويات مختلفة */
+    const results = [], act = {}; Object.keys(P).forEach(k => { act[k] = []; }); let cn = 100000;
+    const run = (k, ck, it, days, part, x) => {
+        const cls = C[ck], ts = ago(days, ri(8, 12)), code = "SM" + (cn += ri(3111, 7999)), model = mbkBankToModel(it), who = { id: id(k), name: nm(k) }, stu = classes[cls], list = it.kind === "remedial" ? stu.filter((_, i) => i % 3 === 2) : it.kind === "enrich" ? stu.filter((_, i) => i % 3 === 0) : stu;
+        put("mbk_exam_codes", code, Object.assign({ code, type: "exam", kind: it.kind, sem: 1, mode: "free", className: cls, students: list, model, active: false, allowed: null, closedAt: ts + 3 * 36e5, teacherName: nm(k), createdBy: id(k), createdByName: nm(k), createdAt: ts, updatedAt: ts }, x || {}));
+        act[k].push({ t: ts, type: "session", text: "إنشاء جلسة حرة " + code + " للشعبة " + cls });
+        list.forEach((s, i) => {
+            if (R() > part) return;
+            const p = [0.93, 0.78, 0.5][stu.indexOf(s) % 3] + (it.kind === "remedial" ? 0.25 : 0) + (R() - 0.5) * 0.12; let sc = 0, mx = 0;
+            const details = model.questions.map(q => {
+                const m = Number(q.mark) || 2, ok = R() < p - (q.diff === "high" ? 0.14 : 0), half = !ok && !!MBK_MULTI[q.qtype] && R() < 0.6, mark = ok ? m : half ? m / 2 : 0, wrong = (q.options || []).filter(o => o !== q.correct); sc += mark; mx += m;
+                return { lesson: q.lesson, question: q.text, studentAnswer: ok ? q.correct : half ? "إجابة جزئية" : wrong.length ? wrong[ri(0, wrong.length - 1)] : "لم يُجب", correctAnswer: q.correct, isCorrect: ok, mark, maxMark: m, outcomes: (q.outcomes || []).slice(), level: q.level || "", diff: q.diff || "" };
+            });
+            const t = ts + 6e4 * (12 + i * 2), rec = { id: "MOCK_" + t + "_vx" + results.length, refId: "MBK-" + (200000 + results.length * 37), type: "mockexam", modelNumber: model.modelNumber, lessonId: "", activityTitle: (MBK_KIND_LABEL[it.kind] || "") + ": " + it.name, studentName: s, className: cls, teacherName: nm(k), score: sc, maxScore: mx, date: ds(t), details, sem: 1, doneBy: who, code, bankId: it.id, bankKind: it.kind, bankName: it.name, skill: it.skill || "" };
+            results.push(rec);
+            put("mbk_exam_submissions", examSubmissionId(code, s), { code, className: cls, studentName: s, modelNumber: rec.modelNumber, teacherName: nm(k), lessonId: "", type: "exam", score: sc, maxScore: mx, record: rec, ts: t });
+        });
+        return code;
+    };
+    run("T1", "a", B.T1.exam, 13, 0.97); run("T1", "b", B.T1.exam, 12, 0.93); run("T1", "a", B.T1.act, 8, 0.9); run("T1", "a", B.T1.rem, 6, 1); run("T1", "a", B.T1.enr, 5, 1); run("T1", "b", B.T1.quiz, 2, 0.95);
+    run("S", "c", B.S.exam, 11, 0.95); run("S", "c", B.S.quiz, 4, 0.95); run("S", "c", B.S.rem, 3, 1);
+    run("T2", "d", B.T2.exam, 10, 0.9); run("T2", "d", B.T2.quiz, 5, 0.9); run("T3", "e", B.T3.quiz, 16, 0.85);
+    /* جلسة بانتظار الإذن وفيها حاضرون */
+    ["T1", "S"].forEach(k => {
+        const cls = k === "T1" ? C.b : C.c, code = "SM" + (cn += 4321);
+        put("mbk_exam_codes", code, { code, type: "exam", kind: "activity", sem: 1, mode: "permit", className: cls, students: classes[cls], model: mbkBankToModel(B[k].act), active: false, allowed: null, teacherName: nm(k), createdBy: id(k), createdByName: nm(k), createdAt: now - 9e5, updatedAt: now - 9e5 });
+        classes[cls].slice(0, 5).forEach((s, i) => put("mbk_exam_presence", code + "__" + encodeURIComponent(s), { code, name: s, ts: now - 6e4 * (6 - i) }));
+        act[k].push({ t: now - 9e5, type: "session", text: "إنشاء جلسة بإذن " + code + " للشعبة " + cls });
+    });
+    /* المتابعة: دخول ووقت */
+    Object.keys(P).forEach((k, i) => {
+        const days = {}, logins = []; let tot = 0; const last = k === "T3" ? 9 : 0;
+        for (let d = last; d < 21; d++) { if (R() < 0.35) continue; const m = ri(12, 65); tot += m; days[new Date(now - d * D).toLocaleDateString("en-CA")] = m; logins.push(ago(d, ri(7, 12))); }
+        if (!logins.length) logins.push(ago(last, 9)); logins.sort((a, b) => b - a);
+        const live = k === "T1" || k === "S";
+        put("mbk_activity", id(k), { memberId: id(k), name: nm(k), role: P[k][2], lastSeen: live ? now + 36e5 : logins[0], lastLogin: logins[0], loginCount: logins.length, logins, totalMinutes: tot, days, events: act[k].sort((a, b) => b.t - a.t), online: live });
+    });
+    /* طلبات الاطلاع: موافقة جاهزة وطلب ينتظر */
+    const ask = (a, b, st) => put("mbk_access_requests", mbkARId(id(a), id(b)), { requesterId: id(a), requesterName: nm(a), targetId: id(b), targetName: nm(b), status: st, createdAt: now - 3 * D, updatedAt: now - 2 * D });
+    ask("S", "T1", "approved"); ask("S", "T2", "pending"); ask("P", "T1", "approved"); ask("P", "S", "pending");
+    /* التواصل */
+    [["O", "announce", "أهلًا بكم في لوحة التواصل. شاركونا اقتراحاتكم لتطوير المنصة.", 5, 1], ["T2", "question", "هل يمكن تنفيذ الاختبار القصير على أجهزة معمل المدرسة؟", 3], ["S", "", "نعم، فعّل خيار «أجهزة مشتركة» عند إنشاء الجلسة.", 3], ["T1", "suggestion", "أقترح إضافة أنشطة لدرس المساحة والمحيط.", 1]]
+        .forEach((m, i) => put("mbk_chat", "CVX" + i, { authorId: id(m[0]), authorName: nm(m[0]), authorRole: P[m[0]][2], tag: m[1], text: m[2], ts: ago(m[3], 9 + i), pinned: !!m[4] }));
+    /* الشعب جاهزة من لحظة الدخول */
+    localStorage.setItem(STORAGE_KEYS.CLASSES, JSON.stringify(classes)); localStorage.setItem(STORAGE_KEYS.CLASS_OWNERS, JSON.stringify(owners));
+    put("mubarki_platform", "adam_school_json_v1", { stateJson: JSON.stringify({ classesData: classes, classOwnersData: owners, resultsData: results.sort((a, b) => mbkRecTs(b) - mbkRecTs(a)), plansData: [], gradesData: {}, savedTemplates: [], savedMockExamModels: [], activeMockExamModelNumber: 1 }), updatedAt: new Date().toISOString() });
+    return { teacher: id("T1"), supervisor: id("S"), principal: id("P") };
+}
+</script>
+<script>
+/* ===== v42 — دخول الزائر: صفحة الدخول ===== */
+const VX_ROLES = { teacher: ["👨‍🏫", "المعلم"], supervisor: ["🎓", "المعلم الأول"], principal: ["🏫", "مدير المدرسة"] };
+const VX_HOURS = 2, VX_ID = /^[A-Za-z0-9]{20}$/;
+const VXG = { open: false, id: "" };
+function vxMsg(t) { const e = mbk$("vx-msg"); if (e) { e.textContent = t || ""; e.classList.toggle("hidden", !t); } }
+function vxFind(s) { const m = /z=([A-Za-z0-9]{20})(?![A-Za-z0-9])/.exec(String(s || "")); return m ? m[1] : ""; }
+function vxPaint() {
+    const p = MBKVX.readPass(), show = VXG.open || !!VXG.id || !!p, tab = mbk$("gate-tab-visitor"); if (!tab) return;
+    tab.classList.toggle("hidden", !show); const g = mbk$("gate-tabs"); g.classList.toggle("grid-cols-3", !show); ["grid-cols-2", "sm:grid-cols-4"].forEach(c => g.classList.toggle(c, show));
+    mbk$("vx-form").classList.toggle("hidden", !!p); mbk$("vx-pick").classList.toggle("hidden", !p); mbk$("vx-link-row").classList.toggle("hidden", !!VXG.id);
+    if (p) mbk$("vx-hello").textContent = "أهلًا بك " + p.name;
+    if (!show && !mbk$("gate-pane-visitor").classList.contains("hidden")) gateSwitchTab("staff");
+}
+async function vxEnter(ev) {
+    ev.preventDefault(); const val = i => String(mbk$(i).value || "").replace(/\s+/g, " ").trim(), b = mbk$("vx-go"); if (b.disabled) return;
+    const id = VXG.id || vxFind(val("vx-link")), name = val("vx-name"), title = val("vx-title"), code = mbkNormDigits(val("vx-code")).replace(/\s+/g, "");
+    if (!id) { vxMsg("امسح الباركود أو الصق رابط الدعوة الذي وصلك."); return; }
+    if (name.length < 3 || title.length < 2) { vxMsg("اكتب اسمك وصفتك."); return; }
+    if (!/^\d{6}$/.test(code)) { vxMsg("اكتب رمز الدخول (٦ أرقام)."); return; }
+    const left = mbkLockLeft("visit"); if (left > 0) { vxMsg("محاولات كثيرة، انتظر " + toArabicDigits(left) + " ثانية."); return; }
+    b.disabled = true; vxMsg("");
+    try {
+        if (!(await mbkWaitCloud())) throw new Error("offline");
+        const F = window.__fbM.fsM, db = window.fbx.db, get = async (c, i) => { const s = await pxWait(F.getDoc(F.doc(db, c, i))); return s.exists() ? s.data() : null; };
+        const uid = window.__fbM.authM.getAuth().currentUser.uid, st = await get("mbk_vx_cfg", "state");
+        if (!st || !st.open) { vxMsg("دخول الزائر مغلق الآن. تواصل مع مدير المنصة."); return; }
+        const inv = await get("mbk_vx_inv", id);
+        if (!inv || inv.off) { vxMsg("هذه الدعوة غير صالحة. اطلب دعوة جديدة من مدير المنصة."); return; }
+        const go = exp => { mbkClearFail("visit"); MBKVX.savePass({ id, name, title, exp, gen: inv.gen || 0 }); vxPaint(); };
+        const mine = async () => { try { const u = await get("mbk_vx_use", id); return u && u.uid === uid && u.ts && u.ts.toMillis ? u.ts.toMillis() + VX_HOURS * 36e5 : 0; } catch (e) { return 0; } };
+        const old = await mine();
+        if (old) { if (old > Date.now()) go(old); else vxMsg("انتهت مدة هذه الزيارة. اطلب دعوة جديدة من مدير المنصة."); return; }
+        if (inv.exp < Date.now()) { vxMsg("انتهت صلاحية هذه الدعوة. اطلب دعوة جديدة من مدير المنصة."); return; }
+        try { await pxWait(F.setDoc(F.doc(db, "mbk_vx_use", id), { code, name, title, uid, ts: F.serverTimestamp() })); }
+        catch (e) {
+            if (e && e.code === "permission-denied") { mbkNoteFail("visit"); vxMsg("الرمز غير صحيح، أو استُعملت هذه الدعوة على جهاز آخر."); return; }
+            throw e;
+        }
+        go(Date.now() + VX_HOURS * 36e5);
+    } catch (e) { console.warn("visit", e && (e.code || e.message)); vxMsg("تعذر الاتصال، تحقق من الإنترنت ثم أعد المحاولة."); }
+    finally { b.disabled = false; }
+}
+/* بعد إعادة التحميل: لا تبقى خطوات رجوع قديمة من صفحة سابقة */
+{ const h = window.history.state; if (h && h.vx > 0) window.history.go(-h.vx); }
+(function () {
+    /* سطر التاريخ والوقت في صفحة الدخول */
+    const DD = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], MM = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+    function tick() { const e = mbk$("gate-now"); if (!e) return; const d = new Date(), h = d.getHours(), t = DD[d.getDay()] + " " + toArabicDigits(d.getDate()) + " " + MM[d.getMonth()] + " " + toArabicDigits(d.getFullYear()), c = toArabicDigits((h % 12 || 12) + ":" + String(d.getMinutes()).padStart(2, "0")) + (h < 12 ? " ص" : " م"), w = mbk$("gate-time"); if (e.textContent !== t) e.textContent = t; if (w && w.textContent !== c) w.textContent = c; }
+    tick(); setInterval(tick, 1000);
+    if (MBKVX.on) return;
+    const sw = window.gateSwitchTab;
+    window.gateSwitchTab = function (t) {
+        const r = sw.apply(this, arguments), on = t === "visitor", b = mbk$("gate-tab-visitor");
+        mbk$("gate-pane-visitor").classList.toggle("hidden", !on);
+        [["bg-emerald-600", on], ["text-white", on], ["border-emerald-400/50", on], ["bg-[#0b1120]", !on], ["text-slate-300", !on], ["border-slate-700", !on]].forEach(c => b.classList.toggle(c[0], c[1]));
+        return r;
+    };
+    let note = "";
+    try { VXG.id = vxFind(location.hash) || sessionStorage.getItem("mbk_vx_id") || ""; if (vxFind(location.hash)) { MBKVX.fresh = true; sessionStorage.setItem("mbk_vx_id", VXG.id); history.replaceState(null, "", location.pathname + location.search); } note = sessionStorage.getItem("mbk_vx_msg") || ""; sessionStorage.removeItem("mbk_vx_msg"); } catch (e) {}
+    { const p = MBKVX.readPass(); if (MBKVX.fresh && p && p.id !== VXG.id) MBKVX.dropPass(); }
+    window.addEventListener("hashchange", () => { if (vxFind(location.hash)) location.reload(); });
+    /* من فتح رابط دعوة يرى صفحة الزائر، ولو كان على الجهاز دخول محفوظ لمعلم */
+    const rs = window.tryResumeStaffSession;
+    window.tryResumeStaffSession = function () { return MBKVX.fresh ? Promise.resolve(false) : rs.apply(this, arguments); };
+    window.addEventListener("DOMContentLoaded", () => setTimeout(() => { vxPaint(); if (MBKVX.fresh || note) { if (MBKVX.fresh || MBKVX.readPass() || VXG.id) { gateSwitchTab("visitor"); mbk$("gate-pane-visitor").scrollIntoView({ block: "center" }); } if (note) showToast(note, "info"); } }, 0));
+    (async () => {
+        if (!(await mbkWaitCloud(60000))) return; const fx = window.fbx;
+        fx.onSnapshot(fx.doc(fx.db, "mbk_vx_cfg", "state"), s => { VXG.open = !!(s.exists() && s.data().open); vxPaint(); }, () => {});
+    })();
+})();
+
+/* ===== v42 — داخل وضع الزائر ===== */
+(function () {
+    if (!MBKVX.on) return;
+    const go = () => MBKVX.leave("انتهت المعاينة. شكرًا لزيارتك.");
+    window.logoutCurrentUser = async function () { go(); };
+    window.mbkConfirmWithPin = (title, text) => mbkAsk({ title, text: text + " (بيانات تجريبية: لا يتأثر أي شيء حقيقي)", okText: "تأكيد" }).then(v => !!v);
+    window.vxGo = r => { if (r === MBKVX.role) { switchMainTab(r === "principal" ? "members" : "launch"); return; } try { sessionStorage.setItem("mbk_vx_run", r); } catch (e) {} window.onbeforeunload = null; location.reload(); };
+    window.vxExit = go;
+    /* زر الرجوع في الهاتف: خطوة داخل صفحات الزائر، وسؤال قبل الخروج */
+    let at = 0, cur = "", pop = false;
+    const H = window.history, st = () => ({ vx: at, tab: cur }), OV = '[id$="-ov"], #mbk-codefull', top = () => [...document.querySelectorAll(OV)].filter(e => e.getClientRects().length).pop();
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) { const r = sw.apply(this, arguments); if (t !== cur) { cur = t; if (!pop && at > 0) { at++; H.pushState(st(), ""); } } return r; };
+    document.addEventListener("click", () => { if (at === 0) { H.replaceState({ vx: 0, tab: cur }, ""); at = 1; H.pushState(st(), ""); } }, true);
+    window.addEventListener("popstate", async ev => {
+        const s = ev.state || { vx: 0, tab: "" }; if (at === 0) return;
+        const o = top(), ask = mbk$("mbk-ask-modal"), m = mbk$("supervisor-auth-modal");
+        if (ask && !ask.classList.contains("hidden")) { mbk$("mbk-ask-cancel").click(); if (s.vx > 0 || at > 1) { H.pushState(st(), ""); return; } }
+        if (o || (m && !m.classList.contains("hidden"))) { if (o) o.remove(); else closeTeacherRoleModal(); H.pushState(st(), ""); return; }
+        if (s.vx > 0) { at = s.vx; pop = true; try { switchMainTab(s.tab); } finally { pop = false; } return; }
+        at = 0;
+        if (await mbkAsk({ title: "إنهاء المعاينة", text: "هل تريد إنهاء المعاينة؟ يمكنك العودة بالرابط نفسه خلال مدة الزيارة.", okText: "إنهاء" })) go();
+    });
+    const bar = document.createElement("div"); bar.id = "vx-bar"; bar.className = "no-print"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "وضع الزائر");
+    bar.innerHTML = '<span class="vx-t">👁 وضع الزائر – بيانات تجريبية</span><span class="vx-b">' + Object.keys(VX_ROLES).map(r => '<button type="button" onclick="vxGo(\'' + r + '\')"' + (r === MBKVX.role ? ' aria-current="page"' : "") + '>' + VX_ROLES[r][0] + " " + VX_ROLES[r][1] + '</button>').join("") + '<button type="button" class="vx-x" onclick="vxExit()">خروج</button></span>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    /* الاسم الثابت في الطباعة والقوالب يصبح تجريبيًا */
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), T = []; while (w.nextNode()) if (/راشد المحروقي/.test(w.currentNode.nodeValue) && !/SCRIPT|STYLE/.test(w.currentNode.parentNode.nodeName)) T.push(w.currentNode);
+    T.forEach(n => { n.nodeValue = n.nodeValue.replace(/(أ\.|الأستاذ) راشد المحروقي/g, "أ. سعيد النموذجي"); });
+    const ti = mbk$("templateTeacherInput"); if (ti) ti.value = "أ. سعيد النموذجي";
+    if (MBKVX.role === "principal") [400, 1200, 2500].forEach(t => setTimeout(() => { try { mbkRenderMonitor(); } catch (e) {} }, t));
+    const pin = mbk$("acctOldPin"); if (pin) pin.parentNode.classList.add("hidden");
+    /* نهاية المدة أو إلغاء الدعوة: خروج تلقائي */
+    const end = m => MBKVX.leave(m), P = MBKVX.pass;
+    setInterval(() => { if (Date.now() >= P.exp) { MBKVX.dropPass(); end("انتهت مدة الزيارة. شكرًا لك."); } }, 5000);
+    window.vxWatch = async function (cfg, load) {
+        try {
+            const M = await load(), app = M.appM.initializeApp(cfg, "vx"), db = M.fsM.getFirestore(app); await M.authM.signInAnonymously(M.authM.getAuth(app));
+            M.fsM.onSnapshot(M.fsM.doc(db, "mbk_vx_inv", P.id), s => { if (s.metadata && s.metadata.fromCache) return; const again = s.exists() && !s.data().off && (s.data().gen || 0) !== (P.gen || 0); if (!s.exists() || s.data().off || again) { MBKVX.dropPass(); if (!again) try { sessionStorage.removeItem("mbk_vx_id"); } catch (e) {} end(again ? "سُمح بالدخول من جديد. أدخل الرمز للعودة." : "أُنهيت هذه الزيارة من مدير المنصة."); } }, () => {});
+        } catch (e) { console.warn("visit watch", e && (e.code || e.message)); }
+    };
+})();
+
+/* ===== v42 — بطاقة «دخول الزائر» في لوحة التحكم ===== */
+var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, ready: false };
+(function () {
+    if (MBKVX.on) return;
+    const own = () => appSettings.currentRole === "owner" && MBKLK.open, box = () => mbk$("vx-card");
+    const btn = (fn, t, cl) => '<button type="button" onclick="' + fn + '" class="' + cl + ' text-white font-black px-4 py-2 rounded-xl text-xs">' + t + '</button>';
+    const F = () => window.__fbM.fsM, ref = (c, i) => F().doc(PXA.db, c, i), when = t => { const d = new Date(t); return toArabicDigits(d.getDate() + "/" + (d.getMonth() + 1)) + " " + mbkTimeStr(t); };
+    async function auth() {
+        if (PXA.auth) { await PXA.auth.authStateReady(); return PXA.auth; } /* قد يكون التبويب الخاص بدأ الاتصال ولم يكتمل تحميل الحساب */
+        if (!(await mbkWaitCloud())) throw new Error("offline");
+        const M = window.__fbM, app = M.appM.initializeApp(window.__fbC, "px"); const a = M.authM.getAuth(app); await a.authStateReady(); PXA.db = M.fsM.getFirestore(app); PXA.auth = a; return a;
+    }
+    const linkOf = id => location.origin + location.pathname + "#z=" + id;
+    function qrCanvas(text, px) {
+        const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(), m = 4, s = Math.max(4, Math.floor(px / (n + 2 * m))), c = document.createElement("canvas"); c.width = c.height = s * (n + 2 * m);
+        const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.fillStyle = "#000"; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) x.fillRect((j + m) * s, (i + m) * s, s, s);
+        return c;
+    }
+    const stOf = v => (v.off ? ["🚫 ملغاة", "text-rose-300"] : v.use ? (v.use.at + VX_HOURS * 36e5 > Date.now() ? ["🟢 زيارة جارية", "text-emerald-300"] : ["✔️ انتهت الزيارة", "text-slate-300"]) : v.exp < Date.now() ? ["⌛ انتهت دون استعمال", "text-slate-400"] : v.log.length ? ["🟠 بانتظار عودته", "text-amber-300"] : ["🟠 لم تُستعمل بعد", "text-amber-300"]);
+    function paint() {
+        const b = box(); if (!b) return;
+        const head = '<div class="flex flex-wrap items-center justify-between gap-3"><div class="flex items-center gap-3"><h2 class="text-lg font-black text-amber-300">🪪 دخول الزائر</h2>' + (VXA.ready ? '<span role="status" class="font-black text-sm ' + (VXA.open ? "text-emerald-300" : "text-slate-400") + '">' + (VXA.open ? "🟢 مفتوح" : "⚪ مغلق") + '</span>' : "") + '</div>' +
+            (VXA.ready ? '<div class="flex flex-wrap gap-2">' + btn("vxToggle()", VXA.open ? "إغلاق الدخول" : "فتح الدخول", VXA.open ? "bg-rose-700 hover:bg-rose-800" : "bg-emerald-600 hover:bg-emerald-700") + (VXA.open ? btn("vxNew()", "➕ دعوة جديدة", "bg-sky-600 hover:bg-sky-700") : "") + '</div>' : "") + '</div>';
+        let h = "";
+        if (VXA.err) h = '<p class="text-sm text-amber-200 leading-loose">' + VXA.err + '</p>';
+        else if (!VXA.ready) h = '<p class="text-xs text-slate-400">جارٍ التحميل…</p>';
+        else {
+            const v = VXA.inv.find(x => x.id === VXA.cur);
+            if (v) h += '<div class="grid sm:grid-cols-[auto_1fr] gap-4 items-center bg-[#0b1120] border border-emerald-500/40 rounded-2xl p-4"><div id="vx-qr" class="mx-auto"></div><div class="space-y-3 text-center sm:text-right"><div class="text-xs text-slate-300">رمز الدخول (أرسله منفصلًا عن الباركود)</div><div class="font-mono text-3xl font-black tracking-widest text-amber-300" dir="ltr">' + mbkEsc(v.code) + '</div><div class="text-[11px] text-slate-400">' + (v.use ? "الزيارة حتى " + when(v.use.at + VX_HOURS * 36e5) + "، على جهاز واحد." : "صالحة حتى " + when(v.exp) + "، لجهاز واحد ولمدة ساعتين من الدخول.") + '</div><div class="flex flex-wrap gap-2 justify-center sm:justify-start">' +
+                btn("vxCopy('link')", "🔗 نسخ الرابط", "bg-slate-700 hover:bg-slate-600") + btn("vxCopy('code')", "📋 نسخ الرمز", "bg-slate-700 hover:bg-slate-600") + btn("vxCopy('img')", "🖼 نسخ الباركود", "bg-slate-700 hover:bg-slate-600") + btn("vxCopy('save')", "📥 حفظ صورة الباركود", "bg-slate-700 hover:bg-slate-600") + '</div></div></div>';
+            h += '<div class="overflow-x-auto bg-[#0b1120] border border-slate-800 rounded-2xl"><table class="w-full text-right text-xs"><thead class="bg-[#151e32] text-slate-300"><tr>' + ["الدعوة", "الحالة", "الاسم", "الصفة", "وقت الدخول", "إجراءات"].map(t => '<th class="px-3 py-2.5 font-black">' + t + '</th>').join("") + '</tr></thead><tbody class="divide-y divide-slate-800/80">' +
+                (VXA.inv.length ? VXA.inv.map(x => { const s = stOf(x), who = x.use || x.log[x.log.length - 1], live = !x.off && (x.use ? x.use.at + VX_HOURS * 36e5 > Date.now() : x.exp > Date.now()); return '<tr><td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">' + when(x.ts) + '</td><td class="px-3 py-2.5 font-black whitespace-nowrap ' + s[1] + '">' + s[0] + '</td><td class="px-3 py-2.5 text-white font-black">' + mbkEsc(who ? who.name : "—") + '</td><td class="px-3 py-2.5 text-slate-300">' + mbkEsc(who ? who.title : "—") + '</td><td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">' + (who ? when(who.at) : "—") + '</td><td class="px-3 py-2.5"><div class="flex flex-wrap gap-1.5">' +
+                    (live ? btn("vxShow('" + x.id + "')", VXA.cur === x.id ? "إخفاء" : "عرض", "bg-sky-700 hover:bg-sky-800") : "") + (x.use && !x.off ? btn("vxAgain('" + x.id + "')", "🔁 السماح بالدخول مجددًا", "bg-emerald-600 hover:bg-emerald-700") : "") + (live ? btn("vxOff('" + x.id + "')", x.use ? "إنهاء الزيارة" : "إلغاء", "bg-amber-600 hover:bg-amber-700") : btn("vxDel('" + x.id + "')", "🗑 حذف", "bg-rose-700 hover:bg-rose-800")) + '</div></td></tr>'; }).join("") : '<tr><td colspan="6" class="px-3 py-5 text-center text-slate-500">لا توجد دعوات بعد</td></tr>') + '</tbody></table></div>';
+        }
+        b.innerHTML = head + h;
+        const q = mbk$("vx-qr"), v = VXA.inv.find(x => x.id === VXA.cur); if (q && v) { const c = qrCanvas(linkOf(v.id), 200); c.style.cssText = "width:200px;height:200px;border-radius:12px"; c.setAttribute("role", "img"); c.setAttribute("aria-label", "باركود دعوة الزائر"); q.appendChild(c); }
+    }
+    async function load() {
+        const f = F(), all = async c => { const o = {}; (await pxWait(f.getDocs(f.collection(PXA.db, c)))).forEach(d => { o[d.id] = d.data(); }); return o; };
+        const st = await pxWait(f.getDoc(ref("mbk_vx_cfg", "state"))), [i, k, u] = await Promise.all(["mbk_vx_inv", "mbk_vx_key", "mbk_vx_use"].map(all));
+        VXA.open = !!(st.exists() && st.data().open);
+        VXA.inv = Object.keys(i).map(id => ({ id, ts: i[id].ts || 0, exp: i[id].exp || 0, off: !!i[id].off, code: (k[id] || {}).code || "", gen: i[id].gen || 0, log: (k[id] || {}).log || [], use: u[id] ? { name: u[id].name, title: u[id].title, at: u[id].ts && u[id].ts.toMillis ? u[id].ts.toMillis() : 0 } : null })).sort((a, b) => b.ts - a.ts);
+        const c = VXA.inv.find(x => x.id === VXA.cur); if (c && c.off) VXA.cur = "";
+    }
+    /* الرموز يجب ألا يقرأها إلا مدير المنصة: يُمنع الاستعمال قبل وضع القواعد الجديدة */
+    async function safe() { try { await pxWait(window.fbx.getDoc(window.fbx.doc(window.fbx.db, "mbk_vx_key", "check"))); return false; } catch (e) { if (e && e.code === "permission-denied") return true; throw e; } }
+    window.vxCard = async function () {
+        if (!own() || VXA.busy) return; VXA.busy = true;
+        try {
+            if (!VXA.ready) { VXA.err = ""; paint(); }
+            const a = await auth(); if (!own()) return;
+            if (!a.currentUser || a.currentUser.isAnonymous) { VXA.ready = false; VXA.err = "يلزم حساب Google الخاص بمدير المنصة لفتح دخول الزائر.<br>" + btn("vxSign()", "الدخول بحساب Google", "bg-emerald-600 hover:bg-emerald-700"); paint(); return; }
+            if (!(await safe())) { VXA.ready = false; VXA.err = "ضع قواعد Firebase الجديدة أولًا، ثم أعد تحميل الصفحة. لن تُنشأ أي دعوة قبل ذلك."; paint(); return; }
+            await load(); VXA.err = ""; VXA.ready = true; paint();
+        } catch (e) {
+            const c = e && (e.code || e.message); VXA.ready = false;
+            VXA.err = c === "permission-denied" ? "هذا الحساب غير مصرّح له.<br>" + btn("vxOut()", "الدخول بحساب آخر", "bg-emerald-600 hover:bg-emerald-700") : "تعذر الاتصال، تحقق من الإنترنت.<br>" + btn("vxCard()", "إعادة المحاولة", "bg-emerald-600 hover:bg-emerald-700"); paint(); console.warn("vx", c);
+        } finally { VXA.busy = false; }
+    };
+    window.vxSign = async function () { const A = window.__fbM.authM; try { await A.signInWithPopup(PXA.auth, new A.GoogleAuthProvider()); vxCard(); } catch (e) { if (!/popup-closed|cancelled-popup/.test(e.code || "")) showToast("❌ تعذر الدخول: " + (e.code || e.message), "error"); } };
+    window.vxOut = async function () { try { await window.__fbM.authM.signOut(PXA.auth); } catch (e) {} PXA.ctx = null; vxCard(); };
+    const act = async f => { if (!own() || !VXA.ready || VXA.acting) return; VXA.acting = true; try { await f(); await load(); paint(); } catch (e) { showToast("❌ تعذر الحفظ: " + (e.code || e.message), "error"); } finally { VXA.acting = false; } };
+    const set = (c, i, v, o) => pxWait(F().setDoc(ref(c, i), v, o || {}));
+    window.vxToggle = () => act(async () => {
+        const to = !VXA.open; let end = [];
+        if (!to) {
+            await load(); const L = VXA.inv.filter(v => !v.off && v.use && v.use.at + VX_HOURS * 36e5 > Date.now()), n = L.length, who = L.map(v => v.use.name).join("، ");
+            if (n && await mbkAsk({ title: "إغلاق دخول الزائر", text: n === 1 ? "توجد زيارة جارية (" + who + "). هل تريد إنهاءها أيضًا؟" : "توجد زيارات جارية (" + who + "). هل تريد إنهاءها أيضًا؟", okText: n === 1 ? "إغلاق وإنهاء الزيارة" : "إغلاق وإنهاء الزيارات", cancelText: "إغلاق فقط", danger: true })) end = L;
+            if (!own()) return;
+        }
+        await set("mbk_vx_cfg", "state", { open: to, ts: Date.now() });
+        for (const v of end) { await set("mbk_vx_inv", v.id, { off: true }, { merge: true }); if (VXA.cur === v.id) VXA.cur = ""; }
+        showToast(to ? "🟢 فُتح دخول الزائر" : end.length ? "⚪ أُغلق دخول الزائر وأُنهيت الزيارة" : "⚪ أُغلق دخول الزائر", "success");
+    });
+    window.vxNew = () => act(async () => {
+        const A = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789", r = new Uint32Array(21); crypto.getRandomValues(r);
+        const id = Array.from(r).slice(0, 20).map(n => A[n % A.length]).join(""), code = String(100000 + (r[20] % 900000)), now = Date.now();
+        await set("mbk_vx_key", id, { code }); await set("mbk_vx_inv", id, { ts: now, exp: now + 24 * 36e5, off: false }); VXA.cur = id;
+    });
+    window.vxShow = id => { VXA.cur = VXA.cur === id ? "" : id; paint(); };
+    window.vxAgain = async id => {
+        const v = VXA.inv.find(x => x.id === id); if (!v || !v.use || v.off) return;
+        if (!(await mbkAsk({ title: "السماح بالدخول مجددًا", text: "تعمل الدعوة نفسها بالرمز نفسه مرة أخرى، ويخرج الجهاز السابق إن كان داخل المنصة.", okText: "سماح" }))) return;
+        act(async () => { await set("mbk_vx_key", id, { log: v.log.concat([v.use]).slice(-10) }, { merge: true }); await pxWait(F().deleteDoc(ref("mbk_vx_use", id))); await set("mbk_vx_inv", id, { exp: Date.now() + 24 * 36e5, gen: v.gen + 1 }, { merge: true }); VXA.cur = id; showToast("✅ يمكن للزائر الدخول من جديد", "success"); });
+    };
+    window.vxOff = async id => { const v = VXA.inv.find(x => x.id === id); if (!v) return; if (!(await mbkAsk({ title: v.use ? "إنهاء الزيارة" : "إلغاء الدعوة", text: v.use ? "سيخرج الزائر " + v.use.name + " من المنصة." : "لن يستطيع أحد الدخول بهذه الدعوة.", okText: "تأكيد" }))) return; act(async () => { await set("mbk_vx_inv", id, { off: true }, { merge: true }); if (VXA.cur === id) VXA.cur = ""; }); };
+    window.vxDel = async id => { if (!(await mbkAsk({ title: "حذف من السجل", text: "سيُحذف سجل هذه الدعوة نهائيًا.", okText: "حذف" }))) return; act(async () => { for (const c of ["mbk_vx_use", "mbk_vx_key", "mbk_vx_inv"]) await pxWait(F().deleteDoc(ref(c, id))); }); };
+    window.vxCopy = async w => {
+        const v = VXA.inv.find(x => x.id === VXA.cur); if (!v) return;
+        if (w === "link") return mbkCopy(linkOf(v.id)); if (w === "code") return mbkCopy(v.code);
+        const blob = await new Promise(r => qrCanvas(linkOf(v.id), 720).toBlob(r, "image/png"));
+        if (w === "img") { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]); showToast("تم نسخ الباركود", "success"); } catch (e) { showToast("تعذر النسخ، استعمل «حفظ صورة الباركود»", "warning"); } return; }
+        const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "باركود_دعوة_زائر.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    };
+    const sw = window.switchMainTab;
+    window.switchMainTab = function (t) { const r = sw.apply(this, arguments); if (t === "members") { const b = box(); if (b) b.classList.toggle("hidden", appSettings.currentRole !== "owner"); if (own()) vxCard(); } return r; };
+    /* تحديث السجل كل دقيقة ما دام التبويب مفتوحًا أمامه */
+    setInterval(() => { const b = box(); if (own() && VXA.ready && !VXA.acting && b && b.offsetParent && document.visibilityState === "visible") vxCard(); }, 60000);
+})();
+
+/* ===== v42 — الجداول بطاقات في الهاتف (الحاسوب والطباعة كما هما) ===== */
+(function () {
+    const Q = window.matchMedia("(max-width: 640px)"), IN = "#view-reports table, #view-andocs table, #view-students table, #view-members table, #mbk-an-doc table, #mbk-av-ov table, #mbk-pl-ov table, #mbk-bans-ov table";
+    const NUM = /^(#|م)$/, ACT = /^(إجراء|إجراءات|الطباعة|تفاصيل|)$/;
+    function card(t) {
+        const rows = [...t.rows]; if (!rows.length) return;
+        const h = (t.tHead && t.tHead.rows[0]) || (rows[0].cells.length > 2 && [...rows[0].cells].every(c => c.nodeName === "TH") ? rows[0] : null); if (!h || h.cells.length < 3) return;
+        if (t.parentElement) t.parentElement.classList.toggle("mc-long", rows.length > 12);
+        const L = [...h.cells].map(c => c.textContent.trim()), best = L.findIndex(x => /^(المهمة|الجلسة|اسم الطالب|السؤال)$/.test(x)), first = best >= 0 ? best : L.findIndex(x => !NUM.test(x));
+        if (!t.classList.contains("mc")) t.classList.add("mc"); if (!h.classList.contains("mc-h")) h.classList.add("mc-h");
+        rows.forEach(r => {
+            if (r === h || r.closest("thead")) return; const c = [...r.cells], full = c.length === L.length;
+            c.forEach((d, i) => { const k = !full || d.colSpan > 1 ? "mc-w" : i === first ? "mc-t" : NUM.test(L[i]) ? "mc-n" : ACT.test(L[i]) || d.querySelector("button") ? "mc-a" : "mc-c"; if (!d.classList.contains(k)) { d.classList.remove("mc-w", "mc-t", "mc-n", "mc-a", "mc-c"); d.classList.add(k); } if (full && d.dataset.l !== L[i]) d.dataset.l = L[i]; });
+        });
+    }
+    let q = 0; const run = () => { q = 0; if (Q.matches) document.querySelectorAll(IN).forEach(card); };
+    const ask = () => { if (!q && Q.matches) q = requestAnimationFrame(run); };
+    new MutationObserver(ask).observe(document.body, { childList: true, subtree: true });
+    if (Q.addEventListener) Q.addEventListener("change", ask); ask();
 })();
 </script>
 </body>
