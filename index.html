@@ -369,7 +369,7 @@ table.mc .mc-a button{margin:2px 0 2px 10px}
                 </div>
             </div>
             <button id="gate-lib" type="button" onclick="libOpenPublic()">📚 المكتبة الرقمية</button>
-            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٣</small></div>
+            <div class="mbk-foot">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٤</small></div>
         </div>
     </div>
 
@@ -1223,7 +1223,7 @@ table.mc .mc-a button{margin:2px 0 2px 10px}
         </div>
 
     </main>
-    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٣</small></footer>
+    <footer class="no-print mbk-foot mbk-foot-app">© <span class="mbk-yr">٢٠٢٦</span> منصة مباركي التفاعلية للرياضيات - حقوق النشر محفوظة - <b>أ. صبري مباركي</b> - <small>الإصدار ٤٤</small></footer>
 
     <!-- ===================================================================== -->
     <!-- النموذج الأصلي الكامل لطباعة نتيجة الطالب والتقرير الرسمي (A4)     -->
@@ -8428,7 +8428,7 @@ function mbkRenderSemSections() {
 })();
 
 /* ===== v26 — PWA: تثبيت المنصة كأيقونة، وتنبيه عند توفر إصدار جديد ===== */
-const MBK_APP_VER = "٤٣";
+const MBK_APP_VER = "٤٤";
 (function () {
     const online = /^https?:$/.test(location.protocol), standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
     let dp = null;
@@ -10311,6 +10311,118 @@ var VXA = { user: null, open: null, inv: [], cur: "", err: "", busy: false, read
     const ask = () => { if (!q && Q.matches) q = requestAnimationFrame(run); };
     new MutationObserver(ask).observe(document.body, { childList: true, subtree: true });
     if (Q.addEventListener) Q.addEventListener("change", ask); ask();
+})();
+</script>
+<script>
+/* نواة الخطط العلاجية: العرض والتصحيح (مشتركة بين صفحة الطالب ولوحة المدير) */
+window.PLX = (() => {
+    const AR = "٠١٢٣٤٥٦٧٨٩", ar = x => String(x).replace(/\d/g, d => AR[d]), esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
+    const num = s => { const t = String(s ?? "").replace(/[٠-٩]/g, d => AR.indexOf(d)).replace(/٫/g, "."); return /^(\d+\.?\d*|\.\d+)$/.test(t) ? +t : NaN; };
+    const nz = s => esc(s).replace(/[٠-٩٫:]*[٠-٩][٠-٩٫:]*/g, x => '<span class="n">' + x + "</span>");
+    const flds = q => { const o = []; for (const b of q) { if (b.f) o.push(b.f); for (const r of b.rows || []) for (const c of r) if (c.f) o.push(c.f); for (const c of b.ln || []) if (c.f) o.push(c.f); } return o; };
+    const full = (q, a) => flds(q).every(f => a && a[f] != null && String(a[f]) !== "");
+    const inp = (q, c, a) => `<input data-q="${q}" data-f="${c.f}" class="${c.w === 1 ? "d1" : c.w === 2 ? "nb" : ""}" ${c.w === 1 ? 'maxlength="1" inputmode="numeric"' : 'maxlength="9" inputmode="decimal"'} autocomplete="off" aria-label="${esc(c.lab || "الإجابة")}" value="${esc((a || {})[c.f])}">`;
+    const cell = (q, c, a) => c.f ? (q ? inp(q, c, a) : '<span class="bx"></span>') : esc(c);
+    function block(q, b, a) {
+        if (b.p) return `<p>${nz(b.p)}</p>`;
+        if (b.o) return q ? `<div class="ops" role="group">${b.o.map((x, i) => `<button type="button" class="ch" data-q="${q}" data-f="${b.f}" data-v="${i}" ${b.multi ? 'data-m="1"' : ""} aria-pressed="${b.multi ? ((a || {})[b.f] || []).includes(String(i)) : (a || {})[b.f] === String(i)}">${esc(x)}</button>`).join("")}</div>` : `<div class="ops">${b.o.map(x => `<span class="n">${esc(x)}</span>`).join("")}</div>`;
+        if (b.tb) return `<table class="tb">${b.rows.map((r, i) => `<tr>${r.map(c => i ? `<td>${c.f ? inp(q, c, a) : nz(c)}</td>` : `<th>${nz(c)}</th>`).join("")}</tr>`).join("")}</table>`;
+        if (b.rows) return `<div class="eq"><table role="presentation">${b.rows.map((r, i) => `<tr${b.line === i ? ' class="rl"' : ""}>${r.map(c => `<td>${cell(q, c, a)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+        if (b.ln) return `<div class="ln">${b.ln.map(c => c.f ? inp(q, c, a) : `<span>${nz(c)}</span>`).join("")}</div>`;
+        return "";
+    }
+    /* o = null أثناء الحل، أو { K, g } عند إظهار التصحيح */
+    function body(D, P, A, o) {
+        const t = P.t || [], e = P.e || [], sec = (I, h) => I.length ? `<section><h2>${h}</h2>${I.map(i => { const x = D.items[i], qs = P.qs.filter(q => q.split("-")[0] === String(i));
+            return `<div class="gp"><div class="it">${x.t.map(b => block("", b)).join("")}<p class="ls">المفردة (${ar(i)})، الدرس: ${esc(x.l)}</p></div>${qs.map((q, n) => { const bs = D.q[q], ok = o && o.g.r[q];
+                return `<div class="q"><fieldset${o ? " disabled" : ""}><div class="tx"><b>${ar(n + 1)})</b><div>${bs.filter(b => b.p).map(b => block(q, b)).join("")}</div></div>${bs.filter(b => !b.p).map(b => block(q, b, (A || {})[q])).join("")}</fieldset>${o ? `<div class="ky"><span class="mk ${ok ? "y" : "x"}">${ok ? "إجابة صحيحة" : "إجابة غير صحيحة"}</span>${ok ? "" : `<p>الإجابة الصحيحة: ${nz(o.K[q].s)}</p>`}</div>` : ""}</div>`; }).join("")}</div>`; }).join("")}</section>` : "";
+        const both = t.length && e.length;
+        return sec(t, (both ? "أولًا: " : "") + "مفردات تحتاج إلى علاج") + sec(e, (both ? "ثانيًا: " : "") + "مفردات تحتاج إلى تعزيز");
+    }
+    const same = (k, v) => Array.isArray(k) ? Array.isArray(v) && k.join() === v.slice().sort().join() : typeof k === "number" ? Math.abs(num(v) - k) < 1e-9 : k === null ? v == null || num(v) === 0 : k === v;
+    function grade(qs, K, A) {
+        const r = {}; let s = 0;
+        for (const q of qs) { const a = (A || {})[q] || {}; r[q] = K[q].a.some(o => Object.entries(o).every(([f, v]) => same(v, a[f]))); if (r[q]) s++; }
+        return { s, m: qs.length, r };
+    }
+    return { AR, ar, esc, num, full, body, grade };
+})();
+</script>
+<script>
+/* ===== v44 — الخطط العلاجية: لوحة مدير المنصة داخل «حصة دعم» ===== */
+(function () {
+    const L = window.PLX, ar = L.ar, C = n => "mbk_px_" + n, F = () => window.__fbM.fsM, ref = (c, i) => F().doc(PXA.db, C(c), i), col = c => F().collection(PXA.db, C(c));
+    const W = { on: false, un: [], pl: {}, pa: {}, ps: {}, K: null, sets: null, tab: "", ready: 0, busy: false, err: "" };
+    const G = "bg-emerald-600 hover:bg-emerald-700 text-white", N = "bg-slate-700 hover:bg-slate-600 text-white", Y = "bg-amber-500 hover:bg-amber-600 text-slate-950";
+    const b = (a, x, t, c) => '<button type="button" data-pl="' + a + '" data-x="' + mbkEsc(x) + '" class="font-black px-3.5 py-2 rounded-xl text-xs ' + c + '"' + (W.busy ? " disabled" : "") + '>' + t + '</button>';
+    const card = h => '<div class="bg-[#111827] border border-slate-700 rounded-2xl p-5 shadow-xl space-y-4">' + h + '</div>';
+    const tname = c => /^6\//.test(c) ? "السادس / " + ar(c.split("/").pop()) : c;
+    const plans = () => Object.entries(W.pl).map(([id, p]) => Object.assign({ id }, p));
+    const tabsOf = () => { const s = [...new Set(plans().filter(p => !p.demo).map(p => p.c))].sort(); return plans().some(p => p.demo) ? s.concat("demo") : s; };
+    const inTab = t => plans().filter(p => t === "demo" ? p.demo : !p.demo && p.c === t).sort((a, z) => a.i - z.i);
+    const stateOf = p => { const k = p.id + "_" + p.open; return W.pa[k] ? 2 : W.ps[k] ? 1 : 0; };
+    const ST = [["لم يفتح", "bg-slate-700 text-slate-200"], ["بدأ", "bg-sky-900 text-sky-100"], ["أنهى", "bg-emerald-900 text-emerald-100"]];
+    function score(p) { const a = W.pa[p.id + "_" + p.open], K = W.K && W.K[p.set]; if (!a || !K) return ""; try { const g = L.grade(p.qs, K, JSON.parse(a.ans)); return ar(g.s) + " من " + ar(g.m); } catch (e) { return ""; } }
+    const file = t => '<label class="inline-block cursor-pointer font-black px-3.5 py-2 rounded-xl text-xs ' + N + '">' + t + '<input type="file" accept=".json,application/json" data-plf class="sr-only"></label>';
+    function draw() {
+        const box = mbk$("mbk-plans"); if (!box || !W.on) return;
+        if (W.err) { box.innerHTML = card('<p class="text-sm text-slate-200 text-center">' + (W.err === "permission-denied" ? "انشر قواعد Firebase الجديدة أولًا، ثم أعد المحاولة." : "تعذر الاتصال، تحقق من الإنترنت.") + '</p><div class="text-center">' + b("retry", "", "إعادة المحاولة", G) + '</div>'); return; }
+        if (W.ready < 4) { box.innerHTML = card('<p class="text-sm text-slate-400 text-center">جارٍ التحميل…</p>'); return; }
+        const T = tabsOf();
+        if (!T.length) { box.innerHTML = card('<p class="text-sm text-slate-200 text-center">اختر ملف الخطط العلاجية لإضافتها.</p><div class="text-center">' + file("اختيار الملف") + '</div><p id="mbk-pl-st" role="status" class="text-sm text-amber-300 text-center"></p>'); return; }
+        if (!T.includes(W.tab)) W.tab = T[0];
+        const l = inTab(W.tab), n = [0, 0, 0]; l.forEach(p => n[stateOf(p)]++); const shown = l.length > 0 && l.every(p => p.show);
+        box.innerHTML = '<div class="flex flex-wrap gap-2 justify-center">' + T.map(t => b("tab", t, t === "demo" ? "نموذج للاطلاع" : tname(t), W.tab === t ? Y : "bg-[#151e32] border border-slate-700 text-slate-200")).join("") + '</div>' +
+            card('<div class="flex flex-wrap items-center justify-between gap-3"><div class="flex flex-wrap gap-2 text-sm font-bold">' + ST.map((s, i) => '<span class="px-3 py-1 rounded-lg ' + s[1] + '">' + s[0] + ': ' + ar(n[i]) + '</span>').join("") + '</div>' + b("show", shown ? "0" : "1", shown ? "إخفاء التصحيح" : "إظهار التصحيح", shown ? N : G) + '</div>' +
+                '<div class="overflow-x-auto"><table class="w-full text-sm text-slate-100"><thead><tr class="text-xs text-slate-400"><th class="text-right py-2">الاسم</th><th class="py-2">الحالة</th><th class="py-2">الدرجة</th><th></th></tr></thead><tbody>' +
+                l.map(p => { const s = stateOf(p); return '<tr class="border-t border-slate-800"><td class="py-2 font-bold">' + mbkEsc(p.n) + (p.demo ? " (" + mbkEsc(p.c) + ")" : "") + '</td><td class="text-center py-2"><span class="px-2.5 py-1 rounded-lg text-xs font-black whitespace-nowrap ' + ST[s][1] + '">' + ST[s][0] + '</span></td><td class="text-center py-2 font-black whitespace-nowrap">' + score(p) + '</td><td class="text-left py-2">' + (s === 2 ? b("open", p.id, "إعادة فتح", N) : "") + '</td></tr>'; }).join("") + '</tbody></table></div>' +
+                '<div class="flex flex-wrap items-center gap-3">' + file("تحديث ملف الخطط") + '<span id="mbk-pl-st" role="status" class="text-sm text-amber-300"></span></div>');
+    }
+    function stop() { W.un.forEach(f => { try { f(); } catch (e) {} }); Object.assign(W, { on: false, un: [], pl: {}, pa: {}, ps: {}, K: null, ready: 0, busy: false, err: "" }); }
+    function start() {
+        stop(); W.on = true; draw(); const seen = {};
+        const fail = e => { console.warn("plans", e && (e.code || e.message)); const c = e && e.code; stop(); W.on = true; W.err = c || "x"; draw(); };
+        const up = c => { if (!seen[c]) { seen[c] = 1; W.ready++; } draw(); };
+        ["pl", "pa", "ps"].forEach(c => W.un.push(F().onSnapshot(col(c), q => { const o = {}; q.forEach(d => { o[d.id] = d.data(); }); W[c] = o; up(c); }, fail)));
+        loadKeys().then(() => up("k")).catch(fail);
+    }
+    async function loadKeys() { const o = {}; (await pxWait(F().getDocs(col("pq")))).forEach(d => { o[d.id] = 1; }); const K = {}; for (const s of Object.keys(o)) { const d = await pxWait(F().getDoc(ref("pk", "set_" + s))); if (d.exists()) K[s] = JSON.parse(d.data().key); } W.K = K; }
+    function toggle(v) {
+        const box = mbk$("mbk-plans"); if (!box) return; ["pxo", "pxt", "pxb"].forEach(i => mbk$(i)?.classList.toggle("hidden", v)); box.classList.toggle("hidden", !v);
+        const t = mbk$("mbk-pl-go"); t.textContent = v ? "العودة إلى حصة دعم" : "الخطط العلاجية"; if (v) start(); else stop();
+    }
+    async function install(f) {
+        const say = t => { const e = mbk$("mbk-pl-st"); if (e) e.textContent = t; }; if (!f || W.busy) return;
+        let d; try { d = JSON.parse(await f.text()); if (d.kind !== "mbk-plan" || !d.set || !d.data || !d.plans.length) throw 0; } catch (e) { say("هذا ليس ملف الخطط العلاجية."); return; }
+        W.busy = true;
+        try {
+            const put = (c, i, v, o) => pxWait(o ? F().setDoc(ref(c, i), v, o) : F().setDoc(ref(c, i), v), 40000), old = Object.assign({}, W.pl); let n = 0;
+            await put("pk", "set_" + d.set, { key: JSON.stringify(d.key) });
+            for (const p of d.plans) {
+                const v = Object.assign({ demo: false }, p, { set: d.set }), id = v.id; delete v.id; if (!old[id]) { v.open = 1; v.show = false; }
+                await put("pk", id, { key: JSON.stringify(Object.fromEntries(p.qs.map(q => [q, d.key[q]]))) }); await put("pl", id, v, { merge: true });
+                say("جارٍ الحفظ: " + ar(++n) + " من " + ar(d.plans.length));
+            }
+            await put("pq", d.set, { data: d.data }); await loadKeys(); W.busy = false; draw(); showToast("✅ اكتملت إضافة الخطط", "success");
+        } catch (e) { W.busy = false; draw(); say("تعذر الحفظ: " + (e.code || e.message) + ". أعد اختيار الملف."); }
+    }
+    async function act(a, x) {
+        if (a === "tab") { W.tab = x; return draw(); } if (a === "retry") return start(); if (W.busy) return;
+        const save = async f => { W.busy = true; draw(); try { await f(); } catch (e) { showToast("❌ تعذر الحفظ: " + (e.code || e.message), "error"); } W.busy = false; draw(); };
+        if (a === "open") { const p = W.pl[x]; if (!p || !confirm("إعادة فتح الخطة لـ «" + p.n + "»؟ سيبدأ الحل من جديد.")) return; return save(() => pxWait(F().setDoc(ref("pl", x), { open: p.open + 1 }, { merge: true }))); }
+        if (a === "show") { const l = inTab(W.tab), v = x === "1"; if (!confirm((v ? "إظهار التصحيح لـ " : "إخفاء التصحيح عن ") + (W.tab === "demo" ? "نموذج للاطلاع" : "كل طلاب " + tname(W.tab)) + "؟")) return; return save(() => Promise.all(l.map(p => pxWait(F().setDoc(ref("pl", p.id), { show: v }, { merge: true }), 40000)))); }
+    }
+    function mount() {
+        const v = mbk$("view-px"); if (!v || !PXA.ctx || !mbk$("pxt") || mbk$("mbk-pl-go")) return;
+        const h = document.createElement("div"); h.className = "flex justify-center"; h.innerHTML = '<button type="button" id="mbk-pl-go" class="font-black px-5 py-2.5 rounded-xl text-sm ' + Y + '">الخطط العلاجية</button>';
+        const x = document.createElement("div"); x.id = "mbk-plans"; x.className = "hidden space-y-5"; v.prepend(h, x);
+        h.firstChild.onclick = e => { e.stopPropagation(); toggle(x.classList.contains("hidden")); };
+        x.addEventListener("click", e => { e.stopPropagation(); const t = e.target.closest("[data-pl]"); if (t) act(t.dataset.pl, t.dataset.x); });
+        ["input", "submit", "keydown"].forEach(k => x.addEventListener(k, e => e.stopPropagation()));
+        x.addEventListener("change", e => { e.stopPropagation(); if (e.target.matches("[data-plf]")) { const f = e.target.files[0]; install(f); e.target.value = ""; } });
+        const s = PXA.ctx.stop; PXA.ctx.stop = function () { stop(); return s && s.apply(this, arguments); };
+    }
+    const tab = window.pxTab; window.pxTab = async function () { const r = await tab.apply(this, arguments); mount(); return r; };
 })();
 </script>
 </body>
