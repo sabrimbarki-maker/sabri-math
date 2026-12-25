@@ -54,6 +54,7 @@ fieldset{border:0;margin:0;padding:0}fieldset:disabled input{opacity:1;-webkit-t
 #dlg{border:0;border-radius:14px;padding:22px;max-width:420px;width:calc(100% - 32px);color:var(--ink)}#dlg::backdrop{background:rgba(5,11,20,.7)}#dlg .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:420px){.eq td{font-size:21px;padding:0 2px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#ms .tl a{font-size:26px;font-weight:700;color:var(--rt);text-decoration:none;letter-spacing:1px}#ms .wa{display:inline-block;margin:4px 0 8px;padding:13px 26px;border-radius:12px;background:#137a4b;color:#fff;font-size:18px;font-weight:700;text-decoration:none}#ms .wa:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
 #ms p{font-size:17px;line-height:1.85;color:#1c2838;margin:0 0 8px}
 </style></head>
 <body>
@@ -147,7 +148,11 @@ $("dy").onclick=async()=>{$("dlg").close();if(sending)return;sending=true;$("snd
 async function result(){
  const y=await get("pk",pid);if(!y)throw new Error("no key");K=JSON.parse(y.key);
  const g=L.grade(P.qs,K,A);
- const lv=g.s===g.m?0:g.s*3>=g.m*2?1:2,again="<p>راجع إجاباتك في ورقتك، ثم تواصل مع معلم المادة الأستاذ صبري مباركي ليفتح لك محاولة ثانية.</p>";
+ /* رقم المعلم من ملف الخطط، وليس في هذه الصفحة */
+ const wa=()=>{const t=String(D.tel||"");if(!/^968\d{8}$/.test(t))return"";
+  const m=`السلام عليكم أستاذ صبري، أنا ${P.n} من ${cls()}. أرجو فتح محاولة ثانية لي في الخطة العلاجية.`;
+  return `<p class="tl"><a href="tel:+${t}" dir="ltr">${ar(t.slice(3))}</a></p><a class="wa" href="https://wa.me/${t}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">تواصل عبر واتساب</a>`};
+ const lv=g.s===g.m?0:g.s*3>=g.m*2?1:2,again="<p>راجع إجاباتك في ورقتك، ثم تواصل مع معلم المادة الأستاذ صبري مباركي ليفتح لك محاولة ثانية.</p>"+wa();
  const ic=['<path fill="#e0a800" d="M32 4l8.600 17.600 19.400 2.700-14.100 13.600 3.400 19.300L32 48l-17.300 9.200 3.400-19.300L4 24.300l19.400-2.700z"/>','<circle cx="32" cy="32" r="28" fill="#2f9361"/><path d="M19 33l9 9 18-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>','<circle cx="32" cy="32" r="28" fill="#3a78b8"/><path d="M45 26a15 15 0 1 0 1.500 10" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round"/><path d="M47 15v13H34z" fill="#fff"/>'][lv];
  show(top("")+`<div class="w"><section id="res" class="lv${lv}"><svg viewBox="0 0 64 64" aria-hidden="true">${ic}</svg><p class="lb">إجاباتك الصحيحة</p><p class="g">${ar(g.s)} <small>من ${ar(g.m)} ${g.m<11?"أسئلة":"سؤالًا"}</small></p><h2>${["تهانينا!","عمل جيد!","أحسنت على إنجاز الخطة"][lv]}</h2><div id="ms"></div></section><div id="cor"></div></div>`);
  const cor=()=>{$("cor").innerHTML=P.show?L.body(D,P,A,{K,g}):"";
