@@ -46,13 +46,15 @@ input.d1{width:48px;border:2px solid var(--ink);border-radius:4px;padding:0}inpu
 .tb{width:100%;border-collapse:collapse;margin-top:12px;max-width:520px;margin-inline:auto}.tb th,.tb td{border:1px solid #6d7c89;padding:7px 8px;text-align:center}.tb th{background:#edf0f3;font-weight:500}.tb input{width:100%;max-width:130px}
 #end{border-top:2px solid var(--navy);padding-block:22px 60px;display:grid;gap:14px;justify-items:start}
 #msg{color:var(--red);font-weight:500}
-#res{text-align:center;padding-block:44px 30px;display:grid;gap:8px;justify-items:center}#res .g{font-size:60px;font-weight:700;line-height:1.3;color:var(--navy)}#res .g small{font-size:26px;font-weight:400}
+#res{text-align:center;margin-block:24px 26px;padding:26px 18px 20px;border-radius:16px;border:2px solid var(--rb);background:var(--rg)}#res svg{width:64px;height:64px;display:block;margin:0 auto 10px}#res .lb{font-size:18px;color:#1c2838;margin:0}#res .g{font-size:58px;font-weight:700;line-height:1.35;color:var(--rt);margin:0}#res .g small{font-size:22px;font-weight:400}#res h2{font-size:24px;color:var(--rt);margin:6px 0 10px;padding:0;border:0}
+.lv0{--rb:#c9961a;--rg:#fff8e3;--rt:#7a5600}.lv1{--rb:#2f9361;--rg:#ecf8f1;--rt:#14613c}.lv2{--rb:#3a78b8;--rg:#eef5fc;--rt:#1d4f82}
 .mk{display:inline-block;border-radius:6px;padding:2px 12px;font-weight:700;font-size:15px}.mk.y{background:var(--okt);color:var(--ok)}.mk.x{background:var(--redt);color:var(--red)}
 .ky{margin-top:12px;padding-top:10px;border-top:1px dashed var(--mut)}
 fieldset{border:0;margin:0;padding:0}fieldset:disabled input{opacity:1;-webkit-text-fill-color:var(--pen)}fieldset:disabled button{cursor:default}
 #dlg{border:0;border-radius:14px;padding:22px;max-width:420px;width:calc(100% - 32px);color:var(--ink)}#dlg::backdrop{background:rgba(5,11,20,.7)}#dlg .bt{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:420px){.eq td{font-size:21px;padding:0 2px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#ms p{font-size:17px;line-height:1.85;color:#1c2838;margin:0 0 8px}
 </style></head>
 <body>
 <main id="gate"><div><img src="icon-192.png" alt="" width="84" height="84"><h1>الخطة العلاجية – الرياضيات</h1><p id="gt" role="status">جارٍ فتح الخطة…</p><div class="bt" id="gb"></div></div></main>
@@ -99,7 +101,7 @@ const cfg={ apiKey: "AIzaSyD3yqspK48B0-0812uK2lcEJ5LGBSJLOt4", authDomain: "mbar
 const $=i=>document.getElementById(i),C=x=>"mbk_px_"+x,L=window.PLX,ar=L.ar,esc=L.esc;
 const pid=(/^#([A-Za-z0-9]{16})$/.exec(location.hash)||[])[1]||"";
 const wait=(p,ms=20000)=>Promise.race([p,new Promise((r,j)=>setTimeout(()=>j(new Error("timeout")),ms))]);
-let F,db,P,D,K,A={},k=1,sending=false;
+let F,db,P,D,K,A={},k=1,sending=false,live=null;
 const dk=()=>"mbk_pl_d_"+pid+"_"+k;
 const get=async(c,i)=>{const s=await wait(F.getDoc(F.doc(db,C(c),i)));return s.exists()?s.data():null};
 const btn=(id,t,c)=>`<button type="button" class="${c}" id="${id}">${t}</button>`;
@@ -145,7 +147,15 @@ $("dy").onclick=async()=>{$("dlg").close();if(sending)return;sending=true;$("snd
 async function result(){
  const y=await get("pk",pid);if(!y)throw new Error("no key");K=JSON.parse(y.key);
  const g=L.grade(P.qs,K,A);
- show(top("")+`<div class="w"><section id="res"><p>وصلت إجاباتك</p><p>درجتك</p><p class="g">${ar(g.s)} <small>من ${ar(g.m)}</small></p></section>${P.show?L.body(D,P,A,{K,g}):""}</div>`);
+ const lv=g.s===g.m?0:g.s*3>=g.m*2?1:2,again="<p>راجع إجاباتك في ورقتك، ثم تواصل مع معلم المادة الأستاذ صبري مباركي ليفتح لك محاولة ثانية.</p>";
+ const ic=['<path fill="#e0a800" d="M32 4l8.600 17.600 19.400 2.700-14.100 13.600 3.400 19.300L32 48l-17.300 9.200 3.400-19.300L4 24.300l19.400-2.700z"/>','<circle cx="32" cy="32" r="28" fill="#2f9361"/><path d="M19 33l9 9 18-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>','<circle cx="32" cy="32" r="28" fill="#3a78b8"/><path d="M45 26a15 15 0 1 0 1.500 10" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round"/><path d="M47 15v13H34z" fill="#fff"/>'][lv];
+ show(top("")+`<div class="w"><section id="res" class="lv${lv}"><svg viewBox="0 0 64 64" aria-hidden="true">${ic}</svg><p class="lb">إجاباتك الصحيحة</p><p class="g">${ar(g.s)} <small>من ${ar(g.m)} ${g.m<11?"أسئلة":"سؤالًا"}</small></p><h2>${["تهانينا!","عمل جيد!","أحسنت على إنجاز الخطة"][lv]}</h2><div id="ms"></div></section><div id="cor"></div></div>`);
+ const cor=()=>{$("cor").innerHTML=P.show?L.body(D,P,A,{K,g}):"";
+  $("ms").innerHTML=lv===0?"<p>لقد أنجزت الخطة العلاجية بنجاح.</p><p>معلم المادة الأستاذ صبري مباركي يشكرك على مجهودك الرائع.</p><p><b>إجازة سعيدة!</b></p>":P.show?"":(lv===1?"<p>بقي القليل فقط، ونريدك أن تجيب عن كل الأسئلة إجابة صحيحة.</p>":"")+again};cor();
+ /* متابعة إظهار التصحيح وإخفائه مباشرة، ومراجعته عند عودة الاتصال أو الرجوع إلى الصفحة */
+ const set=x=>{if(!x||!!x.show===!!P.show)return;P.show=!!x.show;cor()};
+ if(!live){live=1;const on=()=>F.onSnapshot(F.doc(db,C("pl"),pid),s=>set(s.exists()?s.data():null),e=>console.warn(e&&(e.code||e.message)));on();
+  const back=()=>{if(!document.hidden)get("pl",pid).then(set).catch(()=>{})};addEventListener("online",back);document.addEventListener("visibilitychange",back)}
 }
 /* الإدخال */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b||b.closest("fieldset:disabled"))return;const q=b.dataset.q,f=b.dataset.f,v=b.dataset.v,a=A[q]??={};
